@@ -128,7 +128,7 @@ Por isso, é necessário diferenciar:
 
 Essa distinção é especialmente importante quando a poesia é utilizada para reflexão pessoal. Uma lembrança despertada por um verso pode ser significativa, mas não deve ser tratada automaticamente como uma verdade completa sobre o passado.
 
-A memória também não funciona como uma gravação perfeita. Lembranças podem ser incompletas, reconstruídas e influenciadas pelo contexto presente (Lacy & Stark, 2013). Por isso, uma imagem poética não comprova que determinada interpretação de uma lembrança seja historicamente exata.
+A memória não funciona como uma gravação perfeita: lembranças podem ser incompletas e suscetíveis a reconstrução ou distorção. Lacy e Stark (2013) revisam essa evidência principalmente no contexto de memória de testemunhas e do sistema judicial; o artigo serve aqui como cautela geral, não como estudo direto de lembranças autobiográficas despertadas por poemas. Uma imagem poética, portanto, não comprova que uma lembrança ou interpretação do passado seja historicamente exata.
 
 A poesia pode abrir perguntas. Não precisa fornecer todas as respostas.
 
@@ -334,7 +334,7 @@ Pesquisas em neurociência investigam como diferentes tarefas de leitura, lingua
 
 Isso não significa que exista uma única “área da poesia” no cérebro, nem que a leitura de um poema produza uma resposta neural idêntica em todos os indivíduos.
 
-A atividade cerebral é distribuída e depende da tarefa, do contexto e da pessoa. Um estudo de neuroimagem que comparou a leitura de poesia e prosa, incluindo textos escolhidos pelos participantes, não demonstra por si só que escrever ou ler poesia tenha eficácia terapêutica.
+A atividade cerebral observada depende da tarefa, do contexto e dos participantes. Zeman et al. (2013) usaram fMRI com leitores experientes que leram passagens de prosa e poesia; o estudo também incluiu poemas escolhidos pelos próprios participantes, alguns conhecidos “de cor”. Ele examinou padrões associados a tarefas de leitura, não testou uma intervenção clínica e não demonstra eficácia terapêutica da poesia ou da PCH.
 
 Também é necessário distinguir três afirmações:
 
@@ -554,5 +554,9 @@ THIBODEAU, Paul H.; BORODITSKY, Lera. Metaphors we think with: the role of metap
 ZEMAN, Adam et al. By heart: an fMRI study of brain activation by poetry and prose. *Journal of Consciousness Studies*, v. 20, n. 9–10, p. 132–158, 2013. Disponível em: [APA PsycNet](https://psycnet.apa.org/record/2013-44959-008).
 
 LACY, Joyce W.; STARK, Craig E. The neuroscience of memory: implications for the courtroom. *Nature Reviews Neuroscience*, v. 14, n. 9, p. 649–658, 2013. DOI: [10.1038/nrn3563](https://doi.org/10.1038/nrn3563).
+
+FEDORENKO, Evelina; IVANOVA, Anna A.; REGEV, Tamar I. The language network as a natural kind within the broader landscape of the human brain. *Nature Reviews Neuroscience*, v. 25, p. 289–312, 2024. Disponível em: [Nature](https://www.nature.com/articles/s41583-024-00802-4).
+
+MENON, Vinod. 20 years of the default mode network: a review and synthesis. *Neuron*, 2023. Texto integral disponível em: [PubMed Central](https://pmc.ncbi.nlm.nih.gov/articles/PMC10524518/).
 
 **Nota de rigor:** essas referências oferecem pontos de partida para investigar metáforas, raciocínio, leitura de poesia e memória reconstrutiva. Elas não devem ser citadas como prova direta de que a PCH, em sua totalidade, possui eficácia clínica comprovada. Antes da publicação acadêmica definitiva, recomenda-se conferir os dados bibliográficos completos e a adequação de cada estudo às afirmações apresentadas.
