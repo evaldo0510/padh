@@ -10,9 +10,8 @@ import { useAuth } from "@/hooks/useAuth";
  * a linha se (e somente se) o usuário for admin.
  */
 export function useIsAdmin() {
-  // A conta precisa corresponder ao e-mail explicitamente configurado no ambiente
-  // e também possuir a role admin no banco. Não confiar apenas em dados do navegador.
-  const configuredAdminEmail = (import.meta.env.VITE_PADH_ADMIN_EMAIL ?? "").trim().toLowerCase();
+  // A role admin no banco (protegida por RLS) é a fonte da verdade.
+  // Não depender de e-mail fixo no ambiente: quem tem a linha admin entra.
   const { user, loading: authLoading } = useAuth();
 
   const { data, isLoading, error } = useQuery({
@@ -32,7 +31,7 @@ export function useIsAdmin() {
   });
 
   return {
-    isAdmin: !!data && !!configuredAdminEmail && user?.email?.trim().toLowerCase() === configuredAdminEmail,
+    isAdmin: !!data,
     loading: authLoading || (!!user?.id && isLoading),
     error,
   };
