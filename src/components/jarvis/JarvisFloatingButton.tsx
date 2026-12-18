@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
-import { Feather, Loader2, Mic, Send, X } from "lucide-react";
+import { Feather, Loader2, Mic, Send, Volume2, X } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useIsAdmin } from "@/hooks/useIsAdmin";
 
@@ -173,6 +173,25 @@ const JarvisFloatingButton: React.FC = () => {
     },
     [busy, listen, speak],
   );
+  // Leitura em voz natural (pedido de Evaldo, 2026-12-18): lê o texto
+  // selecionado ou o conteúdo principal da página, frase a frase.
+  const readPage = useCallback(async () => {
+    const selected = window.getSelection()?.toString().trim();
+    const main =
+      document.querySelector("main")?.innerText ??
+      document.body.innerText;
+    const text = (selected && selected.length > 20 ? selected : main)
+      .replace(/\s+/g, " ")
+      .trim()
+      .slice(0, 6000);
+    if (!text) return;
+    setMessages((prev) => [
+      ...prev,
+      { role: "jarvis", text: "Lendo para você em voz natural…" },
+    ]);
+    await speak(text);
+  }, [speak]);
+
   const sendRef = useRef(send);
   sendRef.current = send;
 
@@ -247,6 +266,15 @@ const JarvisFloatingButton: React.FC = () => {
               void send(draft);
             }}
           >
+            <button
+              type="button"
+              aria-label="Ouvir esta página em voz natural"
+              title="Ouvir esta página"
+              className="rounded-full border border-primary/25 p-2 text-primary hover:bg-primary/10"
+              onClick={() => void readPage()}
+            >
+              <Volume2 className="h-4 w-4" />
+            </button>
             <button
               type="button"
               aria-label="Falar com o Jarvis"
