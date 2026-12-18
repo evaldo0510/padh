@@ -10,6 +10,9 @@ import {
   ScanSearch,
   Medal,
   RefreshCw,
+  HeartHandshake,
+  School,
+  FlaskConical,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -89,7 +92,7 @@ const Dashboard = () => {
               <div className="space-y-2">
                 <h1 className="text-4xl md:text-6xl font-black tracking-tighter text-white">Minha Área</h1>
                 <div className="flex items-center gap-3">
-                  <Badge variant="outline" className="border-primary/20 text-primary text-[10px] uppercase font-bold tracking-widest px-3">Membro Original</Badge>
+                  <Badge variant="outline" className="border-primary/20 text-primary text-[10px] uppercase font-bold tracking-widest px-3">Membro PADH</Badge>
                   <span className="text-white/30 text-xs font-medium">{user?.email}</span>
                 </div>
               </div>
@@ -105,15 +108,15 @@ const Dashboard = () => {
           <p className="mt-2 max-w-2xl text-white/50">A PCH é uma abordagem, uma linguagem única. O PADH é a ferramenta onde ela vive.</p>
           <div className="mt-6 grid gap-4 md:grid-cols-3">
             <Link to="/jornada" className="rounded-2xl border border-primary/25 bg-primary/5 p-5 hover:bg-primary/10 transition-colors">
-              <h3 className="text-lg font-bold text-white">Viver</h3>
+              <HeartHandshake className="mb-3 h-7 w-7 text-primary" /><h3 className="text-lg font-bold text-white">Viver</h3>
               <p className="mt-1 text-sm text-white/50">Jornada PADH, ferramentas, Biblioteca de Práticas e diagnóstico.</p>
             </Link>
             <Link to="/formacao" className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 hover:bg-white/[0.06] transition-colors">
-              <h3 className="text-lg font-bold text-white">Formar</h3>
+              <School className="mb-3 h-7 w-7 text-primary" /><h3 className="text-lg font-bold text-white">Formar</h3>
               <p className="mt-1 text-sm text-white/50">Formação em PCH para aprofundar e aplicar com outras pessoas.</p>
             </Link>
             <Link to="/ciencia-da-poesia" className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 hover:bg-white/[0.06] transition-colors">
-              <h3 className="text-lg font-bold text-white">Ciência</h3>
+              <FlaskConical className="mb-3 h-7 w-7 text-primary" /><h3 className="text-lg font-bold text-white">Ciência</h3>
               <p className="mt-1 text-sm text-white/50">A base por trás da abordagem: fundamentação e estudos.</p>
             </Link>
           </div>
@@ -183,7 +186,7 @@ const Dashboard = () => {
                     <Medal className="w-32 h-32 text-primary" />
                   </div>
                   <h3 className="text-xl font-bold mb-8 flex items-center gap-3">
-                    <ChartNoAxesCombined className="w-5 h-5 text-primary" /> Performance
+                    <ChartNoAxesCombined className="w-5 h-5 text-primary" /> Minha evolução
                   </h3>
                   
                   <div className="space-y-10 relative z-10">
@@ -203,11 +206,11 @@ const Dashboard = () => {
                        <div className="grid grid-cols-2 gap-4">
                           <div className="p-6 rounded-2xl bg-white/5 border border-white/5 space-y-1">
                              <span className="block text-3xl font-black text-white">{completedSessionsCount}</span>
-                             <span className="text-[8px] font-bold uppercase tracking-[0.2em] text-white/20">Episódios</span>
+                             <span className="text-[8px] font-bold uppercase tracking-[0.2em] text-white/20">Sessões concluídas</span>
                           </div>
                           <div className="p-6 rounded-2xl bg-white/5 border border-white/5 space-y-1">
                              <span className="block text-3xl font-black text-white">{responsesCount}</span>
-                             <span className="text-[8px] font-bold uppercase tracking-[0.2em] text-white/20">Insights</span>
+                             <span className="text-[8px] font-bold uppercase tracking-[0.2em] text-white/20">Respostas e insights</span>
                           </div>
                        </div>
                     </div>
