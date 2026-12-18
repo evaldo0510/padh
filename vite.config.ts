@@ -25,6 +25,9 @@ export default defineConfig(() => ({
       injectManifest: {
         injectionPoint: 'self.__WB_MANIFEST',
         globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2}'],
+        // Não pré-baixar o site inteiro no iPhone (travava a abertura):
+        // só o essencial; o resto entra sob demanda e fica em cache.
+        maximumFileSizeToCacheInBytes: 300000,
       },
       includeAssets: ['favicon.png', 'robots.txt', 'apple-touch-icon.png', 'logo-pwa.svg', 'pwa-192x192.png', 'pwa-512x512.png', 'maskable-icon-512x512.png', 'og-image.png', 'og-image.svg', 'pch-logo-180.png', 'pch-logo-192.png', 'pch-logo-32.png', 'pch-logo-48.png', 'pch-logo-512.png', 'pch-logo-96.png', 'pch-logo.svg', 'placeholder.svg'],
       manifest: {
