@@ -174,13 +174,13 @@ const JarvisFloatingButton: React.FC = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
 
-  if (!isAdmin || location.pathname === "/admin/jarvis") return null;
+  if (!isAdmin) return null;
 
   return (
     <>
       {open && (
         <div
-          className="fixed bottom-20 right-4 z-50 flex max-h-[70vh] w-[min(92vw,380px)] flex-col overflow-hidden rounded-2xl border border-primary/25 bg-background/95 shadow-2xl backdrop-blur"
+          className="fixed bottom-40 right-4 z-[90] flex max-h-[70vh] w-[min(92vw,380px)] flex-col overflow-hidden rounded-2xl border border-primary/25 bg-background/95 shadow-2xl backdrop-blur"
           role="dialog"
           aria-label="Conversa com o Jarvis"
         >
@@ -260,9 +260,10 @@ const JarvisFloatingButton: React.FC = () => {
         aria-label={open ? "Fechar o Jarvis" : "Abrir o Jarvis e conversar"}
         aria-expanded={open}
         onClick={() => setOpen((value) => !value)}
-        className="fixed bottom-4 right-4 z-50 flex h-11 w-11 items-center justify-center rounded-full border border-amber-400/40 bg-[#170D2B]/90 text-amber-300 shadow-lg backdrop-blur transition hover:scale-105"
+        className="fixed bottom-28 right-4 z-[90] flex items-center gap-2 rounded-full border border-amber-400/50 bg-[#170D2B]/95 py-2.5 pl-3 pr-4 text-amber-300 shadow-2xl backdrop-blur transition hover:scale-105"
       >
         <Feather className="h-5 w-5" />
+        <span className="text-sm font-bold tracking-wide">Jarvis</span>
       </button>
     </>
   );
