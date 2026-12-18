@@ -512,6 +512,32 @@ const Poemadiagnostico = () => {
         </div>
       </section>
 
+
+      {/* Aprofundamento autoral (Evaldo, 2026-12-18) */}
+      <section className="py-16 border-t border-border/30">
+        <div className="container mx-auto px-6">
+          <div className="max-w-4xl mx-auto">
+            <p className="text-xs uppercase tracking-[0.2em] text-primary mb-3 font-medium">Ferramenta 1 de 8 · Trilha Viver</p>
+            <h2 className="text-2xl md:text-3xl font-heading font-bold text-foreground">O espelho que abre a travessia</h2>
+            <p className="mt-4 text-muted-foreground leading-relaxed">O Poemadiagnóstico nasceu na construção da PCH, a abordagem de linguagem única criada por Evaldo de Jesus Santana. A pergunta que o move é simples: <strong className="text-foreground">“Qual te escolhe hoje?”</strong> Diante de poemas de temas distintos, a pessoa não responde um teste — ela se reconhece numa imagem. A escolha revela a imagem emocional predominante naquele momento e abre a conversa certa.</p>
+            <div className="mt-8 grid gap-4 md:grid-cols-3">
+              <article className="rounded-xl border border-border/50 bg-card/60 p-5">
+                <h3 className="font-heading font-semibold text-foreground mb-2">Quando usar</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">No começo da travessia, quando a pessoa está travada e ainda não sabe nomear o que sente.</p>
+              </article>
+              <article className="rounded-xl border border-border/50 bg-card/60 p-5">
+                <h3 className="font-heading font-semibold text-foreground mb-2">O que ele não é</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">Não é diagnóstico clínico nem leitura comprovada do inconsciente. É leitura simbólica, com a interpretação pertencendo a quem lê.</p>
+              </article>
+              <article className="rounded-xl border border-border/50 bg-card/60 p-5">
+                <h3 className="font-heading font-semibold text-foreground mb-2">Próximo passo</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">Depois do espelho, a escuta: o <strong className="text-foreground">Caderno de Voz Interna</strong>, ferramenta 2 da sequência.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <ScientificValidation tool="poemadiagnostico" />{" "}
     </PageLayout>
   );
