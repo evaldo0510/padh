@@ -1,7 +1,9 @@
 import React, { useEffect, useState } from "react";
 import PageLayout from "@/components/layout/PageLayout";
 import { supabase } from "@/integrations/supabase/client";
-import { ShieldCheck, ShieldEllipsis, ShieldAlert, CircleCheckBig, DatabaseZap } from "lucide-react";
+import { ShieldCheck, ShieldEllipsis, ShieldAlert, CircleCheckBig, DatabaseZap, Bot } from "lucide-react";
+import { Link } from "react-router-dom";
+import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import WebVitalsOverview from "@/components/admin/WebVitalsOverview";
@@ -69,6 +71,22 @@ const Admin = () => {
           </div>
 
           <div className="grid gap-8">
+            <Card className="border-primary/20 bg-card/50 backdrop-blur-sm overflow-hidden">
+              <CardHeader className="bg-primary/5 border-b border-primary/10">
+                <CardTitle className="flex items-center gap-2 text-xl">
+                  <Bot className="w-5 h-5 text-primary" /> Jarvis do PADH
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="p-6 flex items-center justify-between gap-4 flex-wrap">
+                <p className="text-sm text-muted-foreground">
+                  Fase 1: Jarvis fechado do Evaldo dentro do PADH, só para ele.
+                </p>
+                <Button asChild>
+                  <Link to="/admin/jarvis">Abrir o Jarvis</Link>
+                </Button>
+              </CardContent>
+            </Card>
+
             <WebVitalsOverview />
             <BehaviorAnalytics />
 
