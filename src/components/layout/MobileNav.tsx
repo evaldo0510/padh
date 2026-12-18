@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { House, BookOpenText, LayoutDashboard, Route, PanelsTopLeft } from 'lucide-react';
+import { House, HeartHandshake, School, FlaskConical, PanelsTopLeft } from 'lucide-react';
 import { useLocation } from 'react-router-dom';
 import PrefetchLink from './PrefetchLink';
 import { motion } from 'framer-motion';
@@ -34,23 +34,23 @@ const MobileNav = () => {
         activeIcon: <House className="w-5 h-5" aria-hidden="true" />,
       },
       {
-        name: 'Teoria',
-        path: '/fundamentacao',
-        icon: <BookOpenText className="w-5 h-5" aria-hidden="true" />,
-        activeIcon: <BookOpenText className="w-5 h-5" aria-hidden="true" />,
-      },
-      {
-        name: nextSession ? 'Continuar' : 'Jornada',
+        name: 'Viver',
         path: continuePath,
-        icon: <Route className="w-5 h-5" aria-hidden="true" />,
-        activeIcon: <Route className="w-5 h-5" aria-hidden="true" />,
+        icon: <HeartHandshake className="w-5 h-5" aria-hidden="true" />,
+        activeIcon: <HeartHandshake className="w-5 h-5" aria-hidden="true" />,
         match: (pathname: string) => pathname.startsWith('/jornada'),
       },
       {
-        name: 'Área',
-        path: '/dashboard',
-        icon: <LayoutDashboard className="w-5 h-5" aria-hidden="true" />,
-        activeIcon: <LayoutDashboard className="w-5 h-5" aria-hidden="true" />,
+        name: 'Formar',
+        path: '/formacao',
+        icon: <School className="w-5 h-5" aria-hidden="true" />,
+        activeIcon: <School className="w-5 h-5" aria-hidden="true" />,
+      },
+      {
+        name: 'Ciência',
+        path: '/ciencia-da-poesia',
+        icon: <FlaskConical className="w-5 h-5" aria-hidden="true" />,
+        activeIcon: <FlaskConical className="w-5 h-5" aria-hidden="true" />,
       },
     ];
   }, [nextSession, continuePath]);
@@ -87,12 +87,7 @@ const MobileNav = () => {
                     {active ? item.activeIcon : item.icon}
                   </div>
                   <span className={`text-[9px] font-black uppercase tracking-[0.15em] transition-all duration-500 ${active ? 'opacity-100' : 'opacity-100'}`}>
-                    {item.name === 'Continuar' ? (
-                      <>
-                        <span className="min-[380px]:hidden">Seguir</span>
-                        <span className="hidden min-[380px]:inline">Continuar</span>
-                      </>
-                    ) : item.name}
+                    {item.name}
                   </span>
                   {active && (
                     <motion.div
