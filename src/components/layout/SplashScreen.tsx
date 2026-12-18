@@ -12,7 +12,7 @@ const SplashScreen: React.FC<SplashScreenProps> = ({ onComplete, isLoading = tru
   const [minTimeElapsed, setMinTimeElapsed] = useState(false);
 
   useEffect(() => {
-    const timer = setTimeout(() => setMinTimeElapsed(true), 1500);
+    const timer = setTimeout(() => setMinTimeElapsed(true), 500);
     return () => clearTimeout(timer);
   }, []);
 
@@ -21,7 +21,7 @@ const SplashScreen: React.FC<SplashScreenProps> = ({ onComplete, isLoading = tru
       const timer = setTimeout(() => {
         setShow(false);
         onComplete?.();
-      }, 800);
+      }, 0);
       return () => clearTimeout(timer);
     }
   }, [isLoading, minTimeElapsed, onComplete]);
@@ -32,7 +32,7 @@ const SplashScreen: React.FC<SplashScreenProps> = ({ onComplete, isLoading = tru
         <motion.div
           initial={{ opacity: 1 }}
           exit={{ opacity: 0, filter: "blur(20px)" }}
-          transition={{ duration: 1, ease: "easeInOut" }}
+          transition={{ duration: 0.4, ease: "easeInOut" }}
           className="fixed inset-0 z-[9999] bg-[#050505] flex flex-col items-center justify-center overflow-hidden"
         >
           {/* Background Ambient Glow */}
