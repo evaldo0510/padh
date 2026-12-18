@@ -244,10 +244,12 @@ Deno.serve(async (req) => {
     });
   }
 
-  const fullSections = selectFullKnowledge(message);
+  // Contexto enxuto para responder rápido (relato de Evaldo, 2026-12-18):
+  // só as seções mais relevantes, cortadas, sem perder a base completa.
+  const fullSections = selectFullKnowledge(message, 2);
   const context = [
-    ...sections.map((s) => `## ${s.title} [${s.id}]\n${s.text}`),
-    ...fullSections.map((s) => `## ${s.title} [${s.id}]\n${s.text}`),
+    ...sections.slice(0, 2).map((s) => `## ${s.title} [${s.id}]\n${s.text.slice(0, 4000)}`),
+    ...fullSections.map((s) => `## ${s.title} [${s.id}]\n${s.text.slice(0, 7000)}`),
   ].join("\n\n");
 
   try {
@@ -264,7 +266,8 @@ Deno.serve(async (req) => {
           { role: "user", content: `[comando: ${command}]\n${message}` },
         ],
         temperature: 0.4,
-        max_tokens: 1200,
+        max_tokens: 700,
+        reasoning_effort: "low",
       }),
     });
 
