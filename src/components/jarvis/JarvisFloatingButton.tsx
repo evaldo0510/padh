@@ -26,30 +26,57 @@ const JarvisFloatingButton: React.FC = () => {
   const openRef = useRef(false);
   openRef.current = open;
 
+  // Modo live (2026-12-18): fala frase a frase, começando pela primeira
+  // sem esperar o texto inteiro; tocar no microfone interrompe e ouve.
+  const speakTokenRef = useRef(0);
   const speak = useCallback(async (text: string) => {
-    try {
-      const { data } = await supabase.functions.invoke<{
-        audio_base64?: string;
-        mime?: string;
-      }>("jarvis-chat", { body: { action: "tts", text } });
-      if (!data?.audio_base64) return;
+    const token = ++speakTokenRef.current;
+    const sentences = text
+      .split(/(?<=[.!?…])\s+/)
+      .map((part) => part.trim())
+      .filter(Boolean);
+    const queue = sentences.length ? sentences : [text];
+    // Pré-busca a próxima frase enquanto a atual toca.
+    let nextPromise: Promise<string | null> | null = null;
+    const fetchAudio = async (sentence: string): Promise<string | null> => {
+      try {
+        const { data } = await supabase.functions.invoke<{
+          audio_base64?: string;
+          mime?: string;
+        }>("jarvis-chat", { body: { action: "tts", text: sentence } });
+        return data?.audio_base64
+          ? `data:${data.mime ?? "audio/wav"};base64,${data.audio_base64}`
+          : null;
+      } catch {
+        return null;
+      }
+    };
+    for (let i = 0; i < queue.length; i++) {
+      if (token !== speakTokenRef.current) return;
+      const src = nextPromise ? await nextPromise : await fetchAudio(queue[i]);
+      nextPromise = i + 1 < queue.length ? fetchAudio(queue[i + 1]) : null;
+      if (!src || token !== speakTokenRef.current) continue;
       audioRef.current?.pause();
-      const audio = new Audio(
-        `data:${data.mime ?? "audio/wav"};base64,${data.audio_base64}`,
-      );
+      const audio = new Audio(src);
       audioRef.current = audio;
-      await audio.play();
+      try {
+        await audio.play();
+      } catch {
+        continue;
+      }
       await new Promise<void>((resolve) => {
         audio.onended = () => resolve();
         audio.onerror = () => resolve();
+        audio.onpause = () => resolve();
       });
-    } catch {
-      // Sem áudio, o texto continua na tela. Nunca voz de robô.
     }
   }, []);
 
   const listen = useCallback(() => {
     if (!openRef.current || busy) return;
+    // Interromper falando: para a voz dele na hora e ouve você.
+    speakTokenRef.current++;
+    audioRef.current?.pause();
     const SpeechRecognition =
       (window as unknown as { SpeechRecognition?: unknown }).SpeechRecognition ??
       (window as unknown as { webkitSpeechRecognition?: unknown })
