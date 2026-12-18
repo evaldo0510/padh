@@ -91,11 +91,30 @@ const SEOHead = ({
     description,
     author: {
       "@type": "Person",
+      "@id": `${SITE_URL}/#evaldo`,
       name: "Evaldo de Jesus Santana",
+      alternateName: "Evaldo Poeta",
+      jobTitle: "Psicanalista clínico",
+      description:
+        "Criador da PCH — Poesia Cognitiva Hipnótica e autor de Folheando a Fé e Prisão Interior — Só Você Pode Sair.",
+      url: `${SITE_URL}/sobre`,
+      sameAs: [
+        "https://www.instagram.com/oevaldopoeta/",
+        "https://www.instagram.com/folheandofe/",
+        "https://www.tiktok.com/@oevaldopoeta",
+        "https://folheandoafe.com.br/",
+      ],
     },
     publisher: {
       "@type": "Organization",
-      name: "PCH",
+      "@id": `${SITE_URL}/#padh`,
+      name: "PADH — Poesia Aplicada ao Desenvolvimento Humano",
+      url: SITE_URL,
+      founder: { "@id": `${SITE_URL}/#evaldo` },
+      sameAs: [
+        "https://www.instagram.com/oevaldopoeta/",
+        "https://folheandoafe.com.br/",
+      ],
     },
   };
 
