@@ -97,6 +97,28 @@ const Dashboard = () => {
           </div>
         </section>
 
+
+        {/* Trilhas do PADH (organização de Evaldo, 2026-12-18) */}
+        <section className="streaming-container pb-4">
+          <p className="text-xs uppercase tracking-[0.3em] text-primary/80 font-bold">As trilhas do PADH</p>
+          <h2 className="mt-2 text-3xl md:text-4xl font-black tracking-tight text-white">Viver. Formar. <span className="text-primary italic">Ciência.</span></h2>
+          <p className="mt-2 max-w-2xl text-white/50">A PCH é uma abordagem, uma linguagem única. O PADH é a ferramenta onde ela vive.</p>
+          <div className="mt-6 grid gap-4 md:grid-cols-3">
+            <Link to="/jornada" className="rounded-2xl border border-primary/25 bg-primary/5 p-5 hover:bg-primary/10 transition-colors">
+              <h3 className="text-lg font-bold text-white">Viver</h3>
+              <p className="mt-1 text-sm text-white/50">Jornada PADH, ferramentas, Biblioteca de Práticas e diagnóstico.</p>
+            </Link>
+            <Link to="/formacao" className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 hover:bg-white/[0.06] transition-colors">
+              <h3 className="text-lg font-bold text-white">Formar</h3>
+              <p className="mt-1 text-sm text-white/50">Formação em PCH para aprofundar e aplicar com outras pessoas.</p>
+            </Link>
+            <Link to="/ciencia-da-poesia" className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 hover:bg-white/[0.06] transition-colors">
+              <h3 className="text-lg font-bold text-white">Ciência</h3>
+              <p className="mt-1 text-sm text-white/50">A base por trás da abordagem: fundamentação e estudos.</p>
+            </Link>
+          </div>
+        </section>
+
         {/* Action Toolbar */}
         <div className="sticky top-0 z-50 w-full bg-black/60 backdrop-blur-xl border-y border-white/5 py-4">
            <div className="streaming-container flex justify-between items-center">
