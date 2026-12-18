@@ -65,6 +65,18 @@ export default defineConfig(() => ({
     force: true,
     include: ["react", "react-dom", "react-dom/client", "@tanstack/react-query"],
   },
+  build: {
+    chunkSizeWarningLimit: 900,
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          vendor: ["react", "react-dom", "react-router-dom"],
+          supabase: ["@supabase/supabase-js"],
+          motion: ["framer-motion"],
+        },
+      },
+    },
+  },
   resolve: {
     dedupe: ["react", "react-dom"],
     alias: {

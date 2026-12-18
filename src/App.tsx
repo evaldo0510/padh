@@ -613,6 +613,10 @@ const App = () => {
     if (!authLoading) {
       setIsInitialLoading(false);
     }
+    // Teto: a tela de carregamento nunca segura o conteúdo por mais de
+    // 1,2s, mesmo se a checagem de login demorar no celular.
+    const cap = setTimeout(() => setIsInitialLoading(false), 1200);
+    return () => clearTimeout(cap);
   }, [authLoading]);
 
   return (
