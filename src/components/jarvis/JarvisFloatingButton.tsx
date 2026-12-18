@@ -15,6 +15,25 @@ interface Msg {
 
 const JarvisFloatingButton: React.FC = () => {
   const { isAdmin } = useIsAdmin();
+  const [released, setReleased] = useState(false);
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      const { data: sessionData } = await supabase.auth.getSession();
+      const email = sessionData.session?.user.email?.toLowerCase();
+      if (!email) return;
+      const { data } = await supabase
+        .from("jarvis_access")
+        .select("active")
+        .eq("email", email)
+        .eq("active", true)
+        .maybeSingle();
+      if (!cancelled) setReleased(Boolean(data));
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
   const location = useLocation();
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState<Msg[]>([]);
@@ -174,7 +193,7 @@ const JarvisFloatingButton: React.FC = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
 
-  if (!isAdmin) return null;
+  if (!isAdmin && !released) return null;
 
   return (
     <>

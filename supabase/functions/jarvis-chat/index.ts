@@ -96,19 +96,27 @@ Deno.serve(async (req) => {
   const user = userData?.user;
   if (userError || !user) return json(401, { error: "unauthorized" });
 
-  // PADH_ADMIN_EMAIL é trava extra opcional: se configurado, o e-mail precisa
-  // bater; a trava principal é o papel admin verificado abaixo no servidor.
-  if (adminEmail && (user.email ?? "").trim().toLowerCase() !== adminEmail) {
-    return json(403, { error: "forbidden" });
-  }
-
-  const { data: roleRow, error: roleError } = await admin
+  // Acesso: admin (Evaldo) OU e-mail liberado por ele em jarvis_access.
+  // PADH_ADMIN_EMAIL, se configurado, continua valendo para o admin.
+  const userEmail = (user.email ?? "").trim().toLowerCase();
+  const { data: roleRow } = await admin
     .from("user_roles")
     .select("role")
     .eq("user_id", user.id)
     .eq("role", "admin")
     .maybeSingle();
-  if (roleError || !roleRow) return json(403, { error: "forbidden" });
+  const isAdminUser = Boolean(roleRow) && (!adminEmail || userEmail === adminEmail);
+  let isReleased = false;
+  if (!isAdminUser && userEmail) {
+    const { data: accessRow } = await admin
+      .from("jarvis_access")
+      .select("active")
+      .eq("email", userEmail)
+      .eq("active", true)
+      .maybeSingle();
+    isReleased = Boolean(accessRow);
+  }
+  if (!isAdminUser && !isReleased) return json(403, { error: "forbidden" });
 
   if (rateLimited(user.id)) return json(429, { error: "rate_limited" });
 
