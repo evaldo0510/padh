@@ -535,6 +535,31 @@ const CadernoVozInterna = () => {
               <article className="rounded-xl border border-border/50 bg-card/60 p-5"><h3 className="font-heading text-lg font-semibold text-foreground mb-2">3. Emoção e necessidade</h3><p className="text-sm leading-relaxed text-muted-foreground">Nomeie uma ou duas emoções e pergunte o que pode estar precisando: descanso, respeito, segurança, pertencimento, clareza ou limite.</p></article>
               <article className="rounded-xl border border-border/50 bg-card/60 p-5"><h3 className="font-heading text-lg font-semibold text-foreground mb-2">4. Resposta equilibrada</h3><p className="text-sm leading-relaxed text-muted-foreground">Experimente responder como responderia a alguém querido: reconheça a dificuldade sem exagerar nem minimizar. Inclua o que ainda não sabe.</p></article>
               <article className="rounded-xl border border-border/50 bg-card/60 p-5"><h3 className="font-heading text-lg font-semibold text-foreground mb-2">5. Próximo passo viável</h3><p className="text-sm leading-relaxed text-muted-foreground">Escolha um gesto pequeno e observável, ou decida conscientemente esperar. Você não precisa resolver tudo nesta página.</p></article></div><article className="mt-4 rounded-xl border border-primary/20 bg-primary/[0.03] p-5"><h3 className="font-heading text-lg font-semibold text-foreground mb-2">Exemplo preenchido</h3><p className="text-sm text-muted-foreground leading-relaxed whitespace-pre-line">Situação: recebi uma mensagem curta e não tive resposta depois.\nVoz automática: “Fiz alguma coisa errada; ninguém quer falar comigo.”\nEmoção/necessidade: ansiedade; preciso de clareza e conexão.\nResposta possível: “Não sei por que a pessoa não respondeu. Há várias explicações. Posso esperar e perguntar diretamente se for importante.”\nPróximo passo: deixar o telefone de lado por 20 minutos e retomar uma atividade.</p></article><p className="mt-5 text-sm leading-relaxed text-muted-foreground border-l-2 border-primary/40 pl-4">A participação é voluntária. Se a atividade causar desconforto, pause ou encerre. Não use as respostas para diagnosticar, impor interpretações ou substituir apoio profissional.</p></div></div></section>
+      {/* Aprofundamento autoral (Evaldo, 2026-12-18) */}
+      <section className="py-16 border-t border-border/30">
+        <div className="container mx-auto px-6">
+          <div className="max-w-4xl mx-auto">
+            <p className="text-xs uppercase tracking-[0.2em] text-primary mb-3 font-medium">Ferramenta 2 de 8 · Trilha Viver</p>
+            <h2 className="text-2xl md:text-3xl font-heading font-bold text-foreground">A escuta que vira escrita</h2>
+            <p className="mt-4 text-muted-foreground leading-relaxed">Depois do espelho, a pessoa precisa ouvir a própria voz. O Caderno transforma quem lê em autor da própria escuta: escrita livre guiada por estímulos poéticos, sem correção e sem plateia.</p>
+            <div className="mt-8 grid gap-4 md:grid-cols-3">
+              <article className="rounded-xl border border-border/50 bg-card/60 p-5">
+                <h3 className="font-heading font-semibold text-foreground mb-2">Quando usar</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">Quando a pessoa já se reconheceu numa imagem e precisa dar palavra ao que sente, dia após dia.</p>
+              </article>
+              <article className="rounded-xl border border-border/50 bg-card/60 p-5">
+                <h3 className="font-heading font-semibold text-foreground mb-2">O que ela não é</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">Não é diário de desabafo sem direção nem terapia pela escrita. É prática de escuta com estímulo, ritmo e retorno.</p>
+              </article>
+              <article className="rounded-xl border border-border/50 bg-card/60 p-5">
+                <h3 className="font-heading font-semibold text-foreground mb-2">Próximo passo</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">Poema-Funil, ferramenta 3: da superfície à raiz.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <ScientificValidation tool="caderno-voz-interna" />{" "}
     </PageLayout>
   );

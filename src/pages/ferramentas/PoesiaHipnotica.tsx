@@ -2357,6 +2357,31 @@ const PoesiaHipnotica = () => {
           <p className="mt-5 text-sm leading-relaxed text-muted-foreground border-l-2 border-primary/40 pl-4">Não utilize a atividade para pressionar decisões, sugerir falsas lembranças ou substituir avaliação e cuidado profissional. Se houver desconforto, interrompa a leitura e ofereça opções concretas de apoio.</p>
         </div></div>
       </section>
+      {/* Aprofundamento autoral (Evaldo, 2026-12-18) */}
+      <section className="py-16 border-t border-border/30">
+        <div className="container mx-auto px-6">
+          <div className="max-w-4xl mx-auto">
+            <p className="text-xs uppercase tracking-[0.2em] text-primary mb-3 font-medium">Ferramenta 7 de 8 · Trilha Viver</p>
+            <h2 className="text-2xl md:text-3xl font-heading font-bold text-foreground">A imersão na linguagem</h2>
+            <p className="mt-4 text-muted-foreground leading-relaxed">A ferramenta-mestre da PCH: linguagem poética, metáfora, ritmo e sugestão contemplativa como convite à reflexão profunda. É onde a abordagem mostra sua força inteira.</p>
+            <div className="mt-8 grid gap-4 md:grid-cols-3">
+              <article className="rounded-xl border border-border/50 bg-card/60 p-5">
+                <h3 className="font-heading font-semibold text-foreground mb-2">Quando usar</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">Quando a pessoa já caminhou as ferramentas anteriores e quer o sistema, a imersão completa.</p>
+              </article>
+              <article className="rounded-xl border border-border/50 bg-card/60 p-5">
+                <h3 className="font-heading font-semibold text-foreground mb-2">O que ela não é</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">Não é controle da mente nem hipnose de palco. A experiência varia e não substitui cuidado profissional quando necessário.</p>
+              </article>
+              <article className="rounded-xl border border-border/50 bg-card/60 p-5">
+                <h3 className="font-heading font-semibold text-foreground mb-2">Próximo passo</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">Ritual do Silêncio, ferramenta 8: o fechamento da travessia.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <ScientificValidation tool="poesia-hipnotica" />{" "}
     </PageLayout>
   );

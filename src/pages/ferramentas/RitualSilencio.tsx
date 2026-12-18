@@ -542,6 +542,31 @@ const RitualSilencio = () => {
               <article className="rounded-xl border border-border/50 bg-card/60 p-5"><h3 className="font-heading text-lg font-semibold text-foreground mb-2">3. Escolher uma frase</h3><p className="text-sm leading-relaxed text-muted-foreground">Ofereça: “Deste encontro, quero levar…” ou “Por agora, posso deixar em aberto…”. A pessoa pode passar sem responder ou escolher uma frase própria.</p></article>
               <article className="rounded-xl border border-border/50 bg-card/60 p-5"><h3 className="font-heading text-lg font-semibold text-foreground mb-2">4. Fechar sem interpretar</h3><p className="text-sm leading-relaxed text-muted-foreground">Agradeça a participação sem atribuir significado ao silêncio. Não conclua que a pessoa se acalmou, aceitou algo ou revelou uma verdade por não falar.</p></article>
               <article className="rounded-xl border border-border/50 bg-card/60 p-5"><h3 className="font-heading text-lg font-semibold text-foreground mb-2">5. Retorno à rotina</h3><p className="text-sm leading-relaxed text-muted-foreground">Pergunte se está pronta para continuar e se precisa de água, movimento, alguns instantes ou apoio adicional. Ajuste o encerramento à resposta.</p></article></div><article className="mt-4 rounded-xl border border-primary/20 bg-primary/[0.03] p-5"><h3 className="font-heading text-lg font-semibold text-foreground mb-2">Exemplo de fala</h3><p className="text-sm text-muted-foreground leading-relaxed whitespace-pre-line">“Estamos chegando ao fim. Você prefere ouvir uma frase, olhar ao redor em silêncio por alguns instantes ou encerrar agora? Não há resposta certa. Se quiser, escolha algo que deseja levar consigo; também pode não escolher nada. Antes de seguirmos, veja se há algo de que precisa para retomar seu dia.”</p></article><p className="mt-5 text-sm leading-relaxed text-muted-foreground border-l-2 border-primary/40 pl-4">A participação é voluntária. Se a atividade causar desconforto, pause ou encerre. Não use as respostas para diagnosticar, impor interpretações ou substituir apoio profissional.</p></div></div></section>
+      {/* Aprofundamento autoral (Evaldo, 2026-12-18) */}
+      <section className="py-16 border-t border-border/30">
+        <div className="container mx-auto px-6">
+          <div className="max-w-4xl mx-auto">
+            <p className="text-xs uppercase tracking-[0.2em] text-primary mb-3 font-medium">Ferramenta 8 de 8 · Trilha Viver</p>
+            <h2 className="text-2xl md:text-3xl font-heading font-bold text-foreground">A vela que fecha a caverna</h2>
+            <p className="mt-4 text-muted-foreground leading-relaxed">Toda travessia precisa de fechamento. O Ritual encerra com pausa intencional, uma palavra escolhida e um próximo passo possível — o silêncio como parte da linguagem.</p>
+            <div className="mt-8 grid gap-4 md:grid-cols-3">
+              <article className="rounded-xl border border-border/50 bg-card/60 p-5">
+                <h3 className="font-heading font-semibold text-foreground mb-2">Quando usar</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">No fim de uma sessão, de um ciclo ou de um dia difícil, para selar o que foi vivido.</p>
+              </article>
+              <article className="rounded-xl border border-border/50 bg-card/60 p-5">
+                <h3 className="font-heading font-semibold text-foreground mb-2">O que ela não é</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">Não é silêncio vazio nem fuga. É pausa com intenção, palavra e direção.</p>
+              </article>
+              <article className="rounded-xl border border-border/50 bg-card/60 p-5">
+                <h3 className="font-heading font-semibold text-foreground mb-2">Próximo passo</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">De volta à Jornada PADH, para a próxima fase da travessia.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <ScientificValidation tool="ritual-silencio" />{" "}
     </PageLayout>
   );

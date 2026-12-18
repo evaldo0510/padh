@@ -611,6 +611,31 @@ Escolha ou próximo passo possível: …</p>
           </div>
         </div>
       </section>
+      {/* Aprofundamento autoral (Evaldo, 2026-12-18) */}
+      <section className="py-16 border-t border-border/30">
+        <div className="container mx-auto px-6">
+          <div className="max-w-4xl mx-auto">
+            <p className="text-xs uppercase tracking-[0.2em] text-primary mb-3 font-medium">Ferramenta 4 de 8 · Trilha Viver</p>
+            <h2 className="text-2xl md:text-3xl font-heading font-bold text-foreground">O teatro dos eus</h2>
+            <p className="mt-4 text-muted-foreground leading-relaxed">Dentro de cada pessoa há vozes que brigam: a que quer sair, a que tem medo, a que espera. A Encenação coloca essas partes em cena, em poemas-diálogo, para que se escutem.</p>
+            <div className="mt-8 grid gap-4 md:grid-cols-3">
+              <article className="rounded-xl border border-border/50 bg-card/60 p-5">
+                <h3 className="font-heading font-semibold text-foreground mb-2">Quando usar</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">Quando a pessoa está dividida por dentro e uma parte sabota a outra.</p>
+              </article>
+              <article className="rounded-xl border border-border/50 bg-card/60 p-5">
+                <h3 className="font-heading font-semibold text-foreground mb-2">O que ela não é</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">Não é encenação de trauma nem exposição forçada. É diálogo simbólico, com permissão e saída a qualquer momento.</p>
+              </article>
+              <article className="rounded-xl border border-border/50 bg-card/60 p-5">
+                <h3 className="font-heading font-semibold text-foreground mb-2">Próximo passo</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">Reescrita Poética, ferramenta 5: outra forma de narrar a história.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
 
       <ScientificValidation tool="encenacao-poetica" />{" "}
     </PageLayout>

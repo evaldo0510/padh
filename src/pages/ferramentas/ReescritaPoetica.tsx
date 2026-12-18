@@ -620,6 +620,31 @@ const ReescritaPoetica = () => {
           </div>
         </div>
       </section>
+      {/* Aprofundamento autoral (Evaldo, 2026-12-18) */}
+      <section className="py-16 border-t border-border/30">
+        <div className="container mx-auto px-6">
+          <div className="max-w-4xl mx-auto">
+            <p className="text-xs uppercase tracking-[0.2em] text-primary mb-3 font-medium">Ferramenta 5 de 8 · Trilha Viver</p>
+            <h2 className="text-2xl md:text-3xl font-heading font-bold text-foreground">O alquimista do passado</h2>
+            <p className="mt-4 text-muted-foreground leading-relaxed">A Reescrita não apaga o que aconteceu. Ela explora outras formas de narrar a experiência, com imagem e linguagem simbólica, até a história caber de outro jeito dentro da pessoa.</p>
+            <div className="mt-8 grid gap-4 md:grid-cols-3">
+              <article className="rounded-xl border border-border/50 bg-card/60 p-5">
+                <h3 className="font-heading font-semibold text-foreground mb-2">Quando usar</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">Quando uma frase-prisão comanda a vida: “eu sou assim”, “não tem jeito”, “sempre foi assim”.</p>
+              </article>
+              <article className="rounded-xl border border-border/50 bg-card/60 p-5">
+                <h3 className="font-heading font-semibold text-foreground mb-2">O que ela não é</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">Não é negar a dor nem impor interpretação positiva. É ampliar a narrativa sem exigir reviver o acontecimento.</p>
+              </article>
+              <article className="rounded-xl border border-border/50 bg-card/60 p-5">
+                <h3 className="font-heading font-semibold text-foreground mb-2">Próximo passo</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">Verso-Gatilho, ferramenta 6: a palavra que fica para o dia a dia.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <ScientificValidation tool="reescrita-poetica" />{" "}
     </PageLayout>
   );
