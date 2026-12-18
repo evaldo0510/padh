@@ -619,6 +619,31 @@ const PoemaFunil = () => {
               <article className="rounded-xl border border-border/50 bg-card/60 p-5"><h3 className="font-heading text-lg font-semibold text-foreground mb-2">3. Escolher uma imagem</h3><p className="text-sm leading-relaxed text-muted-foreground">Convide a escolher uma metáfora — ponte, janela, pedra, semente, mar ou outra. Pergunte o que ela significa para a própria pessoa; não interprete por ela.</p></article>
               <article className="rounded-xl border border-border/50 bg-card/60 p-5"><h3 className="font-heading text-lg font-semibold text-foreground mb-2">4. Escrever o núcleo poético</h3><p className="text-sm leading-relaxed text-muted-foreground">Complete opcionalmente: “Neste momento, vejo…”; “Uma parte difícil é…”; “O que merece cuidado é…”. Quatro linhas são suficientes; não é preciso revelar detalhes íntimos.</p></article>
               <article className="rounded-xl border border-border/50 bg-card/60 p-5"><h3 className="font-heading text-lg font-semibold text-foreground mb-2">5. Retornar e integrar</h3><p className="text-sm leading-relaxed text-muted-foreground">Olhe ao redor e identifique um detalhe concreto. Pergunte: “O que você quer guardar desta escrita, se algo?” e “Qual seria um passo realista?”. Não exija conclusão nem ação.</p></article></div><article className="mt-4 rounded-xl border border-primary/20 bg-primary/[0.03] p-5"><h3 className="font-heading text-lg font-semibold text-foreground mb-2">Exemplo de percurso</h3><p className="text-sm text-muted-foreground leading-relaxed whitespace-pre-line">Concreto: “Tenho visto papéis acumulados na mesa.”\nPalavra: “Sobrecarga.”\nImagem escolhida pela pessoa: “Uma ponte com caixas em cima.”\nPoema: “A ponte continua aqui, mas está cheia. Não preciso atravessar carregando tudo de uma vez. Posso retirar uma caixa e pedir ajuda com outra.”\nIntegração: “Hoje vou separar uma tarefa e adiar o restante.”</p></article><p className="mt-5 text-sm leading-relaxed text-muted-foreground border-l-2 border-primary/40 pl-4">A participação é voluntária. Se a atividade causar desconforto, pause ou encerre. Não use as respostas para diagnosticar, impor interpretações ou substituir apoio profissional.</p></div></div></section>
+      {/* Aprofundamento autoral (Evaldo, 2026-12-18) */}
+      <section className="py-16 border-t border-border/30">
+        <div className="container mx-auto px-6">
+          <div className="max-w-4xl mx-auto">
+            <p className="text-xs uppercase tracking-[0.2em] text-primary mb-3 font-medium">Ferramenta 3 de 8 · Trilha Viver</p>
+            <h2 className="text-2xl md:text-3xl font-heading font-bold text-foreground">A descida em espiral</h2>
+            <p className="mt-4 text-muted-foreground leading-relaxed">O Poema-Funil conduz da superfície à raiz: começa no que se vê, segue com o que se sente e termina no que não se diz. Cada volta da espiral aprofunda sem forçar.</p>
+            <div className="mt-8 grid gap-4 md:grid-cols-3">
+              <article className="rounded-xl border border-border/50 bg-card/60 p-5">
+                <h3 className="font-heading font-semibold text-foreground mb-2">Quando usar</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">Quando a conversa está na superfície e a pessoa quer descer com segurança, no ritmo dela.</p>
+              </article>
+              <article className="rounded-xl border border-border/50 bg-card/60 p-5">
+                <h3 className="font-heading font-semibold text-foreground mb-2">O que ela não é</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">Não é interrogatório nem escavação forçada. A descida respeita o ritmo e para onde a pessoa consegue ir.</p>
+              </article>
+              <article className="rounded-xl border border-border/50 bg-card/60 p-5">
+                <h3 className="font-heading font-semibold text-foreground mb-2">Próximo passo</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">Encenação Poética, ferramenta 4: as partes internas em cena.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <ScientificValidation tool="poema-funil" />{" "}
     </PageLayout>
   );
