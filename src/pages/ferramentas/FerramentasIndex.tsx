@@ -19,7 +19,7 @@ const FerramentasIndex = () => {
   const toolsAnim = useScrollAnimation(0.15);
   const ferramentas = [
     {
-      numero: 1,
+      numero: 3,
       icon: <ListFilter className="spiritual-icon spiritual-icon-lg" />,
       titulo: "Poema-Funil",
       subtitulo: "A Espiral da Palavra que Desce",
@@ -30,7 +30,7 @@ const FerramentasIndex = () => {
       link: "/ferramentas/poema-funil",
     },
     {
-      numero: 2,
+      numero: 6,
       icon: <KeyRound className="spiritual-icon spiritual-icon-lg" />,
       titulo: "Verso-Gatilho",
       subtitulo: "A Palavra-Chave que Liberta",
@@ -40,7 +40,7 @@ const FerramentasIndex = () => {
       link: "/ferramentas/verso-gatilho",
     },
     {
-      numero: 3,
+      numero: 1,
       icon: <ScanSearch className="spiritual-icon spiritual-icon-lg" />,
       titulo: "Poemadiagnóstico",
       subtitulo: "O Espelho Emocional",
@@ -50,7 +50,7 @@ const FerramentasIndex = () => {
       link: "/ferramentas/poemadiagnostico",
     },
     {
-      numero: 4,
+      numero: 2,
       icon: <NotebookPen className="spiritual-icon spiritual-icon-lg" />,
       titulo: "Caderno de Voz Interna",
       subtitulo: "O Diário do Oráculo",
@@ -60,7 +60,7 @@ const FerramentasIndex = () => {
       link: "/ferramentas/caderno-voz-interna",
     },
     {
-      numero: 5,
+      numero: 4,
       icon: <MessagesSquare className="spiritual-icon spiritual-icon-lg" />,
       titulo: "Encenação Poética Interna",
       subtitulo: "O Teatro dos Eus",
@@ -71,7 +71,7 @@ const FerramentasIndex = () => {
       link: "/ferramentas/encenacao-poetica",
     },
     {
-      numero: 6,
+      numero: 5,
       icon: <FilePenLine className="spiritual-icon spiritual-icon-lg" />,
       titulo: "Reescrita Poética de Narrativas",
       subtitulo: "O Alquimista do Passado",
@@ -81,7 +81,7 @@ const FerramentasIndex = () => {
       link: "/ferramentas/reescrita-poetica",
     },
     {
-      numero: 7,
+      numero: 8,
       icon: <VolumeX className="spiritual-icon spiritual-icon-lg" />,
       titulo: "Ritual do Silêncio Poético",
       subtitulo: "A Vela que Fecha a Caverna",
@@ -92,7 +92,7 @@ const FerramentasIndex = () => {
       link: "/ferramentas/ritual-silencio",
     },
     {
-      numero: 8,
+      numero: 7,
       icon: <AudioLines className="spiritual-icon spiritual-icon-lg" />,
       titulo: "Poesia Hipnótica",
       subtitulo: "O Poder das Palavras",
@@ -156,7 +156,7 @@ const FerramentasIndex = () => {
           {" "}
           <div className="max-w-4xl mx-auto space-y-5">
             {" "}
-            {ferramentas.map((tool) => (
+            {[...ferramentas].sort((a, b) => a.numero - b.numero).map((tool) => (
               <Link key={tool.numero} to={tool.link} className="block group">
                 {" "}
                 <Card className="border-border/50 hover:border-primary/30 transition-all duration-300 hover:shadow-medium">
