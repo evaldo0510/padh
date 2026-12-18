@@ -68,3 +68,9 @@ Testes manuais após deploy em ambiente de homologação: sem login não entra; 
 - Função: apagar/desativar `jarvis-chat` no Supabase ou remover `JARVIS_MODEL_API_KEY` para desligar o cérebro na hora.
 - Banco: a migration é aditiva; rollback é `DROP TABLE public.jarvis_audit_log;` após exportar o que Evaldo quiser guardar.
 - Nenhum dado de membro, cliente ou paciente é tocado por este lote, então o rollback não afeta a operação atual do PADH.
+
+## Ligação do cérebro (2026-12-17)
+
+- Integração GitHub do Supabase conectada por Evaldo: repositório `evaldo0510/padh`, branch de produção `main`, deploy to production ligado.
+- Secret `JARVIS_MODEL_API_KEY` salvo por Evaldo no Supabase com a chave gratuita `jarvis-padh` (Google AI Studio, sem faturamento). Valor nunca registrado aqui.
+- Este merge dispara o deploy da função `jarvis-chat` e da migration de auditoria.
