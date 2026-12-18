@@ -229,7 +229,7 @@ const JarvisFloatingButton: React.FC = () => {
   useEffect(() => {
     if (open && messages.length === 0) {
       const greeting =
-        "Estou aqui, meu irmão. Pode falar — estou ouvindo.";
+        "E aí, meu irmão, como você está? Estou aqui, ouvindo você — me conta como chega hoje, que eu caminho no seu ritmo.";
       setMessages([{ role: "jarvis", text: greeting }]);
       void speak(greeting).then(() => {
         if (openRef.current) listen();
