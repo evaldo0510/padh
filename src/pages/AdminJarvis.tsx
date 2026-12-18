@@ -100,18 +100,26 @@ const AdminJarvis = () => {
   const [voiceOn, setVoiceOn] = useState(true);
   const recognitionRef = useRef<{ stop: () => void } | null>(null);
 
-  // Voz gratuita do navegador: fala em português, sem custo e sem chave.
-  const speak = (text: string) => {
-    if (!voiceOn || !("speechSynthesis" in window)) return;
-    window.speechSynthesis.cancel();
-    const utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = "pt-BR";
-    const voice = window.speechSynthesis
-      .getVoices()
-      .find((item) => item.lang.toLowerCase().startsWith("pt"));
-    if (voice) utterance.voice = voice;
-    utterance.rate = 0.98;
-    window.speechSynthesis.speak(utterance);
+  // Voz natural do servidor (Gemini, gratuita). Sem voz de robô:
+  // se o áudio não vier, fica só o texto.
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const speak = async (text: string) => {
+    if (!voiceOn) return;
+    try {
+      const { data } = await supabase.functions.invoke<{
+        audio_base64?: string;
+        mime?: string;
+      }>("jarvis-chat", { body: { action: "tts", text } });
+      if (!data?.audio_base64) return;
+      audioRef.current?.pause();
+      const audio = new Audio(
+        `data:${data.mime ?? "audio/wav"};base64,${data.audio_base64}`,
+      );
+      audioRef.current = audio;
+      await audio.play();
+    } catch {
+      // Sem áudio, a resposta escrita continua na tela.
+    }
   };
 
   const toggleListening = () => {
@@ -208,7 +216,7 @@ const AdminJarvis = () => {
           ...prev,
           { role: "jarvis", text: payload.reply!, sources: payload.sources },
         ]);
-        speak(payload.reply);
+        void speak(payload.reply);
       } else if (payload?.error === "forbidden" || payload?.error === "unauthorized") {
         setMessages((prev) => [
           ...prev,
@@ -368,9 +376,7 @@ const AdminJarvis = () => {
                       variant="outline"
                       aria-pressed={voiceOn}
                       onClick={() => {
-                        if (voiceOn && "speechSynthesis" in window) {
-                          window.speechSynthesis.cancel();
-                        }
+                        if (voiceOn) audioRef.current?.pause();
                         setVoiceOn((value) => !value);
                       }}
                     >
