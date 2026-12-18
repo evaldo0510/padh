@@ -180,6 +180,34 @@ Deno.serve(async (req) => {
     return json(400, { error: "invalid_message", max_chars: MAX_MESSAGE_CHARS });
   }
 
+
+  // Memória durável do Evaldo (modelada do OpenJarvis: extrair, guardar com
+  // origem e data, recuperar o relevante). Só ele; sem dado de paciente.
+  const { data: memoryRows } = await admin
+    .from("jarvis_memory")
+    .select("fact, created_at")
+    .eq("user_id", user.id)
+    .order("created_at", { ascending: false })
+    .limit(50);
+  const memories = (memoryRows ?? []).map((row) => `- ${row.fact}`).join("\n");
+
+  const learnMatch = message.match(/^jarvis,?\s*aprende isso[:\s-]*(.+)$/is);
+  if (learnMatch) {
+    const fact = learnMatch[1].trim().slice(0, 1000);
+    const { error: learnError } = await admin
+      .from("jarvis_memory")
+      .insert({ user_id: user.id, fact, source: "conversa" });
+    if (learnError) {
+      console.error("jarvis_memory insert failed", learnError.message);
+      return json(502, { error: "memory_error" });
+    }
+    return json(200, {
+      reply: `Aprendido, meu irmão. Guardei na minha memória: "${fact}"`,
+      knowledge_version: KNOWLEDGE_VERSION,
+      sources: ["memoria-evaldo"],
+    });
+  }
+
   const sections = selectKnowledge(command, message);
   const sources = sections.map((s) => s.id);
 
@@ -229,7 +257,7 @@ Deno.serve(async (req) => {
       body: JSON.stringify({
         model: modelName,
         messages: [
-          { role: "system", content: `${JARVIS_RULES}\n\nBase de conhecimento (versão ${KNOWLEDGE_VERSION}):\n\n${context}` },
+          { role: "system", content: `${JARVIS_RULES}\n\nMemória durável do Evaldo (fatos que ele mandou guardar; use com origem, sem inventar além deles):\n${memories || "- (ainda vazia)"}\n\nBase de conhecimento (versão ${KNOWLEDGE_VERSION}):\n\n${context}` },
           { role: "user", content: `[comando: ${command}]\n${message}` },
         ],
         temperature: 0.4,
