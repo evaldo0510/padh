@@ -9,6 +9,7 @@ import { lazy, Suspense } from "react";
 import PageTransition from "./components/layout/PageTransition";
 import { PageSkeleton, SessionSkeleton } from "./components/ui/page-skeleton";
 import PWAPrompt from "./components/layout/PWAPrompt";
+import JarvisFloatingButton from "./components/jarvis/JarvisFloatingButton";
 import PWAUpdatePrompt from "./components/layout/PWAUpdatePrompt";
 import SupabaseErrorBoundary from "./components/layout/SupabaseErrorBoundary";
 import ProtectedRoute from "./components/auth/ProtectedRoute";
@@ -629,6 +630,7 @@ const App = () => {
               <SupabaseErrorBoundary>
                 <AnimatedRoutes />
               </SupabaseErrorBoundary>
+              <JarvisFloatingButton />
             </ProfileProvider>
           </BrowserRouter>
         </TooltipProvider>

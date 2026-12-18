@@ -1,0 +1,244 @@
+import React, { useCallback, useEffect, useRef, useState } from "react";
+import { useLocation } from "react-router-dom";
+import { Feather, Loader2, Mic, Send, X } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
+import { useIsAdmin } from "@/hooks/useIsAdmin";
+
+// Botão flutuante discreto do Jarvis (pedido de Evaldo, 2026-12-18).
+// Só aparece para admin. Um toque abre a conversa e já ativa a escuta;
+// ele responde falando com voz natural e volta a ouvir sozinho.
+
+interface Msg {
+  role: "user" | "jarvis" | "system";
+  text: string;
+}
+
+const JarvisFloatingButton: React.FC = () => {
+  const { isAdmin } = useIsAdmin();
+  const location = useLocation();
+  const [open, setOpen] = useState(false);
+  const [messages, setMessages] = useState<Msg[]>([]);
+  const [draft, setDraft] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [listening, setListening] = useState(false);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const recognitionRef = useRef<{ stop: () => void } | null>(null);
+  const openRef = useRef(false);
+  openRef.current = open;
+
+  const speak = useCallback(async (text: string) => {
+    try {
+      const { data } = await supabase.functions.invoke<{
+        audio_base64?: string;
+        mime?: string;
+      }>("jarvis-chat", { body: { action: "tts", text } });
+      if (!data?.audio_base64) return;
+      audioRef.current?.pause();
+      const audio = new Audio(
+        `data:${data.mime ?? "audio/wav"};base64,${data.audio_base64}`,
+      );
+      audioRef.current = audio;
+      await audio.play();
+      await new Promise<void>((resolve) => {
+        audio.onended = () => resolve();
+        audio.onerror = () => resolve();
+      });
+    } catch {
+      // Sem áudio, o texto continua na tela. Nunca voz de robô.
+    }
+  }, []);
+
+  const listen = useCallback(() => {
+    if (!openRef.current || busy) return;
+    const SpeechRecognition =
+      (window as unknown as { SpeechRecognition?: unknown }).SpeechRecognition ??
+      (window as unknown as { webkitSpeechRecognition?: unknown })
+        .webkitSpeechRecognition;
+    if (!SpeechRecognition) return;
+    const recognition = new (SpeechRecognition as new () => {
+      lang: string;
+      interimResults: boolean;
+      onresult:
+        | ((event: {
+            results: ArrayLike<ArrayLike<{ transcript: string }>>;
+          }) => void)
+        | null;
+      onend: (() => void) | null;
+      onerror: (() => void) | null;
+      start: () => void;
+      stop: () => void;
+    })();
+    recognition.lang = "pt-BR";
+    recognition.interimResults = false;
+    recognition.onresult = (event) => {
+      const transcript = event.results[0]?.[0]?.transcript ?? "";
+      if (transcript.trim()) void sendRef.current(transcript);
+    };
+    recognition.onend = () => setListening(false);
+    recognition.onerror = () => setListening(false);
+    recognitionRef.current = recognition;
+    setListening(true);
+    try {
+      recognition.start();
+    } catch {
+      setListening(false);
+    }
+  }, [busy]);
+
+  const send = useCallback(
+    async (text: string) => {
+      const message = text.trim();
+      if (!message || busy) return;
+      setBusy(true);
+      setMessages((prev) => [...prev, { role: "user", text: message }]);
+      setDraft("");
+      try {
+        const { data, error } = await supabase.functions.invoke<{
+          reply?: string;
+          error?: string;
+          detail?: string;
+        }>("jarvis-chat", { body: { command: "livre", message } });
+        let payload = data ?? null;
+        if (error && !payload) {
+          const context = (error as { context?: Response }).context;
+          if (context) {
+            try {
+              payload = await context.clone().json();
+            } catch {
+              payload = null;
+            }
+          }
+        }
+        const reply =
+          payload?.reply ??
+          payload?.detail ??
+          "Não consegui falar com o Jarvis agora. Nada foi inventado — tente de novo.";
+        setMessages((prev) => [...prev, { role: "jarvis", text: reply }]);
+        setBusy(false);
+        await speak(reply);
+        if (openRef.current) listen();
+      } catch {
+        setMessages((prev) => [
+          ...prev,
+          { role: "system", text: "Falha de conexão com o Jarvis." },
+        ]);
+        setBusy(false);
+      }
+    },
+    [busy, listen, speak],
+  );
+  const sendRef = useRef(send);
+  sendRef.current = send;
+
+  useEffect(() => {
+    if (open && messages.length === 0) {
+      const greeting =
+        "Estou aqui, meu irmão. Pode falar — estou ouvindo.";
+      setMessages([{ role: "jarvis", text: greeting }]);
+      void speak(greeting).then(() => {
+        if (openRef.current) listen();
+      });
+    }
+    if (!open) {
+      recognitionRef.current?.stop();
+      audioRef.current?.pause();
+      setListening(false);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open]);
+
+  if (!isAdmin || location.pathname === "/admin/jarvis") return null;
+
+  return (
+    <>
+      {open && (
+        <div
+          className="fixed bottom-20 right-4 z-50 flex max-h-[70vh] w-[min(92vw,380px)] flex-col overflow-hidden rounded-2xl border border-primary/25 bg-background/95 shadow-2xl backdrop-blur"
+          role="dialog"
+          aria-label="Conversa com o Jarvis"
+        >
+          <div className="flex items-center justify-between border-b border-primary/15 bg-primary/5 px-4 py-3">
+            <p className="flex items-center gap-2 text-sm font-bold">
+              <Feather className="h-4 w-4 text-primary" /> Jarvis
+              {listening && (
+                <span className="flex items-center gap-1 text-xs font-medium text-primary">
+                  <Mic className="h-3 w-3 animate-pulse" /> ouvindo…
+                </span>
+              )}
+              {busy && (
+                <span className="flex items-center gap-1 text-xs font-medium text-muted-foreground">
+                  <Loader2 className="h-3 w-3 animate-spin" /> pensando…
+                </span>
+              )}
+            </p>
+            <button
+              type="button"
+              aria-label="Fechar o Jarvis"
+              className="rounded-full p-1 text-muted-foreground hover:bg-primary/10"
+              onClick={() => setOpen(false)}
+            >
+              <X className="h-4 w-4" />
+            </button>
+          </div>
+          <div className="flex-1 space-y-3 overflow-y-auto p-4" aria-live="polite">
+            {messages.map((msg, index) => (
+              <div
+                key={index}
+                className={
+                  msg.role === "user"
+                    ? "ml-auto max-w-[85%] rounded-2xl border border-primary/20 bg-primary/10 p-3"
+                    : "mr-auto max-w-[85%] rounded-2xl border border-border bg-card p-3"
+                }
+              >
+                <p className="text-sm whitespace-pre-wrap">{msg.text}</p>
+              </div>
+            ))}
+          </div>
+          <form
+            className="flex items-center gap-2 border-t border-primary/15 p-3"
+            onSubmit={(event) => {
+              event.preventDefault();
+              void send(draft);
+            }}
+          >
+            <button
+              type="button"
+              aria-label="Falar com o Jarvis"
+              aria-pressed={listening}
+              className="rounded-full border border-primary/25 p-2 text-primary hover:bg-primary/10"
+              onClick={listen}
+            >
+              <Mic className="h-4 w-4" />
+            </button>
+            <input
+              value={draft}
+              onChange={(event) => setDraft(event.target.value)}
+              placeholder="Ou escreva aqui…"
+              maxLength={4000}
+              className="min-w-0 flex-1 rounded-full border border-border bg-background px-3 py-2 text-sm outline-none focus:border-primary/50"
+            />
+            <button
+              type="submit"
+              aria-label="Enviar"
+              disabled={busy || !draft.trim()}
+              className="rounded-full bg-primary p-2 text-primary-foreground disabled:opacity-40"
+            >
+              <Send className="h-4 w-4" />
+            </button>
+          </form>
+        </div>
+      )}
+      <button
+        type="button"
+        aria-label={open ? "Fechar o Jarvis" : "Abrir o Jarvis e conversar"}
+        aria-expanded={open}
+        onClick={() => setOpen((value) => !value)}
+        className="fixed bottom-4 right-4 z-50 flex h-11 w-11 items-center justify-center rounded-full border border-amber-400/40 bg-[#170D2B]/90 text-amber-300 shadow-lg backdrop-blur transition hover:scale-105"
+      >
+        <Feather className="h-5 w-5" />
+      </button>
+    </>
+  );
+};
+
+export default JarvisFloatingButton;
