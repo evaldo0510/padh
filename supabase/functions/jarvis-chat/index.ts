@@ -304,15 +304,19 @@ Deno.serve(async (req) => {
     ...fullSections.map((s) => `## ${s.title} [${s.id}]\n${s.text.slice(0, 7000)}`),
   ].join("\n\n");
 
-  try {
-    const response = await fetch(`${modelBaseUrl}/chat/completions`, {
+  // Reserva open source (autonomia, 2026-12-18): se o motor principal
+  // travar no limite, tenta o reserva configurado nos secrets
+  // JARVIS_FALLBACK_BASE_URL / JARVIS_FALLBACK_API_KEY / JARVIS_FALLBACK_MODEL
+  // (qualquer servidor compatível: Ollama próprio, Groq, OpenRouter free).
+  const callModel = async (baseUrl: string, key: string, model: string) =>
+    fetch(`${baseUrl.replace(/\/$/, "")}/chat/completions`, {
       method: "POST",
       headers: {
-        Authorization: `Bearer ${modelKey}`,
+        Authorization: `Bearer ${key}`,
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        model: modelName,
+        model,
         messages: [
           { role: "system", content: `${JARVIS_RULES}\n\nMemória durável do Evaldo (fatos que ele mandou guardar; use com origem, sem inventar além deles):\n${memories || "- (ainda vazia)"}\n\nBase de conhecimento (versão ${KNOWLEDGE_VERSION}):\n\n${context}` },
           { role: "user", content: `[comando: ${command}]\n${message}` },
@@ -322,6 +326,18 @@ Deno.serve(async (req) => {
         reasoning_effort: "low",
       }),
     });
+
+  try {
+    let response = await callModel(modelBaseUrl, modelKey, modelName);
+    if (!response.ok) {
+      const fallbackUrl = Deno.env.get("JARVIS_FALLBACK_BASE_URL");
+      const fallbackKey = Deno.env.get("JARVIS_FALLBACK_API_KEY");
+      const fallbackModel = Deno.env.get("JARVIS_FALLBACK_MODEL");
+      if (fallbackUrl && fallbackKey && fallbackModel) {
+        console.error("jarvis primary failed, using fallback", response.status);
+        response = await callModel(fallbackUrl, fallbackKey, fallbackModel);
+      }
+    }
 
     if (!response.ok) {
       await audit("model_error");
