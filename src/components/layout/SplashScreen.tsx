@@ -13,7 +13,13 @@ const SplashScreen: React.FC<SplashScreenProps> = ({ onComplete, isLoading = tru
 
   useEffect(() => {
     const timer = setTimeout(() => setMinTimeElapsed(true), 500);
-    return () => clearTimeout(timer);
+    // Trava de segurança: a tela de carregamento nunca bloqueia o site.
+    // Depois de 2,5s ela sai de qualquer jeito, mesmo se algo travar.
+    const hardCap = setTimeout(() => setShow(false), 2500);
+    return () => {
+      clearTimeout(timer);
+      clearTimeout(hardCap);
+    };
   }, []);
 
   useEffect(() => {
