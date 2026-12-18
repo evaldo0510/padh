@@ -21,6 +21,7 @@ import {
   KNOWLEDGE_VERSION,
   selectKnowledge,
 } from "./knowledge.ts";
+import { selectFullKnowledge } from "./knowledge-full.ts";
 
 const COMMANDS = new Set([
   "livre",
@@ -243,9 +244,11 @@ Deno.serve(async (req) => {
     });
   }
 
-  const context = sections
-    .map((s) => `## ${s.title} [${s.id}]\n${s.text}`)
-    .join("\n\n");
+  const fullSections = selectFullKnowledge(message);
+  const context = [
+    ...sections.map((s) => `## ${s.title} [${s.id}]\n${s.text}`),
+    ...fullSections.map((s) => `## ${s.title} [${s.id}]\n${s.text}`),
+  ].join("\n\n");
 
   try {
     const response = await fetch(`${modelBaseUrl}/chat/completions`, {
