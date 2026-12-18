@@ -75,7 +75,7 @@ Deno.serve(async (req) => {
   const supabaseUrl = Deno.env.get("SUPABASE_URL");
   const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
   const adminEmail = (Deno.env.get("PADH_ADMIN_EMAIL") ?? "").trim().toLowerCase();
-  if (!supabaseUrl || !serviceRoleKey || !adminEmail) {
+  if (!supabaseUrl || !serviceRoleKey) {
     // Fail closed: sem configuração de admin no servidor, ninguém entra.
     return json(503, {
       error: "not_configured",
@@ -95,7 +95,9 @@ Deno.serve(async (req) => {
   const user = userData?.user;
   if (userError || !user) return json(401, { error: "unauthorized" });
 
-  if ((user.email ?? "").trim().toLowerCase() !== adminEmail) {
+  // PADH_ADMIN_EMAIL é trava extra opcional: se configurado, o e-mail precisa
+  // bater; a trava principal é o papel admin verificado abaixo no servidor.
+  if (adminEmail && (user.email ?? "").trim().toLowerCase() !== adminEmail) {
     return json(403, { error: "forbidden" });
   }
 
@@ -140,11 +142,14 @@ Deno.serve(async (req) => {
   };
 
   const modelKey = Deno.env.get("JARVIS_MODEL_API_KEY");
-  const modelName = Deno.env.get("JARVIS_MODEL_NAME");
+  // Padrão gratuito decidido por Evaldo (17/12/2026): Gemini free tier, sem
+  // faturamento; secrets JARVIS_MODEL_NAME/BASE_URL trocam sem mexer no código.
+  const modelName = Deno.env.get("JARVIS_MODEL_NAME") ?? "gemini-2.5-flash";
   const modelBaseUrl = (
-    Deno.env.get("JARVIS_MODEL_BASE_URL") ?? "https://api.openai.com/v1"
+    Deno.env.get("JARVIS_MODEL_BASE_URL") ??
+    "https://generativelanguage.googleapis.com/v1beta/openai"
   ).replace(/\/$/, "");
-  if (!modelKey || !modelName) {
+  if (!modelKey) {
     await audit("not_configured");
     return json(503, {
       error: "not_configured",
