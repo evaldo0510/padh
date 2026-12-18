@@ -6,12 +6,15 @@ import {
   Wrench,
   Filter,
   Search,
+  BookOpen,
+  Brain,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import PageLayout from "@/components/layout/PageLayout";
+import { Link } from "react-router-dom";
 import { StudyCard } from "@/components/sections/ScientificValidation";
 import heroImage from "@/assets/hero-ciencia-poesia.webp";
 import ScienceStats from "@/components/sections/ScienceStats";
@@ -108,7 +111,7 @@ estudos publicados em revistas internacionais validam o uso terapêutico da poes
       seo={{
         title: "Ciência da Poesia — Estudos Científicos",
         description: `Mais de ${scientificStudies.length}
-estudos publicados em revistas como Science, WHO e NeuroImage validam o uso terapêutico da poesia. Conheça a base científica do P.A.D.H.`,
+estudos sobre poesia, linguagem e cérebro reunidos como base de leitura do PADH, separando evidência, hipótese e proposta autoral.`,
         path: "/ciencia-da-poesia",
         jsonLd,
       }}
@@ -136,10 +139,9 @@ estudos publicados em revistas como Science, WHO e NeuroImage validam o uso tera
             <p className="text-xl text-muted-foreground leading-relaxed max-w-2xl mx-auto">
               {" "}
               {scientificStudies.length}
-              estudos publicados em revistas internacionais como{" "}
-              <em>Science</em>, <em>WHO</em> e <em>NeuroImage</em> fundamentam o
-              uso terapêutico da poesia — e validam cada ferramenta
-              P.A.D.H.{" "}
+              estudos sobre poesia, linguagem e cérebro, reunidos como base
+              de leitura — separando evidência, hipótese e proposta autoral
+              da PCH.{" "}
             </p>{" "}
             <div className="mx-auto w-full max-w-lg mt-6">
               {" "}
@@ -154,6 +156,31 @@ estudos publicados em revistas como Science, WHO e NeuroImage validam o uso tera
           </div>{" "}
         </div>{" "}
       </section>{" "}
+
+      {/* Sequência da Ciência (organização de Evaldo, 2026-12-18) */}
+      <section className="py-12 border-b border-border/20">
+        <div className="container mx-auto px-6 max-w-5xl">
+          <p className="text-xs uppercase tracking-[0.3em] text-primary font-bold text-center">Trilha Ciência</p>
+          <h2 className="mt-2 text-3xl font-black tracking-tight text-center">A sequência da base</h2>
+          <div className="mt-8 grid gap-4 md:grid-cols-3">
+            <Link to="/fundamentacao" className="rounded-2xl border border-border/50 bg-card/60 p-5 hover:border-primary/40 transition-colors">
+              <div className="flex items-center justify-between"><BookOpen className="h-6 w-6 text-primary" /><span className="text-xs font-black text-muted-foreground">1</span></div>
+              <h3 className="mt-3 font-bold">Fundamentação</h3>
+              <p className="mt-1 text-sm text-muted-foreground">Os conceitos que sustentam a abordagem.</p>
+            </Link>
+            <div className="rounded-2xl border border-primary/30 bg-primary/5 p-5">
+              <div className="flex items-center justify-between"><FlaskConical className="h-6 w-6 text-primary" /><span className="text-xs font-black text-muted-foreground">2</span></div>
+              <h3 className="mt-3 font-bold">Estudos</h3>
+              <p className="mt-1 text-sm text-muted-foreground">A biblioteca de estudos, com fonte e cautela.</p>
+            </div>
+            <Link to="/mapa-cerebral" className="rounded-2xl border border-border/50 bg-card/60 p-5 hover:border-primary/40 transition-colors">
+              <div className="flex items-center justify-between"><Brain className="h-6 w-6 text-primary" /><span className="text-xs font-black text-muted-foreground">3</span></div>
+              <h3 className="mt-3 font-bold">Mapa cerebral</h3>
+              <p className="mt-1 text-sm text-muted-foreground">Como a linguagem poética toca o cérebro.</p>
+            </Link>
+          </div>
+        </div>
+      </section>
       <ScienceStats /> {/* Search + Filters + Content */}
       <section className="py-16">
         {" "}
