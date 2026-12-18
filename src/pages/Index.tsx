@@ -177,7 +177,7 @@ const Index = () => {
             </h1>
             {/* Subtitle */}
             <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-              O <strong className="text-foreground">PADH</strong> organiza o estudo da metodologia <strong className="text-foreground">PCH</strong> em uma trilha progressiva, com fundamentos, práticas e módulos conectados.
+              A <strong className="text-foreground">PCH</strong> é uma abordagem, uma linguagem única de comunicação verbal e não verbal. O <strong className="text-foreground">PADH</strong> é a ferramenta onde ela vive: Poesia Aplicada ao Desenvolvimento Humano.
             </p>
             {/* CTA */}
             <div className="flex flex-col sm:flex-row gap-3 justify-center pt-4">
@@ -223,25 +223,25 @@ const Index = () => {
         <div className="absolute inset-0 gradient-warm" />
         <div className="relative container mx-auto max-w-6xl px-6 md:px-8">
           <div className="mx-auto max-w-3xl text-center">
-            <p className="section-label">Comece por aqui</p>
-            <h2 className="section-title">Uma amostra. Um caminho para aprofundar.</h2>
-            <p className="section-subtitle mt-4">Conheça os fundamentos da Poesia Cognitiva Hipnótica e explore uma trilha de estudos que conecta linguagem, reflexão e prática. Os materiais completos, exercícios guiados e ferramentas detalhadas ficam na área de membros.</p>
+            <p className="section-label">As trilhas do PADH</p>
+            <h2 className="section-title">Viver. Formar. Ciência.</h2>
+            <p className="section-subtitle mt-4">Três trilhas, uma só ferramenta: viver a abordagem, formar-se nela e conhecer a ciência por trás dela.</p>
           </div>
           <div className="mt-10 grid gap-5 md:grid-cols-3">
             <div className="glass-card rounded-2xl border border-border/50 p-6">
               <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary"><BookOpen className="h-5 w-5" /></div>
-              <h3 className="mb-2 text-lg font-semibold">Fundamentos</h3>
-              <p className="text-sm leading-relaxed text-muted-foreground">Uma visão inicial dos conceitos, da estrutura de estudo e dos cuidados de aplicação.</p>
+              <h3 className="mb-2 text-lg font-semibold">Viver</h3>
+              <p className="text-sm leading-relaxed text-muted-foreground">Jornada PADH, ferramentas, Biblioteca de Práticas e diagnóstico — a sua travessia pessoal, com Prisão Interior como porta de entrada.</p>
             </div>
             <div className="glass-card rounded-2xl border border-border/50 p-6">
               <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary"><Feather className="h-5 w-5" /></div>
-              <h3 className="mb-2 text-lg font-semibold">Ferramentas poéticas</h3>
-              <p className="text-sm leading-relaxed text-muted-foreground">Conheça as propostas e seus objetivos. Os roteiros completos e exercícios ficam reservados aos membros.</p>
+              <h3 className="mb-2 text-lg font-semibold">Formar</h3>
+              <p className="text-sm leading-relaxed text-muted-foreground">Formação em PCH para quem quer aprofundar e aplicar a abordagem com outras pessoas.</p>
             </div>
             <div className="glass-card rounded-2xl border border-border/50 p-6">
               <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary"><GraduationCap className="h-5 w-5" /></div>
-              <h3 className="mb-2 text-lg font-semibold">Cursos e vídeos</h3>
-              <p className="text-sm leading-relaxed text-muted-foreground">Acesse a trilha de formação e acompanhe conteúdos complementares na área de membros.</p>
+              <h3 className="mb-2 text-lg font-semibold">Ciência</h3>
+              <p className="text-sm leading-relaxed text-muted-foreground">A base por trás da abordagem: fundamentação, estudos e o mapa cerebral da poesia.</p>
             </div>
           </div>
           <div className="mt-10 rounded-3xl border border-primary/20 bg-card/70 p-8 text-center md:p-12">
