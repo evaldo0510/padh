@@ -217,6 +217,50 @@ Deno.serve(async (req) => {
     });
   }
 
+  // Pesquisa real (regra de Evaldo, 2026-12-18): o Jarvis não inventa.
+  // Pediu pesquisa/informação atual, busca na internet com fontes.
+  if (/pesquis|busca.*(internet|web|fora)|informa[cç][aã]o atual|not[ií]cia/i.test(message)) {
+    const searchKey = Deno.env.get("JARVIS_MODEL_API_KEY");
+    if (searchKey) {
+      try {
+        const searchResponse = await fetch(
+          "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
+          {
+            method: "POST",
+            headers: { "x-goog-api-key": searchKey, "Content-Type": "application/json" },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: `Pesquise e responda em português brasileiro, só com informação real encontrada, citando as fontes. Se não encontrar, diga que não encontrou — nunca invente. Pergunta do Evaldo: ${message}` }] }],
+              tools: [{ google_search: {} }],
+            }),
+          },
+        );
+        const searchData = await searchResponse.json();
+        const parts = searchData?.candidates?.[0]?.content?.parts ?? [];
+        const answer = parts.map((part: { text?: string }) => part.text ?? "").join("").trim();
+        const chunks = searchData?.candidates?.[0]?.groundingMetadata?.groundingChunks ?? [];
+        const sourcesList = chunks
+          .map((chunk: { web?: { title?: string; uri?: string } }) =>
+            chunk.web?.uri ? `- ${chunk.web.title ?? "Fonte"}: ${chunk.web.uri}` : "")
+          .filter(Boolean)
+          .slice(0, 5);
+        if (answer) {
+          return json(200, {
+            reply: sourcesList.length ? `${answer}\n\nFontes:\n${sourcesList.join("\n")}` : answer,
+            knowledge_version: KNOWLEDGE_VERSION,
+            sources: ["pesquisa-web"],
+          });
+        }
+      } catch (error) {
+        console.error("jarvis search unreachable", String(error));
+      }
+    }
+    return json(200, {
+      reply: "Não consegui pesquisar agora, meu irmão — e eu não invento. Tente de novo em instantes.",
+      knowledge_version: KNOWLEDGE_VERSION,
+      sources: ["pesquisa-web"],
+    });
+  }
+
   const sections = selectKnowledge(command, message);
   const sources = sections.map((s) => s.id);
 

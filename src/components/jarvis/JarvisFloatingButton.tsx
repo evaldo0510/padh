@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { Feather, Loader2, Mic, Send, Volume2, X } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useIsAdmin } from "@/hooks/useIsAdmin";
@@ -35,6 +35,7 @@ const JarvisFloatingButton: React.FC = () => {
     };
   }, []);
   const location = useLocation();
+  const navigate = useNavigate();
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState<Msg[]>([]);
   const [draft, setDraft] = useState("");
@@ -135,6 +136,36 @@ const JarvisFloatingButton: React.FC = () => {
     async (text: string) => {
       const message = text.trim();
       if (!message || busy) return;
+      // Abrir e buscar dentro do próprio site por voz (2026-12-18).
+      const lower = message.toLowerCase();
+      const routes: Array<[RegExp, string, string]> = [
+        [/livro[- ]curso|livro do padh/, "/livro-curso", "o Livro-Curso"],
+        [/jornada/, "/jornada", "a Jornada"],
+        [/ferramenta/, "/ferramentas", "as Ferramentas"],
+        [/biblioteca/, "/biblioteca-exercicios", "a Biblioteca de Exercícios"],
+        [/forma[cç][aã]o|curso/, "/formacao", "a Formação"],
+        [/ci[eê]ncia/, "/ciencia-da-poesia", "a Ciência da Poesia"],
+        [/diagn[oó]stico/, "/diagnosticos", "os Diagnósticos"],
+        [/pris[aã]o interior/, "/prisao-interior", "o Prisão Interior"],
+        [/planos|pre[cç]o/, "/planos", "os Planos"],
+        [/explorar|v[ií]deo/, "/explorar", "o Explorar"],
+        [/in[ií]cio|home|p[aá]gina principal/, "/", "o Início"],
+        [/painel|dashboard|minha [aá]rea/, "/dashboard", "seu painel"],
+      ];
+      if (/^(jarvis,?\s*)?(abre|abrir|vai para|ir para|mostra|mostrar)\b/.test(lower)) {
+        const hit = routes.find(([pattern]) => pattern.test(lower));
+        if (hit) {
+          setMessages((prev) => [
+            ...prev,
+            { role: "user", text: message },
+            { role: "jarvis", text: `Abrindo ${hit[2]} para você, meu irmão.` },
+          ]);
+          setDraft("");
+          navigate(hit[1]);
+          void speak(`Abrindo ${hit[2]} para você, meu irmão.`);
+          return;
+        }
+      }
       setBusy(true);
       setMessages((prev) => [...prev, { role: "user", text: message }]);
       setDraft("");
@@ -171,7 +202,7 @@ const JarvisFloatingButton: React.FC = () => {
         setBusy(false);
       }
     },
-    [busy, listen, speak],
+    [busy, listen, navigate, speak],
   );
   // Leitura em voz natural (pedido de Evaldo, 2026-12-18): lê o texto
   // selecionado ou o conteúdo principal da página, frase a frase.
