@@ -73,6 +73,7 @@ const VendaPoesiaHipnotica = lazy(
 const CienciaPoesia = lazy(() => import("./pages/CienciaPoesia"));
 const ComboPADH = lazy(() => import("./pages/ComboPADH"));
 const Admin = lazy(() => import("./pages/Admin"));
+const AdminJarvis = lazy(() => import("./pages/AdminJarvis"));
 const Prontuario = lazy(() => import("./pages/Prontuario"));
 const RecursosClinicos = lazy(() => import("./pages/RecursosClinicos"));
 const Dashboard = lazy(() => import("./pages/Dashboard"));
@@ -381,6 +382,16 @@ const AnimatedRoutes = () => {
               <PageTransition>
                 <ProtectedRoute requireAdmin authMessage="Acesso restrito a administradores.">
                   <AdminPWADiagnostics />
+                </ProtectedRoute>
+              </PageTransition>
+            }
+          />
+          <Route
+            path="/admin/jarvis"
+            element={
+              <PageTransition>
+                <ProtectedRoute requireAdmin authMessage="Acesso restrito a administradores.">
+                  <AdminJarvis />
                 </ProtectedRoute>
               </PageTransition>
             }

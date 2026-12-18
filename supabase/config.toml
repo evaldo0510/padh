@@ -1,1 +1,3 @@
 project_id = "njbgkrgynskcbwomipua"
+[functions.jarvis-chat]
+verify_jwt = true
