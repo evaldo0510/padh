@@ -110,12 +110,12 @@ const Formacao = () => {
             Formação em <span className="text-primary italic">PCH</span>
           </h1>
           <p className="text-muted-foreground text-lg md:text-2xl max-w-2xl mx-auto mb-10 leading-relaxed">
-            Domine a <strong className="text-foreground">Poesia Cognitiva Hipnótica</strong> e transforme sua prática clínica com a metodologia que une neurociência e arte.
+            Aprofunde-se na <strong className="text-foreground">Poesia Cognitiva Hipnótica</strong>, a abordagem de linguagem única, e aprenda a aplicá-la com outras pessoas dentro do PADH.
           </p>
           <div className="flex flex-wrap justify-center gap-8 text-sm font-medium mb-12">
             <div className="flex items-center gap-2 bg-background/50 backdrop-blur-sm px-4 py-2 rounded-full border border-border/50">
               <Clock className="w-4 h-4 text-primary" />
-              <span>Carga horária: 40h+</span>
+              <span>8 módulos em 4 etapas</span>
             </div>
             <div className="flex items-center gap-2 bg-background/50 backdrop-blur-sm px-4 py-2 rounded-full border border-border/50">
               <Users className="w-4 h-4 text-primary" />
@@ -136,6 +136,28 @@ const Formacao = () => {
             <Button size="lg" variant="ghost" asChild className="px-8 rounded-full">
               <a href="#trilha-pch">Explorar trilha de estudos <ArrowRight className="ml-2 w-4 h-4" /></a>
             </Button>
+          </div>
+        </div>
+      </section>
+
+
+      {/* Sequência do Formar (organização de Evaldo, 2026-12-18) */}
+      <section className="py-16 border-b border-border/20">
+        <div className="container mx-auto px-6 max-w-6xl">
+          <p className="text-xs uppercase tracking-[0.3em] text-primary font-bold text-center">Trilha Formar</p>
+          <h2 className="mt-2 text-3xl md:text-4xl font-black tracking-tight text-center">A sequência da formação</h2>
+          <p className="mt-2 max-w-2xl mx-auto text-center text-muted-foreground">Quatro etapas, oito módulos: da escuta à sessão completa, sem pular degrau.</p>
+          <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+            {ETAPAS_ESTUDO_PCH.map((etapa) => (
+              <div key={etapa.numero} className="rounded-2xl border border-border/50 bg-card/60 p-5">
+                <div className="flex items-center justify-between">
+                  <GraduationCap className="h-6 w-6 text-primary" />
+                  <span className="text-xs font-black text-muted-foreground">Etapa {etapa.numero}</span>
+                </div>
+                <h3 className="mt-3 font-bold">{etapa.titulo}</h3>
+                <p className="mt-1 text-sm text-muted-foreground">{etapa.descricao}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
