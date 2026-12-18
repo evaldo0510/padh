@@ -92,12 +92,11 @@ const PWAUpdatePrompt = () => {
     let verifyTimeout: number | undefined;
     // Atualização automática ao vivo (pedido de Evaldo, 2026-12-18):
     // versão nova do Jarvis/sistema/site entra sozinha, sem tocar em nada.
-    const hadController = Boolean(navigator.serviceWorker.controller);
     const onControllerChange = () => {
-      pwaDebugLog("controllerchange", "New SW took control");
-      if (!hadController) return; // primeira instalação não recarrega
-      if (!acquireReloadLock("auto update controllerchange")) return;
-      window.location.reload();
+      // Sem recarregar à força: no iPhone isso derrubava o aplicativo
+      // (relato de Evaldo, 2026-12-18). A versão nova já está ativa para
+      // a próxima abertura; a checagem periódica continua valendo.
+      pwaDebugLog("controllerchange", "New SW took control; applies next open");
     };
     navigator.serviceWorker.addEventListener("controllerchange", onControllerChange);
 
