@@ -1,6 +1,7 @@
 import React, { useRef, useState } from "react";
 import PageLayout from "@/components/layout/PageLayout";
 import { supabase } from "@/integrations/supabase/client";
+import JarvisAccessManager from "@/components/jarvis/JarvisAccessManager";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -409,6 +410,7 @@ const AdminJarvis = () => {
               </form>
             </CardContent>
           </Card>
+          <JarvisAccessManager />
         </div>
       </section>
     </PageLayout>
