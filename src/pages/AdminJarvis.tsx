@@ -9,9 +9,13 @@ import {
   Bot,
   Feather,
   Loader2,
+  Mic,
+  MicOff,
   Send,
   ShieldCheck,
   TriangleAlert,
+  Volume2,
+  VolumeX,
 } from "lucide-react";
 
 // Jarvis do PADH — Fase 1 (fechado: só Evaldo, allowlist/admin).
@@ -88,10 +92,77 @@ const AdminJarvis = () => {
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
       role: "system",
-      text: "Protótipo da Fase 1: Jarvis fechado do Evaldo dentro do PADH, só para ele estudar PADH/PCH. Se o cérebro ainda não estiver ligado no servidor, eu aviso aqui — sem fingir resposta.",
+      text: "Jarvis fechado do Evaldo dentro do PADH, só para ele estudar PADH/PCH. Toque em Falar com o Jarvis e pergunte em voz alta — eu respondo falando e por escrito.",
     },
   ]);
   const [sending, setSending] = useState(false);
+  const [listening, setListening] = useState(false);
+  const [voiceOn, setVoiceOn] = useState(true);
+  const recognitionRef = useRef<{ stop: () => void } | null>(null);
+
+  // Voz natural do servidor (Gemini, gratuita). Sem voz de robô:
+  // se o áudio não vier, fica só o texto.
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const speak = async (text: string) => {
+    if (!voiceOn) return;
+    try {
+      const { data } = await supabase.functions.invoke<{
+        audio_base64?: string;
+        mime?: string;
+      }>("jarvis-chat", { body: { action: "tts", text } });
+      if (!data?.audio_base64) return;
+      audioRef.current?.pause();
+      const audio = new Audio(
+        `data:${data.mime ?? "audio/wav"};base64,${data.audio_base64}`,
+      );
+      audioRef.current = audio;
+      await audio.play();
+    } catch {
+      // Sem áudio, a resposta escrita continua na tela.
+    }
+  };
+
+  const toggleListening = () => {
+    if (listening) {
+      recognitionRef.current?.stop();
+      setListening(false);
+      return;
+    }
+    const SpeechRecognition =
+      (window as unknown as { SpeechRecognition?: unknown }).SpeechRecognition ??
+      (window as unknown as { webkitSpeechRecognition?: unknown })
+        .webkitSpeechRecognition;
+    if (!SpeechRecognition) {
+      setMessages((prev) => [
+        ...prev,
+        {
+          role: "system",
+          text: "Este navegador não tem reconhecimento de voz. No Chrome do computador funciona; por aqui, pode escrever.",
+        },
+      ]);
+      return;
+    }
+    const recognition = new (SpeechRecognition as new () => {
+      lang: string;
+      interimResults: boolean;
+      onresult: ((event: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void) | null;
+      onend: (() => void) | null;
+      onerror: (() => void) | null;
+      start: () => void;
+      stop: () => void;
+    })();
+    recognition.lang = "pt-BR";
+    recognition.interimResults = false;
+    recognition.onresult = (event) => {
+      const transcript = event.results[0]?.[0]?.transcript ?? "";
+      if (transcript.trim()) void send(transcript, "livre");
+    };
+    recognition.onend = () => setListening(false);
+    recognition.onerror = () => setListening(false);
+    recognitionRef.current = recognition;
+    setListening(true);
+    recognition.start();
+  };
   const [notConfigured, setNotConfigured] = useState(false);
   const listRef = useRef<HTMLDivElement>(null);
 
@@ -145,6 +216,7 @@ const AdminJarvis = () => {
           ...prev,
           { role: "jarvis", text: payload.reply!, sources: payload.sources },
         ]);
+        void speak(payload.reply);
       } else if (payload?.error === "forbidden" || payload?.error === "unauthorized") {
         setMessages((prev) => [
           ...prev,
@@ -298,9 +370,41 @@ const AdminJarvis = () => {
                   <p className="text-xs text-muted-foreground">
                     Publicar, enviar ou cobrar só com sua aprovação na versão exata.
                   </p>
-                  <Button type="submit" disabled={sending || !draft.trim()}>
-                    <Send className="w-4 h-4 mr-2" /> Enviar
-                  </Button>
+                  <div className="flex items-center gap-2">
+                    <Button
+                      type="button"
+                      variant="outline"
+                      aria-pressed={voiceOn}
+                      onClick={() => {
+                        if (voiceOn) audioRef.current?.pause();
+                        setVoiceOn((value) => !value);
+                      }}
+                    >
+                      {voiceOn ? (
+                        <Volume2 className="w-4 h-4 mr-2" />
+                      ) : (
+                        <VolumeX className="w-4 h-4 mr-2" />
+                      )}
+                      {voiceOn ? "Voz ligada" : "Voz desligada"}
+                    </Button>
+                    <Button
+                      type="button"
+                      variant={listening ? "default" : "outline"}
+                      aria-pressed={listening}
+                      disabled={sending}
+                      onClick={toggleListening}
+                    >
+                      {listening ? (
+                        <MicOff className="w-4 h-4 mr-2" />
+                      ) : (
+                        <Mic className="w-4 h-4 mr-2" />
+                      )}
+                      {listening ? "Ouvindo… toque para parar" : "Falar com o Jarvis"}
+                    </Button>
+                    <Button type="submit" disabled={sending || !draft.trim()}>
+                      <Send className="w-4 h-4 mr-2" /> Enviar
+                    </Button>
+                  </div>
                 </div>
               </form>
             </CardContent>

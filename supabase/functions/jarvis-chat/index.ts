@@ -118,6 +118,61 @@ Deno.serve(async (req) => {
     return json(400, { error: "invalid_json" });
   }
   const input = (body ?? {}) as Record<string, unknown>;
+  // Voz natural (pedido de Evaldo: sem voz de robô). Mesma chave gratuita,
+  // modelo de fala do Gemini; devolve WAV em base64 para o app tocar.
+  if (input.action === "tts") {
+    const text = typeof input.text === "string" ? input.text.trim().slice(0, 1500) : "";
+    if (!text) return json(400, { error: "invalid_text" });
+    const ttsKey = Deno.env.get("JARVIS_MODEL_API_KEY");
+    if (!ttsKey) return json(503, { error: "not_configured" });
+    try {
+      const ttsResponse = await fetch(
+        "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent",
+        {
+          method: "POST",
+          headers: { "x-goog-api-key": ttsKey, "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: `Leia em português brasileiro, com voz masculina natural, calma e acolhedora, sem pressa: ${text}` }] }],
+            generationConfig: {
+              responseModalities: ["AUDIO"],
+              speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: "Charon" } } },
+            },
+          }),
+        },
+      );
+      if (!ttsResponse.ok) {
+        console.error("jarvis tts error", ttsResponse.status);
+        return json(502, { error: "tts_error" });
+      }
+      const ttsData = await ttsResponse.json();
+      const inline = ttsData?.candidates?.[0]?.content?.parts?.[0]?.inlineData;
+      if (!inline?.data) return json(502, { error: "tts_empty" });
+      // PCM 16-bit 24kHz mono -> WAV
+      const pcm = Uint8Array.from(atob(inline.data), (c) => c.charCodeAt(0));
+      const wav = new Uint8Array(44 + pcm.length);
+      const view = new DataView(wav.buffer);
+      const writeText = (offset: number, value: string) => {
+        for (let i = 0; i < value.length; i++) view.setUint8(offset + i, value.charCodeAt(i));
+      };
+      writeText(0, "RIFF"); view.setUint32(4, 36 + pcm.length, true);
+      writeText(8, "WAVE"); writeText(12, "fmt ");
+      view.setUint32(16, 16, true); view.setUint16(20, 1, true);
+      view.setUint16(22, 1, true); view.setUint32(24, 24000, true);
+      view.setUint32(28, 48000, true); view.setUint16(32, 2, true);
+      view.setUint16(34, 16, true); writeText(36, "data");
+      view.setUint32(40, pcm.length, true);
+      wav.set(pcm, 44);
+      let binary = "";
+      for (let i = 0; i < wav.length; i += 8192) {
+        binary += String.fromCharCode(...wav.subarray(i, i + 8192));
+      }
+      return json(200, { audio_base64: btoa(binary), mime: "audio/wav" });
+    } catch (error) {
+      console.error("jarvis tts unreachable", String(error));
+      return json(502, { error: "tts_unreachable" });
+    }
+  }
+
   const command = typeof input.command === "string" ? input.command : "livre";
   const message = typeof input.message === "string" ? input.message.trim() : "";
   if (!COMMANDS.has(command)) return json(400, { error: "invalid_command" });
