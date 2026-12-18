@@ -90,17 +90,39 @@ const PWAUpdatePrompt = () => {
     let isUnmounted = false;
     let verifyInterval: number | undefined;
     let verifyTimeout: number | undefined;
+    // Atualização automática ao vivo (pedido de Evaldo, 2026-12-18):
+    // versão nova do Jarvis/sistema/site entra sozinha, sem tocar em nada.
+    const hadController = Boolean(navigator.serviceWorker.controller);
     const onControllerChange = () => {
-      // vite-plugin-pwa is the single owner of autoUpdate and performs the
-      // reload after activation. This listener is diagnostic only; reloading
-      // here as well caused a second reload (and also reloaded on first install).
-      pwaDebugLog("controllerchange", "New SW took control; autoUpdate owns reload");
+      pwaDebugLog("controllerchange", "New SW took control");
+      if (!hadController) return; // primeira instalação não recarrega
+      if (!acquireReloadLock("auto update controllerchange")) return;
+      window.location.reload();
     };
     navigator.serviceWorker.addEventListener("controllerchange", onControllerChange);
 
     navigator.serviceWorker.getRegistration().then((reg) => {
       if (!reg || isUnmounted) return;
       setRegistration(reg);
+
+      // Procura versão nova a cada minuto e ao voltar para o aplicativo.
+      const checkForUpdate = () => {
+        reg.update().catch(() => {});
+      };
+      checkForUpdate();
+      const updateInterval = window.setInterval(checkForUpdate, 60_000);
+      const onVisible = () => {
+        if (document.visibilityState === "visible") checkForUpdate();
+      };
+      document.addEventListener("visibilitychange", onVisible);
+      window.addEventListener("focus", checkForUpdate);
+      const cleanupAutoUpdate = () => {
+        window.clearInterval(updateInterval);
+        document.removeEventListener("visibilitychange", onVisible);
+        window.removeEventListener("focus", checkForUpdate);
+      };
+      (reg as unknown as { __cleanupAutoUpdate?: () => void }).__cleanupAutoUpdate =
+        cleanupAutoUpdate;
 
       // Periodic runtime verification: confirm critical assets are not stale.
       // Runs every 2 minutes; logs to debug history if a stale response is detected.
