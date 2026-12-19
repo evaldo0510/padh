@@ -50,6 +50,7 @@ export const NAV_SECTIONS: NavSection[] = [
       { label: "Prisão Interior", path: "/prisao-interior", description: "A porta de entrada da Jornada" },
       { label: "Aula de Fundamentos", path: "/aula-exclusiva" },
       { label: "Aulas e vídeos", path: "/videos" },
+      { label: "Estúdio PCH", path: "/estudio-pch" },
     ],
   },
   {
