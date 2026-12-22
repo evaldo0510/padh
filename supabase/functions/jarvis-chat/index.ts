@@ -22,6 +22,7 @@ import {
   selectKnowledge,
 } from "./knowledge.ts";
 import { selectFullKnowledge } from "./knowledge-full.ts";
+import { KNOWLEDGE_AUTO } from "./knowledge-auto.ts";
 
 const COMMANDS = new Set([
   "livre",
@@ -299,8 +300,10 @@ Deno.serve(async (req) => {
   // Contexto enxuto para responder rápido (relato de Evaldo, 2026-12-18):
   // só as seções mais relevantes, cortadas, sem perder a base completa.
   const fullSections = selectFullKnowledge(message, 2);
+  const autoSection = `Estrutura atual do PADH (ingestão automática ${KNOWLEDGE_AUTO.geradoEm}): navegação ${KNOWLEDGE_AUTO.navegacao.join(", ")}.`;
   const context = [
     ...sections.slice(0, 2).map((s) => `## ${s.title} [${s.id}]\n${s.text.slice(0, 4000)}`),
+    autoSection,
     ...fullSections.map((s) => `## ${s.title} [${s.id}]\n${s.text.slice(0, 7000)}`),
   ].join("\n\n");
 
