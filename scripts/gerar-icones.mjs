@@ -12,3 +12,18 @@ for (const arquivo of readdirSync(origem)) {
   writeFileSync(join(destino, nome), Buffer.from(conteudo, "base64"));
   console.log(`ícone gerado: public/${nome}`);
 }
+
+// Imagens internas sensoriais (Evaldo, 2026-12-18): mesmo mecanismo .b64.
+import { mkdirSync, existsSync } from "node:fs";
+const origemImagens = join(process.cwd(), "assets", "imagens");
+const destinoImagens = join(process.cwd(), "public", "imagens");
+if (existsSync(origemImagens)) {
+  mkdirSync(destinoImagens, { recursive: true });
+  for (const arquivo of readdirSync(origemImagens)) {
+    if (!arquivo.endsWith(".b64")) continue;
+    const nome = arquivo.replace(/\.b64$/, "");
+    const conteudo = readFileSync(join(origemImagens, arquivo), "utf8").trim();
+    writeFileSync(join(destinoImagens, nome), Buffer.from(conteudo, "base64"));
+    console.log(`imagem gerada: public/imagens/${nome}`);
+  }
+}

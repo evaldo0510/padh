@@ -520,6 +520,12 @@ const Poemadiagnostico = () => {
             <p className="text-xs uppercase tracking-[0.2em] text-primary mb-3 font-medium">Ferramenta 1 de 8 · Trilha Viver</p>
             <h2 className="text-2xl md:text-3xl font-heading font-bold text-foreground">O espelho que abre a travessia</h2>
             <p className="mt-4 text-muted-foreground leading-relaxed">O Poemadiagnóstico nasceu na construção da PCH, a abordagem de linguagem única criada por Evaldo de Jesus Santana. A pergunta que o move é simples: <strong className="text-foreground">“Qual te escolhe hoje?”</strong> Diante de poemas de temas distintos, a pessoa não responde um teste — ela se reconhece numa imagem. A escolha revela a imagem emocional predominante naquele momento e abre a conversa certa.</p>
+            
+            <div className="mt-8 grid gap-4 md:grid-cols-3">
+              <figure><img src="/imagens/poemadiagnostico-abertura.webp" alt="Espelho antigo refletindo luz quente: o convite a se olhar" className="rounded-xl w-full h-64 object-cover" loading="lazy" /><figcaption className="mt-2 text-sm text-muted-foreground">Abertura — o espelho que convida a se olhar.</figcaption></figure>
+              <figure><img src="/imagens/poemadiagnostico-travessia.webp" alt="Mão tocando a água calma e espalhando uma ondulação" className="rounded-xl w-full h-64 object-cover" loading="lazy" /><figcaption className="mt-2 text-sm text-muted-foreground">Travessia — a imagem que te escolhe hoje.</figcaption></figure>
+              <figure><img src="/imagens/poemadiagnostico-fechamento.webp" alt="Janela entreaberta com luz dourada da manhã" className="rounded-xl w-full h-64 object-cover" loading="lazy" /><figcaption className="mt-2 text-sm text-muted-foreground">Fechamento — a luz que você leva da leitura.</figcaption></figure>
+            </div>
             <div className="mt-8 grid gap-4 md:grid-cols-3">
               <article className="rounded-xl border border-border/50 bg-card/60 p-5">
                 <h3 className="font-heading font-semibold text-foreground mb-2">Quando usar</h3>
