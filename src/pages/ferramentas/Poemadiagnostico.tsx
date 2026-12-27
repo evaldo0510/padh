@@ -521,10 +521,24 @@ const Poemadiagnostico = () => {
             <h2 className="text-2xl md:text-3xl font-heading font-bold text-foreground">O espelho que abre a travessia</h2>
             <p className="mt-4 text-muted-foreground leading-relaxed">O Poemadiagnóstico nasceu na construção da PCH, a abordagem de linguagem única criada por Evaldo de Jesus Santana. A pergunta que o move é simples: <strong className="text-foreground">“Qual te escolhe hoje?”</strong> Diante de poemas de temas distintos, a pessoa não responde um teste — ela se reconhece numa imagem. A escolha revela a imagem emocional predominante naquele momento e abre a conversa certa.</p>
             
-            <div className="mt-8 grid gap-4 md:grid-cols-3">
-              <figure><img src="/imagens/poemadiagnostico-abertura.webp" alt="Espelho antigo refletindo luz quente: o convite a se olhar" className="rounded-xl w-full h-64 object-cover" loading="lazy" /><figcaption className="mt-2 text-sm text-muted-foreground">Abertura — o espelho que convida a se olhar.</figcaption></figure>
-              <figure><img src="/imagens/poemadiagnostico-travessia.webp" alt="Mão tocando a água calma e espalhando uma ondulação" className="rounded-xl w-full h-64 object-cover" loading="lazy" /><figcaption className="mt-2 text-sm text-muted-foreground">Travessia — a imagem que te escolhe hoje.</figcaption></figure>
-              <figure><img src="/imagens/poemadiagnostico-fechamento.webp" alt="Janela entreaberta com luz dourada da manhã" className="rounded-xl w-full h-64 object-cover" loading="lazy" /><figcaption className="mt-2 text-sm text-muted-foreground">Fechamento — a luz que você leva da leitura.</figcaption></figure>
+            <div className="mt-12 space-y-16">
+              {[
+                { img: "/imagens/poemadiagnostico-abertura.webp", alt: "Espelho antigo refletindo luz quente: o convite a se olhar", passo: "Abertura", frase: "Antes de qualquer resposta, um espelho.", texto: "Respire. Não procure a resposta certa — deixe a imagem chegar primeiro." },
+                { img: "/imagens/poemadiagnostico-travessia.webp", alt: "Mão tocando a água calma e espalhando uma ondulação", passo: "Travessia", frase: "Qual te escolhe hoje?", texto: "A imagem que te escolhe revela o que está pedindo cuidado agora." },
+                { img: "/imagens/poemadiagnostico-fechamento.webp", alt: "Janela entreaberta com luz dourada da manhã", passo: "Fechamento", frase: "Você não sai igual de um espelho honesto.", texto: "Leve a luz que apareceu — é ela que abre o próximo passo da travessia." },
+              ].map((m) => (
+                <figure key={m.passo}>
+                  <div className="relative overflow-hidden rounded-3xl">
+                    <img src={m.img} alt={m.alt} className="w-full h-[70vh] object-cover" loading="lazy" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
+                    <figcaption className="absolute bottom-0 left-0 right-0 p-6 md:p-10">
+                      <p className="text-xs uppercase tracking-[0.3em] text-amber-200/90 mb-2">{m.passo}</p>
+                      <p className="font-heading text-2xl md:text-4xl font-bold text-white leading-tight">{m.frase}</p>
+                    </figcaption>
+                  </div>
+                  <p className="mt-5 text-center text-muted-foreground leading-relaxed max-w-xl mx-auto">{m.texto}</p>
+                </figure>
+              ))}
             </div>
             <div className="mt-8 grid gap-4 md:grid-cols-3">
               <article className="rounded-xl border border-border/50 bg-card/60 p-5">
