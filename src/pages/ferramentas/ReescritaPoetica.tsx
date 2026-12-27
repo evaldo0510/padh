@@ -627,6 +627,8 @@ const ReescritaPoetica = () => {
             <p className="text-xs uppercase tracking-[0.2em] text-primary mb-3 font-medium">Ferramenta 5 de 8 · Trilha Viver</p>
             <h2 className="text-2xl md:text-3xl font-heading font-bold text-foreground">O alquimista do passado</h2>
             <p className="mt-4 text-muted-foreground leading-relaxed">A Reescrita não apaga o que aconteceu. Ela explora outras formas de narrar a experiência, com imagem e linguagem simbólica, até a história caber de outro jeito dentro da pessoa.</p>
+            
+            <figure className="mt-8"><img src="/imagens/reescrita-poetica.webp" alt="Mão virando a página para uma página nova em branco na luz" className="rounded-xl w-full h-80 object-cover" loading="lazy" /><figcaption className="mt-2 text-sm text-muted-foreground">Outra forma de narrar a sua história.</figcaption></figure>
             <div className="mt-8 grid gap-4 md:grid-cols-3">
               <article className="rounded-xl border border-border/50 bg-card/60 p-5">
                 <h3 className="font-heading font-semibold text-foreground mb-2">Quando usar</h3>

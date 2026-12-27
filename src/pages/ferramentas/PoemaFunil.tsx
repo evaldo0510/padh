@@ -626,6 +626,8 @@ const PoemaFunil = () => {
             <p className="text-xs uppercase tracking-[0.2em] text-primary mb-3 font-medium">Ferramenta 3 de 8 · Trilha Viver</p>
             <h2 className="text-2xl md:text-3xl font-heading font-bold text-foreground">A descida em espiral</h2>
             <p className="mt-4 text-muted-foreground leading-relaxed">O Poema-Funil conduz da superfície à raiz: começa no que se vê, segue com o que se sente e termina no que não se diz. Cada volta da espiral aprofunda sem forçar.</p>
+            
+            <figure className="mt-8"><img src="/imagens/poema-funil.webp" alt="Redemoinho de água descendo em espiral: da superfície à raiz" className="rounded-xl w-full h-80 object-cover" loading="lazy" /><figcaption className="mt-2 text-sm text-muted-foreground">A descida em espiral, no seu ritmo.</figcaption></figure>
             <div className="mt-8 grid gap-4 md:grid-cols-3">
               <article className="rounded-xl border border-border/50 bg-card/60 p-5">
                 <h3 className="font-heading font-semibold text-foreground mb-2">Quando usar</h3>

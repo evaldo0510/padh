@@ -542,6 +542,8 @@ const CadernoVozInterna = () => {
             <p className="text-xs uppercase tracking-[0.2em] text-primary mb-3 font-medium">Ferramenta 2 de 8 · Trilha Viver</p>
             <h2 className="text-2xl md:text-3xl font-heading font-bold text-foreground">A escuta que vira escrita</h2>
             <p className="mt-4 text-muted-foreground leading-relaxed">Depois do espelho, a pessoa precisa ouvir a própria voz. O Caderno transforma quem lê em autor da própria escuta: escrita livre guiada por estímulos poéticos, sem correção e sem plateia.</p>
+            
+            <figure className="mt-8"><img src="/imagens/caderno-voz-interna.webp" alt="Caderno aberto em branco com caneta descansando: a escuta que vira escrita" className="rounded-xl w-full h-80 object-cover" loading="lazy" /><figcaption className="mt-2 text-sm text-muted-foreground">A escuta que vira escrita.</figcaption></figure>
             <div className="mt-8 grid gap-4 md:grid-cols-3">
               <article className="rounded-xl border border-border/50 bg-card/60 p-5">
                 <h3 className="font-heading font-semibold text-foreground mb-2">Quando usar</h3>
