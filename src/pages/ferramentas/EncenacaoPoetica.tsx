@@ -618,6 +618,8 @@ Escolha ou próximo passo possível: …</p>
             <p className="text-xs uppercase tracking-[0.2em] text-primary mb-3 font-medium">Ferramenta 4 de 8 · Trilha Viver</p>
             <h2 className="text-2xl md:text-3xl font-heading font-bold text-foreground">O teatro dos eus</h2>
             <p className="mt-4 text-muted-foreground leading-relaxed">Dentro de cada pessoa há vozes que brigam: a que quer sair, a que tem medo, a que espera. A Encenação coloca essas partes em cena, em poemas-diálogo, para que se escutem.</p>
+            
+            <figure className="mt-8"><img src="/imagens/encenacao-poetica.webp" alt="Duas cadeiras frente a frente sob um feixe de luz: as partes internas em diálogo" className="rounded-xl w-full h-80 object-cover" loading="lazy" /><figcaption className="mt-2 text-sm text-muted-foreground">As suas partes, finalmente se escutando.</figcaption></figure>
             <div className="mt-8 grid gap-4 md:grid-cols-3">
               <article className="rounded-xl border border-border/50 bg-card/60 p-5">
                 <h3 className="font-heading font-semibold text-foreground mb-2">Quando usar</h3>
