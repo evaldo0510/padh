@@ -2365,7 +2365,17 @@ const PoesiaHipnotica = () => {
             <h2 className="text-2xl md:text-3xl font-heading font-bold text-foreground">A imersão na linguagem</h2>
             <p className="mt-4 text-muted-foreground leading-relaxed">A ferramenta-mestre da PCH: linguagem poética, metáfora, ritmo e sugestão contemplativa como convite à reflexão profunda. É onde a abordagem mostra sua força inteira.</p>
             
-            <figure className="mt-8"><img src="/imagens/poesia-hipnotica.webp" alt="Dedos tocando cordas de instrumento, o ritmo vibrando: a imersão na linguagem" className="rounded-xl w-full h-80 object-cover" loading="lazy" /><figcaption className="mt-2 text-sm text-muted-foreground">O ritmo que conduz a imersão.</figcaption></figure>
+            <figure className="mt-12">
+              <div className="relative overflow-hidden rounded-3xl">
+                <img src="/imagens/poesia-hipnotica.webp" alt="Dedos tocando cordas de instrumento, o ritmo vibrando: a imersão na linguagem" className="w-full h-[70vh] object-cover" loading="lazy" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
+                <figcaption className="absolute bottom-0 left-0 right-0 p-6 md:p-10">
+                  <p className="text-xs uppercase tracking-[0.3em] text-amber-200/90 mb-2">Travessia</p>
+                  <p className="font-heading text-2xl md:text-4xl font-bold text-white leading-tight">O ritmo conduz. Você só respira.</p>
+                </figcaption>
+              </div>
+              <p className="mt-5 text-center text-muted-foreground leading-relaxed max-w-xl mx-auto">Deixe a linguagem fazer o caminho que a força não faz.</p>
+            </figure>
             <div className="mt-8 grid gap-4 md:grid-cols-3">
               <article className="rounded-xl border border-border/50 bg-card/60 p-5">
                 <h3 className="font-heading font-semibold text-foreground mb-2">Quando usar</h3>
