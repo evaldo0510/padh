@@ -69,7 +69,9 @@ const JornadaHome = () => {
           <p className="text-xs uppercase tracking-[0.3em] text-primary/80 font-bold">Trilha Viver</p>
           <h2 className="mt-2 text-3xl md:text-4xl font-black tracking-tight">A sequência da sua travessia</h2>
           <p className="mt-2 max-w-2xl text-white/50">Um passo de cada vez: descubra onde você está, entre pela porta, caminhe a Jornada e pratique com as ferramentas.</p>
-          <div className="mt-8 grid gap-4 md:grid-cols-3 lg:grid-cols-6">
+          
+            <div className="mt-8 grid gap-4 md:grid-cols-4"><figure><img src="/imagens/jornada-despertar.webp" alt="Primeira luz entrando pela fresta da porta" className="rounded-xl w-full h-56 object-cover" loading="lazy" /><figcaption className="mt-2 text-sm text-muted-foreground">1 · Despertar — a primeira luz.</figcaption></figure><figure><img src="/imagens/jornada-sombra.webp" alt="Sombra suave projetada na parede ao entardecer" className="rounded-xl w-full h-56 object-cover" loading="lazy" /><figcaption className="mt-2 text-sm text-muted-foreground">2 · Encontro com a Sombra — olhar sem medo.</figcaption></figure><figure><img src="/imagens/jornada-reprogramacao.webp" alt="Fio dourado sendo tecido em tear de madeira" className="rounded-xl w-full h-56 object-cover" loading="lazy" /><figcaption className="mt-2 text-sm text-muted-foreground">3 · Reprogramação — tecer de novo.</figcaption></figure><figure><img src="/imagens/jornada-expansao.webp" alt="Janela aberta para o céu amplo da manhã" className="rounded-xl w-full h-56 object-cover" loading="lazy" /><figcaption className="mt-2 text-sm text-muted-foreground">4 · Expansão — respirar o mundo.</figcaption></figure></div>
+            <div className="mt-8 grid gap-4 md:grid-cols-3 lg:grid-cols-6">
             {[
               { n: '1', icon: ScanSearch, title: 'Diagnóstico', text: 'Descubra por onde começar.', to: '/diagnostico-jornada' },
               { n: '2', icon: DoorOpen, title: 'Prisão Interior', text: 'A porta de entrada, pelo livro.', to: '/prisao-interior' },
