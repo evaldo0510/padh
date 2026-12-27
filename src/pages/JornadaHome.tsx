@@ -70,8 +70,29 @@ const JornadaHome = () => {
           <h2 className="mt-2 text-3xl md:text-4xl font-black tracking-tight">A sequência da sua travessia</h2>
           <p className="mt-2 max-w-2xl text-white/50">Um passo de cada vez: descubra onde você está, entre pela porta, caminhe a Jornada e pratique com as ferramentas.</p>
           
-            <div className="mt-8 grid gap-4 md:grid-cols-4"><figure><img src="/imagens/jornada-despertar.webp" alt="Primeira luz entrando pela fresta da porta" className="rounded-xl w-full h-56 object-cover" loading="lazy" /><figcaption className="mt-2 text-sm text-muted-foreground">1 · Despertar — a primeira luz.</figcaption></figure><figure><img src="/imagens/jornada-sombra.webp" alt="Sombra suave projetada na parede ao entardecer" className="rounded-xl w-full h-56 object-cover" loading="lazy" /><figcaption className="mt-2 text-sm text-muted-foreground">2 · Encontro com a Sombra — olhar sem medo.</figcaption></figure><figure><img src="/imagens/jornada-reprogramacao.webp" alt="Fio dourado sendo tecido em tear de madeira" className="rounded-xl w-full h-56 object-cover" loading="lazy" /><figcaption className="mt-2 text-sm text-muted-foreground">3 · Reprogramação — tecer de novo.</figcaption></figure><figure><img src="/imagens/jornada-expansao.webp" alt="Janela aberta para o céu amplo da manhã" className="rounded-xl w-full h-56 object-cover" loading="lazy" /><figcaption className="mt-2 text-sm text-muted-foreground">4 · Expansão — respirar o mundo.</figcaption></figure></div>
-            <div className="mt-8 grid gap-4 md:grid-cols-3 lg:grid-cols-6">
+            <div className="mt-12 space-y-16">
+              {[
+                { img: "/imagens/jornada-despertar.webp", alt: "Primeira luz entrando pela fresta da porta", passo: "Fase 1 · Despertar", frase: "A primeira luz não pede licença.", texto: "Você percebe que algo aí dentro quer viver de outro jeito." },
+                { img: "/imagens/jornada-sombra.webp", alt: "Sombra suave projetada na parede ao entardecer", passo: "Fase 2 · Encontro com a Sombra", frase: "Olhar para a sombra sem medo dela.", texto: "O que foi escondido não é o inimigo — é a parte que pede cuidado." },
+                { img: "/imagens/jornada-reprogramacao.webp", alt: "Fio dourado sendo tecido em tear de madeira", passo: "Fase 3 · Reprogramação", frase: "Tecer de novo, fio por fio.", texto: "Novos sentidos se tecem na prática, uma sessão de cada vez." },
+                { img: "/imagens/jornada-expansao.webp", alt: "Janela aberta para o céu amplo da manhã", passo: "Fase 4 · Expansão", frase: "Respirar o mundo de novo.", texto: "A travessia vira vida: presença, fé e palavra que liberta." },
+              ].map((m) => (
+                <figure key={m.passo}>
+                  <div className="relative overflow-hidden rounded-3xl">
+                    <img src={m.img} alt={m.alt} className="w-full h-[70vh] object-cover" loading="lazy" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
+                    <figcaption className="absolute bottom-0 left-0 right-0 p-6 md:p-10">
+                      <p className="text-xs uppercase tracking-[0.3em] text-amber-200/90 mb-2">{m.passo}</p>
+                      <p className="font-heading text-2xl md:text-4xl font-bold text-white leading-tight">{m.frase}</p>
+                    </figcaption>
+                  </div>
+                  <p className="mt-5 text-center text-white/60 leading-relaxed max-w-xl mx-auto">{m.texto}</p>
+                </figure>
+              ))}
+            </div>
+            <h3 className="mt-20 text-2xl font-black tracking-tight">Por onde caminhar</h3>
+            <p className="mt-2 max-w-2xl text-white/50">Na ordem da travessia — um passo de cada vez.</p>
+            <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {[
               { n: '1', icon: ScanSearch, title: 'Diagnóstico', text: 'Descubra por onde começar.', to: '/diagnostico-jornada' },
               { n: '2', icon: DoorOpen, title: 'Prisão Interior', text: 'A porta de entrada, pelo livro.', to: '/prisao-interior' },
