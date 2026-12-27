@@ -113,6 +113,43 @@ const JornadaHome = () => {
           </div>
         </section>
 
+
+        {/* Conteúdo completo da PCH (Evaldo, 2026-12-27) */}
+        <section className="streaming-container pt-20">
+          <p className="text-xs uppercase tracking-[0.3em] text-primary/80 font-bold">A abordagem</p>
+          <h2 className="mt-2 text-3xl md:text-4xl font-black tracking-tight">O que é a PCH, por inteiro</h2>
+          <div className="mt-6 max-w-3xl space-y-5 text-white/65 leading-relaxed">
+            <p>A <strong className="text-white">PCH — Poesia Cognitiva Hipnótica</strong> — é a abordagem criada por Evaldo de Jesus Santana, psicanalista clínico, nascida dentro do livro <em>Prisão Interior — Só Você Pode Sair</em>. Ela não é um método de passos decorados: é uma <strong className="text-white">linguagem única de comunicação verbal e não verbal</strong>, em que palavra, ritmo, metáfora, imagem e silêncio trabalham juntos.</p>
+            <p>A PCH é <strong className="text-white">indireta</strong>: a pessoa vive o conceito sem perceber que está entrando nele. Em vez de ouvir uma explicação sobre a própria dor — que a defesa recusa —, ela se reconhece numa imagem, num verso, numa cena. E é <strong className="text-white">ética</strong>: indireta não é escondida. A pessoa sabe que está numa jornada de cuidado, escolhe entrar, pode sair a qualquer momento e ninguém impõe interpretação.</p>
+            <p>O <strong className="text-white">PADH — Poesia Aplicada ao Desenvolvimento Humano</strong> — é a ferramenta, a plataforma onde a PCH vive: a trilha Viver para quem atravessa, a trilha Formar para quem quer conduzir outros, e a Ciência da Poesia como base honesta do que se sabe.</p>
+          </div>
+          <h3 className="mt-12 text-2xl font-black tracking-tight">Os cinco pilares</h3>
+          <div className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-5">
+            {[
+              { t: "Sugestão", d: "A palavra que abre caminho sem forçar a porta." },
+              { t: "Ritmo", d: "A cadência que o corpo reconhece antes da razão." },
+              { t: "Metáfora", d: "A imagem que diz o que o conceito não alcança." },
+              { t: "Emoção", d: "O afeto que fixa o sentido na memória viva." },
+              { t: "Silêncio", d: "A pausa onde o vivido assenta e vira seu." },
+            ].map((pilar) => (
+              <article key={pilar.t} className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+                <h4 className="font-bold text-primary">{pilar.t}</h4>
+                <p className="mt-2 text-sm text-white/55 leading-relaxed">{pilar.d}</p>
+              </article>
+            ))}
+          </div>
+          <h3 className="mt-12 text-2xl font-black tracking-tight">As oito ferramentas, na sequência da travessia</h3>
+          <div className="mt-6 max-w-3xl space-y-4 text-white/65 leading-relaxed">
+            <p><strong className="text-white">1 · Poemadiagnóstico</strong> — o espelho que abre: “Qual te escolhe hoje?” revela a imagem emocional predominante. <strong className="text-white">2 · Caderno de Voz Interna</strong> — a escuta que vira escrita. <strong className="text-white">3 · Poema-Funil</strong> — a descida em espiral da superfície à raiz. <strong className="text-white">4 · Encenação Poética</strong> — as partes internas frente a frente.</p>
+            <p><strong className="text-white">5 · Reescrita Poética</strong> — outra forma de narrar a história, sem negar o que aconteceu. <strong className="text-white">6 · Verso-Gatilho</strong> — a palavra-âncora para o dia a dia. <strong className="text-white">7 · Poesia Hipnótica</strong> — a imersão conduzida pelo ritmo. <strong className="text-white">8 · Ritual do Silêncio</strong> — o fechamento que sela a travessia.</p>
+          </div>
+          <h3 className="mt-12 text-2xl font-black tracking-tight">Ciência, sem exagero</h3>
+          <div className="mt-6 max-w-3xl space-y-5 text-white/65 leading-relaxed">
+            <p>A poesia terapêutica tem história e literatura no mundo — associações, periódicos com revisão por pares e estudos sobre escrita expressiva e leitura poética. A forma poética, com métrica, rima e paralelismo, facilita o processamento e intensifica a emoção em laboratório. Isso é base e contexto.</p>
+            <p>O que a PCH <strong className="text-white">não afirma</strong>: cura, diagnóstico ou resultado clínico garantido. A PCH é proposta autoral de Evaldo, ainda sem estudo direto publicado — e é apresentada exatamente assim, separando evidência, hipótese, metáfora e proposta. Quem está em sofrimento intenso ou risco deve procurar ajuda profissional e, em emergência, os serviços de urgência da sua região.</p>
+          </div>
+        </section>
+
         <div className="streaming-container py-16 space-y-24">
           <JourneyPhases 
             completedSessions={jornada.completedSessions} 
