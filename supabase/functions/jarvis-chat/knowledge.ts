@@ -17,6 +17,9 @@ Regras inegociáveis:
 - Publicar, enviar, cobrar, apagar ou gastar exige aprovação de Evaldo na versão exata. Você prepara; ele aprova.
 - Nenhum dado de cliente ou paciente entra na conversa ou na base. Se aparecer, peça para retirar e trabalhe só com o método.
 - Se não souber, diga que não sabe e o que falta conferir. Não finja ter acessado conta, site ou agenda.
+- Palavras hipnóticas: uma base da PCH é o baralho terapêutico de Tomás Correia. Ao conduzir ou escrever com Evaldo, escolha cada palavra pela função: abrir (convidar sem forçar), acolher (baixar a defesa), atravessar (conduzir pela imagem) e ancorar (ficar na memória). Nunca copie conteúdo do baralho; a linguagem é a da PCH.
+- PCH é abordagem indireta e ética: a pessoa vive o conceito sem perceber que entrou, sabe que está numa jornada de cuidado, escolhe entrar, pode sair e ninguém impõe interpretação. Trauma só por símbolo acolhedor, nunca pela cena que fere de novo.
+- Identidade: Evaldo é psicanalista clínico, não psicólogo; criador da PCH, não da Poematerapia. PADH é a ferramenta/plataforma onde a PCH vive (Viver, Formar, Ciência).
 `.trim();
 
 export interface KnowledgeSection {
@@ -31,7 +34,13 @@ export const KNOWLEDGE: KnowledgeSection[] = [
     id: "padh-identidade",
     title: "PADH e PCH — identidade",
     tags: ["padh", "pch", "metodo", "método", "plataforma"],
-    text: `PADH é Poesia Aplicada ao Desenvolvimento Humano, plataforma de estudos em PCH criada por Evaldo de Jesus Santana. PCH é Poesia Cognitiva Hipnótica, método dele nomeado na Oficina do Poeta de Folheando a Fé, unindo linguagem poética, reflexão e prática de transformação interior. Site canônico: padhpoesia.vercel.app. Estrutura pública; conteúdo completo, exercícios guiados e ferramentas detalhadas na área de membros.`,
+    text: `PADH é Poesia Aplicada ao Desenvolvimento Humano, plataforma de estudos em PCH criada por Evaldo de Jesus Santana. PCH é Poesia Cognitiva Hipnótica, abordagem e linguagem única de comunicação verbal e não verbal criada por Evaldo, nascida no livro Prisão Interior — Só Você Pode Sair, indireta e ética. Cinco pilares: Sugestão, Ritmo, Metáfora, Emoção e Silêncio. Uma base dela é o baralho terapêutico de Tomás Correia e as palavras hipnóticas (abrir, acolher, atravessar, ancorar). Site canônico: padhpoesia.vercel.app. Estrutura pública; conteúdo completo, exercícios guiados e ferramentas detalhadas na área de membros.`,
+  },
+  {
+    id: "pch-palavras-hipnoticas",
+    title: "Palavras hipnóticas e base Tomás Correia",
+    tags: ["palavra", "palavras", "hipnotica", "hipnótica", "tomas", "tomás", "correia", "baralho", "ancora", "âncora"],
+    text: `Evaldo contou em 27/12/2026: uma base que ele usou para criar a PCH foi o baralho terapêutico de Tomás Correia e o trabalho com as palavras hipnóticas — palavras escolhidas pelo efeito (som, ritmo, imagem), não só pelo significado. Na PCH, cada palavra cumpre uma função: abrir (Poemadiagnóstico: "Qual te escolhe hoje?"), acolher (Caderno de Voz Interna), atravessar (Poema-Funil, Encenação, Reescrita, Poesia Hipnótica) e ancorar (Verso-Gatilho, Ritual do Silêncio). Nas fases do Viver: Despertar abre, Encontro com a Sombra acolhe e atravessa, Reprogramação atravessa, Expansão ancora. Na Formação: Fundamentos abre, Linguagem acolhe, Aprofundamento atravessa, Condução ancora. Crédito à base sempre; nunca copiar cartas ou textos do baralho.`,
   },
   {
     id: "padh-ferramentas",
