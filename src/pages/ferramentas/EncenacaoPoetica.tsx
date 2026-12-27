@@ -554,6 +554,10 @@ const EncenacaoPoetica = () => {
                 <h3 className="font-heading text-lg font-semibold text-foreground mb-3">3. Faça perguntas abertas</h3>
                 <p className="text-sm md:text-base leading-relaxed text-muted-foreground whitespace-pre-line">“O que essa personagem quer comunicar?”; “O que ela não sabe ainda?”; “Que limite precisa ser respeitado?”; “Que outra resposta seria possível?”. Não force reconciliação, perdão ou conclusão positiva.</p>
               </article>
+              <article className="rounded-xl border border-primary/30 bg-primary/5 p-5">
+                <h3 className="font-heading font-semibold text-foreground mb-2">Palavra hipnótica · atravessar</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">Dar voz às partes: a palavra muda conforme quem fala dentro de você.</p>
+              </article>
               <article className="rounded-xl border border-border/50 bg-card/60 p-5 md:p-6">
                 <h3 className="font-heading text-lg font-semibold text-foreground mb-3">4. Feche a cena</h3>
                 <p className="text-sm md:text-base leading-relaxed text-muted-foreground whitespace-pre-line">Escreva uma última fala que reconheça a escolha presente: “Por agora, posso…”. A ação pode ser pequena, adiada ou nenhuma. Depois, volte ao ambiente e deixe a personagem no papel.</p>
@@ -630,7 +634,7 @@ Escolha ou próximo passo possível: …</p>
               </div>
               <p className="mt-5 text-center text-muted-foreground leading-relaxed max-w-xl mx-auto">Sente-se nas duas cadeiras — e escute os dois lados sem julgar.</p>
             </figure>
-            <div className="mt-8 grid gap-4 md:grid-cols-3">
+            <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
               <article className="rounded-xl border border-border/50 bg-card/60 p-5">
                 <h3 className="font-heading font-semibold text-foreground mb-2">Quando usar</h3>
                 <p className="text-sm text-muted-foreground leading-relaxed">Quando a pessoa está dividida por dentro e uma parte sabota a outra.</p>

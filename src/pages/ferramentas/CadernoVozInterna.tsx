@@ -516,6 +516,10 @@ const CadernoVozInterna = () => {
                 <h3 className="font-heading text-lg font-semibold text-foreground mb-3">Exemplo</h3>
                 <p className="text-sm md:text-base leading-relaxed text-muted-foreground whitespace-pre-line">Voz automática: “Eu estrago tudo.” Resposta cuidadosa: “Estou frustrado com este resultado; isso não resume quem sou. Posso identificar uma coisa para ajustar.” A resposta não precisa soar positiva, apenas mais justa e concreta.</p>
               </article>
+              <article className="rounded-xl border border-primary/30 bg-primary/5 p-5">
+                <h3 className="font-heading font-semibold text-foreground mb-2">Palavra hipnótica · acolher</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">Escrever sem corrigir: a palavra acolhida baixa a defesa e mostra o que se repete.</p>
+              </article>
               <article className="rounded-xl border border-border/50 bg-card/60 p-5 md:p-6">
                 <h3 className="font-heading text-lg font-semibold text-foreground mb-3">Revisão sem cobrança</h3>
                 <p className="text-sm md:text-base leading-relaxed text-muted-foreground whitespace-pre-line">Ao reler, procure padrões e necessidades, não defeitos. É permitido não reler, apagar um rascunho ou escrever “não sei”. Não transforme uma entrada isolada em conclusão sobre a personalidade.</p>
@@ -554,7 +558,7 @@ const CadernoVozInterna = () => {
               </div>
               <p className="mt-5 text-center text-muted-foreground leading-relaxed max-w-xl mx-auto">Antes de escrever, escute o que se repete aí dentro.</p>
             </figure>
-            <div className="mt-8 grid gap-4 md:grid-cols-3">
+            <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
               <article className="rounded-xl border border-border/50 bg-card/60 p-5">
                 <h3 className="font-heading font-semibold text-foreground mb-2">Quando usar</h3>
                 <p className="text-sm text-muted-foreground leading-relaxed">Quando a pessoa já se reconheceu numa imagem e precisa dar palavra ao que sente, dia após dia.</p>

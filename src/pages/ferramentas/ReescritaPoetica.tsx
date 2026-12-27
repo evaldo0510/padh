@@ -568,6 +568,10 @@ const ReescritaPoetica = () => {
                 <h3 className="font-heading text-lg font-semibold text-foreground mb-3">3. Encontre uma imagem alternativa</h3>
                 <p className="text-sm md:text-base leading-relaxed text-muted-foreground">Escolha uma metáfora que represente a experiência hoje: uma estrada interrompida, uma casa em reforma, uma janela entreaberta. Pergunte: “O que esta imagem acrescenta?” e “O que ela não consegue explicar?”. A metáfora é uma possibilidade, não uma explicação literal.</p>
               </article>
+              <article className="rounded-xl border border-primary/30 bg-primary/5 p-5">
+                <h3 className="font-heading font-semibold text-foreground mb-2">Palavra hipnótica · atravessar</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">Trocar o verbo da história muda o sentido sem negar o fato.</p>
+              </article>
               <article className="rounded-xl border border-border/50 bg-card/60 p-5 md:p-6">
                 <h3 className="font-heading text-lg font-semibold text-foreground mb-3">4. Escreva uma segunda versão</h3>
                 <p className="text-sm md:text-base leading-relaxed text-muted-foreground">Experimente completar: “Naquele momento eu via…”; “Hoje também consigo considerar…”; “Ainda é difícil…”; “O que está ao meu alcance agora é…”. Mantenha a dificuldade quando ela continua presente. Reescrever não significa negar nem minimizar o que aconteceu.</p>
@@ -639,7 +643,7 @@ const ReescritaPoetica = () => {
               </div>
               <p className="mt-5 text-center text-muted-foreground leading-relaxed max-w-xl mx-auto">A página nova não apaga a anterior — ela muda o que ela significa.</p>
             </figure>
-            <div className="mt-8 grid gap-4 md:grid-cols-3">
+            <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
               <article className="rounded-xl border border-border/50 bg-card/60 p-5">
                 <h3 className="font-heading font-semibold text-foreground mb-2">Quando usar</h3>
                 <p className="text-sm text-muted-foreground leading-relaxed">Quando uma frase-prisão comanda a vida: “eu sou assim”, “não tem jeito”, “sempre foi assim”.</p>

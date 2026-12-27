@@ -468,6 +468,10 @@ const Poemadiagnostico = () => {
                 <h3 className="font-heading text-lg font-semibold text-foreground mb-3">3. Transformar em cuidado possível</h3>
                 <p className="text-sm md:text-base leading-relaxed text-muted-foreground whitespace-pre-line">Convide a completar: “A imagem que levo é…”; “Ela me faz pensar em…”; “Hoje, um passo pequeno e possível seria…”. O passo deve ser escolhido pela própria pessoa e pode ser apenas descansar, observar ou conversar com alguém de confiança.</p>
               </article>
+              <article className="rounded-xl border border-primary/30 bg-primary/5 p-5">
+                <h3 className="font-heading font-semibold text-foreground mb-2">Palavra hipnótica · abrir</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">“Qual te escolhe hoje?” — a pergunta que abre sem forçar, herdada do trabalho com as palavras hipnóticas.</p>
+              </article>
               <article className="rounded-xl border border-border/50 bg-card/60 p-5 md:p-6">
                 <h3 className="font-heading text-lg font-semibold text-foreground mb-3">Exemplo de leitura aberta</h3>
                 <p className="text-sm md:text-base leading-relaxed text-muted-foreground whitespace-pre-line">Poema: “Tenho um relógio que não marca horas — só silêncios acumulados.” Pergunta: “O que essa imagem significa para você?”. Uma pessoa pode pensar em espera; outra, em tranquilidade; outra pode não se identificar. Não atribua significado sem perguntar.</p>
@@ -540,7 +544,7 @@ const Poemadiagnostico = () => {
                 </figure>
               ))}
             </div>
-            <div className="mt-8 grid gap-4 md:grid-cols-3">
+            <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
               <article className="rounded-xl border border-border/50 bg-card/60 p-5">
                 <h3 className="font-heading font-semibold text-foreground mb-2">Quando usar</h3>
                 <p className="text-sm text-muted-foreground leading-relaxed">No começo da travessia, quando a pessoa está travada e ainda não sabe nomear o que sente.</p>
