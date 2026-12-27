@@ -549,6 +549,8 @@ const RitualSilencio = () => {
             <p className="text-xs uppercase tracking-[0.2em] text-primary mb-3 font-medium">Ferramenta 8 de 8 · Trilha Viver</p>
             <h2 className="text-2xl md:text-3xl font-heading font-bold text-foreground">A vela que fecha a caverna</h2>
             <p className="mt-4 text-muted-foreground leading-relaxed">Toda travessia precisa de fechamento. O Ritual encerra com pausa intencional, uma palavra escolhida e um próximo passo possível — o silêncio como parte da linguagem.</p>
+            
+            <figure className="mt-8"><img src="/imagens/ritual-silencio.webp" alt="Vela acesa em sala silenciosa: o fechamento da travessia" className="rounded-xl w-full h-80 object-cover" loading="lazy" /><figcaption className="mt-2 text-sm text-muted-foreground">O silêncio que sela o que foi vivido.</figcaption></figure>
             <div className="mt-8 grid gap-4 md:grid-cols-3">
               <article className="rounded-xl border border-border/50 bg-card/60 p-5">
                 <h3 className="font-heading font-semibold text-foreground mb-2">Quando usar</h3>

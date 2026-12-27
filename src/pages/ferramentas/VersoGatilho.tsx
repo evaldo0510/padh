@@ -678,6 +678,8 @@ Como vou avaliar se ajudou: …</p>
             <p className="text-xs uppercase tracking-[0.2em] text-primary mb-3 font-medium">Ferramenta 6 de 8 · Trilha Viver</p>
             <h2 className="text-2xl md:text-3xl font-heading font-bold text-foreground">A palavra-chave que liberta</h2>
             <p className="mt-4 text-muted-foreground leading-relaxed">Um verso memorável, criado para a pessoa, que ela carrega como lembrete de pausa, escolha e autorregulação. A palavra certa, na hora certa, muda a direção do momento.</p>
+            
+            <figure className="mt-8"><img src="/imagens/verso-gatilho.webp" alt="Pedra lisa e quente na palma da mão: a palavra-âncora" className="rounded-xl w-full h-80 object-cover" loading="lazy" /><figcaption className="mt-2 text-sm text-muted-foreground">A palavra que fica com você no dia a dia.</figcaption></figure>
             <div className="mt-8 grid gap-4 md:grid-cols-3">
               <article className="rounded-xl border border-border/50 bg-card/60 p-5">
                 <h3 className="font-heading font-semibold text-foreground mb-2">Quando usar</h3>

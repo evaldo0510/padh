@@ -2364,6 +2364,8 @@ const PoesiaHipnotica = () => {
             <p className="text-xs uppercase tracking-[0.2em] text-primary mb-3 font-medium">Ferramenta 7 de 8 · Trilha Viver</p>
             <h2 className="text-2xl md:text-3xl font-heading font-bold text-foreground">A imersão na linguagem</h2>
             <p className="mt-4 text-muted-foreground leading-relaxed">A ferramenta-mestre da PCH: linguagem poética, metáfora, ritmo e sugestão contemplativa como convite à reflexão profunda. É onde a abordagem mostra sua força inteira.</p>
+            
+            <figure className="mt-8"><img src="/imagens/poesia-hipnotica.webp" alt="Dedos tocando cordas de instrumento, o ritmo vibrando: a imersão na linguagem" className="rounded-xl w-full h-80 object-cover" loading="lazy" /><figcaption className="mt-2 text-sm text-muted-foreground">O ritmo que conduz a imersão.</figcaption></figure>
             <div className="mt-8 grid gap-4 md:grid-cols-3">
               <article className="rounded-xl border border-border/50 bg-card/60 p-5">
                 <h3 className="font-heading font-semibold text-foreground mb-2">Quando usar</h3>
