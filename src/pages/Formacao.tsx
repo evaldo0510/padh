@@ -147,7 +147,54 @@ const Formacao = () => {
           <p className="text-xs uppercase tracking-[0.3em] text-primary font-bold text-center">Trilha Formar</p>
           <h2 className="mt-2 text-3xl md:text-4xl font-black tracking-tight text-center">A sequência da formação</h2>
           <p className="mt-2 max-w-2xl mx-auto text-center text-muted-foreground">Quatro etapas, oito módulos: da escuta à sessão completa, sem pular degrau.</p>
-          <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+
+          <div className="mt-12 space-y-16">
+              <figure>
+                <div className="relative overflow-hidden rounded-3xl">
+                  <img src="/imagens/formar-escuta.webp" alt="Ouvido em luz quente: a escuta que fundamenta" className="w-full h-[70vh] object-cover" loading="lazy" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
+                  <figcaption className="absolute bottom-0 left-0 right-0 p-6 md:p-10">
+                    <p className="text-xs uppercase tracking-[0.3em] text-amber-200/90 mb-2">Etapa 1 · Fundamentos e escuta</p>
+                    <p className="font-heading text-2xl md:text-4xl font-bold text-white leading-tight">Antes de conduzir, escutar.</p>
+                  </figcaption>
+                </div>
+                <p className="mt-5 text-center text-muted-foreground leading-relaxed max-w-xl mx-auto">A palavra certa nasce de quem escutou primeiro.</p>
+              </figure>
+              <figure>
+                <div className="relative overflow-hidden rounded-3xl">
+                  <img src="/imagens/formar-linguagem.webp" alt="Pena dourada sobre papel creme: a construção poética" className="w-full h-[70vh] object-cover" loading="lazy" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
+                  <figcaption className="absolute bottom-0 left-0 right-0 p-6 md:p-10">
+                    <p className="text-xs uppercase tracking-[0.3em] text-amber-200/90 mb-2">Etapa 2 · Linguagem e construção poética</p>
+                    <p className="font-heading text-2xl md:text-4xl font-bold text-white leading-tight">Cada palavra, escolhida pelo efeito.</p>
+                  </figcaption>
+                </div>
+                <p className="mt-5 text-center text-muted-foreground leading-relaxed max-w-xl mx-auto">Som, ritmo e imagem trabalhando juntos.</p>
+              </figure>
+              <figure>
+                <div className="relative overflow-hidden rounded-3xl">
+                  <img src="/imagens/formar-aprofundamento.webp" alt="Raízes profundas iluminadas: o aprofundamento" className="w-full h-[70vh] object-cover" loading="lazy" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
+                  <figcaption className="absolute bottom-0 left-0 right-0 p-6 md:p-10">
+                    <p className="text-xs uppercase tracking-[0.3em] text-amber-200/90 mb-2">Etapa 3 · Aprofundamento e adequação</p>
+                    <p className="font-heading text-2xl md:text-4xl font-bold text-white leading-tight">Descer à raiz, com cuidado.</p>
+                  </figcaption>
+                </div>
+                <p className="mt-5 text-center text-muted-foreground leading-relaxed max-w-xl mx-auto">Aprofundar sem ferir: símbolo acolhedor, ritmo da pessoa.</p>
+              </figure>
+              <figure>
+                <div className="relative overflow-hidden rounded-3xl">
+                  <img src="/imagens/formar-conducao.webp" alt="Uma mão conduzindo a outra com cuidado: a condução" className="w-full h-[70vh] object-cover" loading="lazy" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
+                  <figcaption className="absolute bottom-0 left-0 right-0 p-6 md:p-10">
+                    <p className="text-xs uppercase tracking-[0.3em] text-amber-200/90 mb-2">Etapa 4 · Condução e integração</p>
+                    <p className="font-heading text-2xl md:text-4xl font-bold text-white leading-tight">Conduzir sem empurrar.</p>
+                  </figcaption>
+                </div>
+                <p className="mt-5 text-center text-muted-foreground leading-relaxed max-w-xl mx-auto">A sessão completa, e a palavra que fica depois dela.</p>
+              </figure>
+          </div>
+          <div className="mt-16 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
             {ETAPAS_ESTUDO_PCH.map((etapa) => (
               <div key={etapa.numero} className="rounded-2xl border border-border/50 bg-card/60 p-5">
                 <div className="flex items-center justify-between">
