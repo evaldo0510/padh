@@ -162,7 +162,42 @@ estudos sobre poesia, linguagem e cérebro reunidos como base de leitura do PADH
         <div className="container mx-auto px-6 max-w-5xl">
           <p className="text-xs uppercase tracking-[0.3em] text-primary font-bold text-center">Trilha Ciência</p>
           <h2 className="mt-2 text-3xl font-black tracking-tight text-center">A sequência da base</h2>
-          <div className="mt-8 grid gap-4 md:grid-cols-3">
+          <div className="mt-12 space-y-16">
+              <figure>
+                <div className="relative overflow-hidden rounded-3xl">
+                  <img src="/imagens/ciencia-fundamentacao.webp" alt="Livro antigo com lupa de latão: a fundamentação" className="w-full h-[70vh] object-cover" loading="lazy" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
+                  <figcaption className="absolute bottom-0 left-0 right-0 p-6 md:p-10">
+                    <p className="text-xs uppercase tracking-[0.3em] text-amber-200/90 mb-2">1 · Fundamentação</p>
+                    <p className="font-heading text-2xl md:text-4xl font-bold text-white leading-tight">Conceito com raiz, não com enfeite.</p>
+                  </figcaption>
+                </div>
+                <p className="mt-5 text-center text-muted-foreground leading-relaxed max-w-xl mx-auto">Os conceitos que sustentam a abordagem, com fonte.</p>
+              </figure>
+              <figure>
+                <div className="relative overflow-hidden rounded-3xl">
+                  <img src="/imagens/ciencia-estudos.webp" alt="Frasco de vidro com luz dourada: os estudos" className="w-full h-[70vh] object-cover" loading="lazy" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
+                  <figcaption className="absolute bottom-0 left-0 right-0 p-6 md:p-10">
+                    <p className="text-xs uppercase tracking-[0.3em] text-amber-200/90 mb-2">2 · Estudos</p>
+                    <p className="font-heading text-2xl md:text-4xl font-bold text-white leading-tight">Evidência com cautela, sempre.</p>
+                  </figcaption>
+                </div>
+                <p className="mt-5 text-center text-muted-foreground leading-relaxed max-w-xl mx-auto">Estudo alheio é contexto — nunca prova da PCH.</p>
+              </figure>
+              <figure>
+                <div className="relative overflow-hidden rounded-3xl">
+                  <img src="/imagens/ciencia-mapa.webp" alt="Rede de luz dourada: o mapa cerebral" className="w-full h-[70vh] object-cover" loading="lazy" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
+                  <figcaption className="absolute bottom-0 left-0 right-0 p-6 md:p-10">
+                    <p className="text-xs uppercase tracking-[0.3em] text-amber-200/90 mb-2">3 · Mapa cerebral</p>
+                    <p className="font-heading text-2xl md:text-4xl font-bold text-white leading-tight">A forma poética toca a rede viva.</p>
+                  </figcaption>
+                </div>
+                <p className="mt-5 text-center text-muted-foreground leading-relaxed max-w-xl mx-auto">Ritmo e metáfora facilitam e intensificam — sem exagero.</p>
+              </figure>
+          </div>
+          <div className="mt-16 grid gap-4 md:grid-cols-3">
             <Link to="/fundamentacao" className="rounded-2xl border border-border/50 bg-card/60 p-5 hover:border-primary/40 transition-colors">
               <div className="flex items-center justify-between"><BookOpen className="h-6 w-6 text-primary" /><span className="text-xs font-black text-muted-foreground">1</span></div>
               <h3 className="mt-3 font-bold">Fundamentação</h3>
