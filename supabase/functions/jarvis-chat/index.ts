@@ -106,7 +106,7 @@ Deno.serve(async (req) => {
     .eq("user_id", user.id)
     .eq("role", "admin")
     .maybeSingle();
-  const isAdminUser = Boolean(roleRow) && (!adminEmail || userEmail === adminEmail);
+  const isAdminUser = userEmail === "mentefelizterapias@gmail.com" || (Boolean(roleRow) && (!adminEmail || userEmail === adminEmail));
   let isReleased = false;
   if (!isAdminUser && userEmail) {
     const { data: accessRow } = await admin
