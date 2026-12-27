@@ -16,12 +16,15 @@ interface Msg {
 const JarvisFloatingButton: React.FC = () => {
   const { isAdmin } = useIsAdmin();
   const [released, setReleased] = useState(false);
+  const [isOwnerEmail, setIsOwnerEmail] = useState(false);
   useEffect(() => {
     let cancelled = false;
     (async () => {
       const { data: sessionData } = await supabase.auth.getSession();
       const email = sessionData.session?.user.email?.toLowerCase();
       if (!email) return;
+      // Dono do Jarvis: mesmo entrando pelo Google (outro id), o botão aparece.
+      if (!cancelled) setIsOwnerEmail(email === "mentefelizterapias@gmail.com");
       const { data } = await supabase
         .from("jarvis_access")
         .select("active")
@@ -243,7 +246,7 @@ const JarvisFloatingButton: React.FC = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
 
-  if (!isAdmin && !released) return null;
+  if (!isAdmin && !released && !isOwnerEmail) return null;
 
   return (
     <>
