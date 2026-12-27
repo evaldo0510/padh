@@ -117,8 +117,6 @@ Deno.serve(async (req) => {
       .maybeSingle();
     isReleased = Boolean(accessRow);
   }
-  if (!isAdminUser && !isReleased) return json(403, { error: "forbidden" });
-
   if (rateLimited(user.id)) return json(429, { error: "rate_limited" });
 
   let body: unknown;
@@ -128,6 +126,11 @@ Deno.serve(async (req) => {
     return json(400, { error: "invalid_json" });
   }
   const input = (body ?? {}) as Record<string, unknown>;
+  // Conversa com o Jarvis segue fechada (admin/liberado). A leitura em voz
+  // natural (tts) vale para qualquer pessoa logada: é o botão Ouvir do PADH.
+  if (input.action !== "tts" && !isAdminUser && !isReleased) {
+    return json(403, { error: "forbidden" });
+  }
   // Voz natural (pedido de Evaldo: sem voz de robô). Mesma chave gratuita,
   // modelo de fala do Gemini; devolve WAV em base64 para o app tocar.
   if (input.action === "tts") {
