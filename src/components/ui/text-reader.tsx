@@ -1,149 +1,114 @@
-import React, { useState, useEffect, useRef, useCallback } from "react";
-import { Volume2, VolumeX, Pause, Play, SkipBack } from "lucide-react";
+import React, { useState, useRef, useCallback, useEffect } from "react";
+import { Volume2, Pause, Play, Square, Loader2 } from "lucide-react";
 import { Button } from "./button";
+import { supabase } from "@/integrations/supabase/client";
+
 interface TextReaderProps {
   text: string;
   label?: string;
   className?: string;
 }
-const TextReader: React.FC<TextReaderProps> = ({
-  text,
-  label = "Ouvir texto",
-  className = "",
-}) => {
-  const [isPlaying, setIsPlaying] = useState(false);
-  const [isPaused, setIsPaused] = useState(false);
-  const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([]);
-  const utteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
-  useEffect(() => {
-    const loadVoices = () => {
-      const allVoices = speechSynthesis.getVoices();
-      /* Prefer Portuguese voices, then any available */ const ptVoices =
-        allVoices.filter((v) => v.lang.startsWith("pt"));
-      setVoices(ptVoices.length > 0 ? ptVoices : allVoices);
-    };
-    loadVoices();
-    speechSynthesis.addEventListener("voiceschanged", loadVoices);
-    return () => {
-      speechSynthesis.removeEventListener("voiceschanged", loadVoices);
-      speechSynthesis.cancel();
-    };
+
+// Leitura na voz natural do Jarvis (servidor). Sem voz do aparelho:
+// Evaldo proibiu voz robótica no PADH (2026-12-27).
+const TextReader: React.FC<TextReaderProps> = ({ text, label = "Ouvir texto", className = "" }) => {
+  const [state, setState] = useState<"idle" | "loading" | "playing" | "paused">("idle");
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const tokenRef = useRef(0);
+
+  const stop = useCallback(() => {
+    tokenRef.current += 1;
+    audioRef.current?.pause();
+    audioRef.current = null;
+    setState("idle");
   }, []);
-  const getBestVoice = useCallback(() => {
-    if (voices.length === 0) return null;
-    /* Prefer Google or Microsoft natural voices in pt-BR */ const premium =
-      voices.find(
-        (v) =>
-          v.lang === "pt-BR" &&
-          (v.name.includes("Google") ||
-            v.name.includes("Microsoft") ||
-            v.name.includes("Natural")),
+
+  useEffect(() => stop, [stop]);
+
+  const fetchAudio = async (sentence: string): Promise<string | null> => {
+    try {
+      const { data } = await supabase.functions.invoke<{ audio_base64?: string; mime?: string }>(
+        "jarvis-chat",
+        { body: { action: "tts", text: sentence } },
       );
-    if (premium) return premium;
-    const ptBR = voices.find((v) => v.lang === "pt-BR");
-    if (ptBR) return ptBR;
-    const pt = voices.find((v) => v.lang.startsWith("pt"));
-    if (pt) return pt;
-    return voices[0];
-  }, [voices]);
-  const handlePlay = useCallback(() => {
-    if (isPaused) {
-      speechSynthesis.resume();
-      setIsPaused(false);
-      setIsPlaying(true);
+      return data?.audio_base64 ? `data:${data.mime ?? "audio/wav"};base64,${data.audio_base64}` : null;
+    } catch {
+      return null;
+    }
+  };
+
+  const play = useCallback(async () => {
+    if (state === "paused") {
+      await audioRef.current?.play().catch(() => undefined);
+      setState("playing");
       return;
     }
-    speechSynthesis.cancel();
-    const cleanText = text
-      .replace(/<[^>]*>/g, "")
-      .replace(/\s+/g, " ")
-      .trim();
-    const utterance = new SpeechSynthesisUtterance(cleanText);
-    const voice = getBestVoice();
-    if (voice) utterance.voice = voice;
-    utterance.lang = "pt-BR";
-    utterance.rate = 0.92;
-    utterance.pitch = 1.05;
-    utterance.onend = () => {
-      setIsPlaying(false);
-      setIsPaused(false);
-    };
-    utterance.onerror = () => {
-      setIsPlaying(false);
-      setIsPaused(false);
-    };
-    utteranceRef.current = utterance;
-    speechSynthesis.speak(utterance);
-    setIsPlaying(true);
-    setIsPaused(false);
-  }, [text, isPaused, getBestVoice]);
-  const handlePause = useCallback(() => {
-    speechSynthesis.pause();
-    setIsPaused(true);
-    setIsPlaying(false);
-  }, []);
-  const handleStop = useCallback(() => {
-    speechSynthesis.cancel();
-    setIsPlaying(false);
-    setIsPaused(false);
-  }, []);
+    if (state !== "idle") return;
+    const clean = text.replace(/<[^>]*>/g, "").replace(/\s+/g, " ").trim().slice(0, 6000);
+    const queue = (clean.match(/[^.!?…]+[.!?…]+/g) ?? [clean]).map((s) => s.trim()).filter(Boolean);
+    const token = ++tokenRef.current;
+    setState("loading");
+    let next: Promise<string | null> | null = null;
+    for (let i = 0; i < queue.length; i++) {
+      if (token !== tokenRef.current) return;
+      const src = next ? await next : await fetchAudio(queue[i]);
+      next = i + 1 < queue.length ? fetchAudio(queue[i + 1]) : null;
+      if (!src || token !== tokenRef.current) continue;
+      const audio = new Audio(src);
+      audioRef.current = audio;
+      setState("playing");
+      try { await audio.play(); } catch { continue; }
+      await new Promise<void>((resolve) => {
+        audio.onended = () => resolve();
+        audio.onerror = () => resolve();
+        audio.onpause = () => { if (token === tokenRef.current && !audio.ended) resolve(); };
+      });
+      // Pausado pelo usuário: espera retomar ou parar.
+      while (token === tokenRef.current && audioRef.current === audio && audio.paused && !audio.ended) {
+        await new Promise((r) => setTimeout(r, 300));
+      }
+    }
+    if (token === tokenRef.current) setState("idle");
+  }, [text, state]);
+
+  const pause = () => {
+    audioRef.current?.pause();
+    setState("paused");
+  };
+
   return (
     <div className={`inline-flex items-center gap-1.5 ${className}`}>
-      {" "}
-      {!isPlaying && !isPaused && (
-        <Button
-          variant="ghost"
-          size="sm"
-          onClick={handlePlay}
-          className="gap-2 text-primary hover:text-primary hover:bg-primary/10 text-xs"
-          title={label}
-          aria-label={label}
-        >
-          {" "}
-          <Volume2 className="spiritual-icon" />{" "}
-          <span className="hidden sm:inline">{label}</span>{" "}
+      {state === "idle" && (
+        <Button variant="ghost" size="sm" onClick={play} className="gap-2 text-primary hover:text-primary hover:bg-primary/10 text-xs" title={label} aria-label={label}>
+          <Volume2 className="spiritual-icon" />
+          <span className="hidden sm:inline">{label}</span>
         </Button>
       )}
-      {isPlaying && (
-        <Button
-          variant="ghost"
-          size="sm"
-          onClick={handlePause}
-          aria-label="Pausar leitura"
-          className="gap-2 text-primary hover:text-primary hover:bg-primary/10 text-xs"
-        >
-          {" "}
-          <Pause className="spiritual-icon" />{" "}
-          <span className="hidden sm:inline">Pausar</span>{" "}
+      {state === "loading" && (
+        <Button variant="ghost" size="sm" disabled className="gap-2 text-primary text-xs" aria-label="Preparando a voz do Jarvis">
+          <Loader2 className="spiritual-icon animate-spin" />
+          <span className="hidden sm:inline">Jarvis…</span>
         </Button>
       )}
-      {isPaused && (
-        <Button
-          variant="ghost"
-          size="sm"
-          onClick={handlePlay}
-          aria-label="Continuar leitura"
-          className="gap-2 text-primary hover:text-primary hover:bg-primary/10 text-xs"
-        >
-          {" "}
-          <Play className="spiritual-icon" />{" "}
-          <span className="hidden sm:inline">Continuar</span>{" "}
+      {state === "playing" && (
+        <Button variant="ghost" size="sm" onClick={pause} aria-label="Pausar leitura" className="gap-2 text-primary hover:text-primary hover:bg-primary/10 text-xs">
+          <Pause className="spiritual-icon" />
+          <span className="hidden sm:inline">Pausar</span>
         </Button>
       )}
-      {(isPlaying || isPaused) && (
-        <Button
-          variant="ghost"
-          size="icon"
-          onClick={handleStop}
-          className="text-muted-foreground hover:text-destructive"
-          title="Parar"
-          aria-label="Parar leitura"
-        >
-          {" "}
-          <VolumeX className="spiritual-icon" aria-hidden="true" />{" "}
+      {state === "paused" && (
+        <Button variant="ghost" size="sm" onClick={play} aria-label="Continuar leitura" className="gap-2 text-primary hover:text-primary hover:bg-primary/10 text-xs">
+          <Play className="spiritual-icon" />
+          <span className="hidden sm:inline">Continuar</span>
+        </Button>
+      )}
+      {state !== "idle" && (
+        <Button variant="ghost" size="sm" onClick={stop} aria-label="Parar leitura" className="gap-2 text-primary hover:text-primary hover:bg-primary/10 text-xs">
+          <Square className="spiritual-icon" />
         </Button>
       )}
     </div>
   );
 };
+
 export default TextReader;
