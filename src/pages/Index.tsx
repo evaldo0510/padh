@@ -227,24 +227,26 @@ const Index = () => {
             <h2 className="section-title">Viver. Formar. Ciência.</h2>
             <p className="section-subtitle mt-4">Três trilhas, uma só ferramenta: viver a abordagem, formar-se nela e conhecer a ciência por trás dela.</p>
           </div>
-          <div className="mt-10 grid gap-5 md:grid-cols-3">
-            <div className="glass-card rounded-2xl border border-border/50 p-6">
-              <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary"><BookOpen className="h-5 w-5" /></div>
-              <h3 className="mb-2 text-lg font-semibold">Viver</h3>
-              <p className="text-sm leading-relaxed text-muted-foreground">Jornada PADH, ferramentas, Biblioteca de Práticas e diagnóstico — a sua travessia pessoal, com Prisão Interior como porta de entrada.</p>
-            </div>
-            <div className="glass-card rounded-2xl border border-border/50 p-6">
-              <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary"><Feather className="h-5 w-5" /></div>
-              <h3 className="mb-2 text-lg font-semibold">Formar</h3>
-              <p className="text-sm leading-relaxed text-muted-foreground">Formação em PCH para quem quer aprofundar e aplicar a abordagem com outras pessoas.</p>
-            </div>
-            <div className="glass-card rounded-2xl border border-border/50 p-6">
-              <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary"><GraduationCap className="h-5 w-5" /></div>
-              <h3 className="mb-2 text-lg font-semibold">Ciência</h3>
-              <p className="text-sm leading-relaxed text-muted-foreground">A base por trás da abordagem: fundamentação, estudos e o mapa cerebral da poesia.</p>
-            </div>
+          <div className="mt-12 space-y-16">
+            {[
+              { img: "/imagens/trilha-viver.webp", alt: "Caminho de pedras em luz quente: a trilha Viver", passo: "Trilha Viver", frase: "A sua travessia pessoal.", texto: "Jornada PADH, ferramentas, Biblioteca de Práticas e diagnóstico — com Prisão Interior como porta de entrada.", to: "/jornada" },
+              { img: "/imagens/trilha-formar.webp", alt: "Escada em espiral subindo na luz: a trilha Formar", passo: "Trilha Formar", frase: "Aprender a conduzir outros.", texto: "Formação em PCH para quem quer aprofundar e aplicar a abordagem com outras pessoas.", to: "/formacao" },
+              { img: "/imagens/trilha-ciencia.webp", alt: "Raízes profundas iluminadas: a trilha Ciência", passo: "Trilha Ciência", frase: "A base, sem exagero.", texto: "Fundamentação, estudos e o mapa cerebral da poesia — evidência, hipótese e proposta separadas.", to: "/ciencia-da-poesia" },
+            ].map((t) => (
+              <figure key={t.passo}>
+                <Link to={t.to} className="relative block overflow-hidden rounded-3xl">
+                  <img src={t.img} alt={t.alt} className="w-full h-[70vh] object-cover" loading="lazy" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
+                  <figcaption className="absolute bottom-0 left-0 right-0 p-6 md:p-10 text-left">
+                    <p className="text-xs uppercase tracking-[0.3em] text-amber-200/90 mb-2">{t.passo}</p>
+                    <p className="font-heading text-2xl md:text-4xl font-bold text-white leading-tight">{t.frase}</p>
+                  </figcaption>
+                </Link>
+                <p className="mt-5 text-center text-muted-foreground leading-relaxed max-w-xl mx-auto">{t.texto}</p>
+              </figure>
+            ))}
           </div>
-          <div className="mt-10 rounded-3xl border border-primary/20 bg-card/70 p-8 text-center md:p-12">
+          <div className="mt-16 rounded-3xl border border-primary/20 bg-card/70 p-8 text-center md:p-12">
             <h3 className="text-2xl font-bold md:text-3xl">Quer acessar o conteúdo completo?</h3>
             <p className="mx-auto mt-3 max-w-2xl text-muted-foreground">Crie sua conta gratuita ou entre na sua conta para continuar o estudo, acessar as ferramentas e acompanhar a formação.</p>
             <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
