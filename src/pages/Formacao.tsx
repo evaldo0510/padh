@@ -162,6 +162,29 @@ const Formacao = () => {
         </div>
       </section>
 
+
+      {/* Palavras hipnóticas na formação (Evaldo, 2026-12-27) */}
+      <section className="py-16 border-b border-border/20">
+        <div className="container mx-auto px-6 max-w-6xl">
+          <p className="text-xs uppercase tracking-[0.3em] text-primary font-bold text-center">A palavra que conduz</p>
+          <h2 className="mt-2 text-3xl md:text-4xl font-black tracking-tight text-center">Palavras hipnóticas na formação</h2>
+          <p className="mt-4 max-w-3xl mx-auto text-center text-muted-foreground leading-relaxed">Uma das bases da PCH é o baralho terapêutico de Tomás Correia e o trabalho com as palavras hipnóticas. Na formação, você aprende a escolher cada palavra pela função que ela cumpre na sessão — nunca por enfeite.</p>
+          <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+            {[
+              { t: "Abrir", d: "Etapa 1 · Fundamentos e escuta — a pergunta que convida sem forçar: “Qual te escolhe hoje?”" },
+              { t: "Acolher", d: "Etapa 2 · Linguagem e construção poética — a palavra que baixa a defesa e dá segurança para ficar." },
+              { t: "Atravessar", d: "Etapa 3 · Aprofundamento e adequação — metáfora e ritmo conduzindo pela imagem até o sentido." },
+              { t: "Ancorar", d: "Etapa 4 · Condução e integração — a palavra que fica, o Verso-Gatilho e o silêncio que sela." },
+            ].map((f) => (
+              <article key={f.t} className="rounded-2xl border border-primary/30 bg-primary/5 p-5">
+                <h3 className="font-heading font-semibold">{f.t}</h3>
+                <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{f.d}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Os 4 Pilares P.A.D.H. */}
       <section className="py-24 bg-muted/30 border-y border-border/20">
         <div 
