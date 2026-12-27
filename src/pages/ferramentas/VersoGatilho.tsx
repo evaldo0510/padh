@@ -679,7 +679,17 @@ Como vou avaliar se ajudou: …</p>
             <h2 className="text-2xl md:text-3xl font-heading font-bold text-foreground">A palavra-chave que liberta</h2>
             <p className="mt-4 text-muted-foreground leading-relaxed">Um verso memorável, criado para a pessoa, que ela carrega como lembrete de pausa, escolha e autorregulação. A palavra certa, na hora certa, muda a direção do momento.</p>
             
-            <figure className="mt-8"><img src="/imagens/verso-gatilho.webp" alt="Pedra lisa e quente na palma da mão: a palavra-âncora" className="rounded-xl w-full h-80 object-cover" loading="lazy" /><figcaption className="mt-2 text-sm text-muted-foreground">A palavra que fica com você no dia a dia.</figcaption></figure>
+            <figure className="mt-12">
+              <div className="relative overflow-hidden rounded-3xl">
+                <img src="/imagens/verso-gatilho.webp" alt="Pedra lisa e quente na palma da mão: a palavra-âncora" className="w-full h-[70vh] object-cover" loading="lazy" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
+                <figcaption className="absolute bottom-0 left-0 right-0 p-6 md:p-10">
+                  <p className="text-xs uppercase tracking-[0.3em] text-amber-200/90 mb-2">Fechamento</p>
+                  <p className="font-heading text-2xl md:text-4xl font-bold text-white leading-tight">Uma palavra para carregar no bolso.</p>
+                </figcaption>
+              </div>
+              <p className="mt-5 text-center text-muted-foreground leading-relaxed max-w-xl mx-auto">Quando o dia apertar, toque a âncora e volte para si.</p>
+            </figure>
             <div className="mt-8 grid gap-4 md:grid-cols-3">
               <article className="rounded-xl border border-border/50 bg-card/60 p-5">
                 <h3 className="font-heading font-semibold text-foreground mb-2">Quando usar</h3>
