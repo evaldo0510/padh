@@ -143,6 +143,13 @@ const JornadaHome = () => {
             <p><strong className="text-white">1 · Poemadiagnóstico</strong> — o espelho que abre: “Qual te escolhe hoje?” revela a imagem emocional predominante. <strong className="text-white">2 · Caderno de Voz Interna</strong> — a escuta que vira escrita. <strong className="text-white">3 · Poema-Funil</strong> — a descida em espiral da superfície à raiz. <strong className="text-white">4 · Encenação Poética</strong> — as partes internas frente a frente.</p>
             <p><strong className="text-white">5 · Reescrita Poética</strong> — outra forma de narrar a história, sem negar o que aconteceu. <strong className="text-white">6 · Verso-Gatilho</strong> — a palavra-âncora para o dia a dia. <strong className="text-white">7 · Poesia Hipnótica</strong> — a imersão conduzida pelo ritmo. <strong className="text-white">8 · Ritual do Silêncio</strong> — o fechamento que sela a travessia.</p>
           </div>
+
+          <h3 className="mt-12 text-2xl font-black tracking-tight">As palavras hipnóticas</h3>
+          <div className="mt-6 max-w-3xl space-y-5 text-white/65 leading-relaxed">
+            <p>Uma das bases que Evaldo usou na construção da PCH foi o <strong className="text-white">baralho terapêutico de Tomás Correia</strong> e o trabalho dele com as <strong className="text-white">palavras hipnóticas</strong>: palavras escolhidas não só pelo significado, mas pelo efeito — o som, o ritmo e a imagem que despertam em quem ouve.</p>
+            <p>Na PCH, essa base vira linguagem própria. Cada palavra do poema é trabalhada em quatro funções: <strong className="text-white">abrir</strong> — convidar sem forçar; <strong className="text-white">acolher</strong> — baixar a defesa e dar segurança; <strong className="text-white">atravessar</strong> — conduzir a pessoa pela imagem até o sentido; e <strong className="text-white">ancorar</strong> — ficar na memória como palavra que liberta no dia a dia, como faz o Verso-Gatilho.</p>
+            <p>É por isso que, no PADH, nenhuma palavra entra por acaso: verso, imagem, voz do Jarvis e silêncio são escolhidos para a pessoa viver o conceito — indireta e eticamente, sempre com liberdade de interpretação.</p>
+          </div>
           <h3 className="mt-12 text-2xl font-black tracking-tight">Ciência, sem exagero</h3>
           <div className="mt-6 max-w-3xl space-y-5 text-white/65 leading-relaxed">
             <p>A poesia terapêutica tem história e literatura no mundo — associações, periódicos com revisão por pares e estudos sobre escrita expressiva e leitura poética. A forma poética, com métrica, rima e paralelismo, facilita o processamento e intensifica a emoção em laboratório. Isso é base e contexto.</p>
