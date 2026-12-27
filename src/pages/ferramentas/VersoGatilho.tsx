@@ -616,6 +616,10 @@ const VersoGatilho = () => {
                 <h3 className="font-heading text-lg font-semibold text-foreground mb-3">3. Escolha um verso-âncora</h3>
                 <p className="text-sm md:text-base leading-relaxed text-muted-foreground whitespace-pre-line">Crie uma frase curta e não autoritária, como: “Posso pausar antes de responder” ou “Uma emoção é um sinal, não uma ordem”. A frase deve soar verdadeira para a pessoa; se não soar, reescreva.</p>
               </article>
+              <article className="rounded-xl border border-primary/30 bg-primary/5 p-5">
+                <h3 className="font-heading font-semibold text-foreground mb-2">Palavra hipnótica · ancorar</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">A palavra-âncora: uma só, escolhida para voltar sozinha no dia a dia.</p>
+              </article>
               <article className="rounded-xl border border-border/50 bg-card/60 p-5 md:p-6">
                 <h3 className="font-heading text-lg font-semibold text-foreground mb-3">4. Defina uma resposta segura</h3>
                 <p className="text-sm md:text-base leading-relaxed text-muted-foreground whitespace-pre-line">Pergunte: “O que ajudaria agora: afastar-se, pedir tempo, respirar normalmente, sentir os pés no chão ou falar com alguém?”. Não exija confronto com a situação nem exposição ao gatilho.</p>
@@ -690,7 +694,7 @@ Como vou avaliar se ajudou: …</p>
               </div>
               <p className="mt-5 text-center text-muted-foreground leading-relaxed max-w-xl mx-auto">Quando o dia apertar, toque a âncora e volte para si.</p>
             </figure>
-            <div className="mt-8 grid gap-4 md:grid-cols-3">
+            <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
               <article className="rounded-xl border border-border/50 bg-card/60 p-5">
                 <h3 className="font-heading font-semibold text-foreground mb-2">Quando usar</h3>
                 <p className="text-sm text-muted-foreground leading-relaxed">Quando a crise ou o impulso chega e a pessoa precisa de uma âncora curta e própria.</p>

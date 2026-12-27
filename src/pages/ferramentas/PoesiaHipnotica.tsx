@@ -2330,6 +2330,10 @@ const PoesiaHipnotica = () => {
                 <h3 className="font-heading text-lg font-semibold text-foreground mb-3">Depois da leitura</h3>
                 <p className="text-sm md:text-base leading-relaxed text-muted-foreground whitespace-pre-line">Pergunte: “Que palavra ficou?”; “Algo não combinou com você?”; “O que percebe no ambiente agora?”; “Há um gesto simples que gostaria de escolher?”. Não atribua respostas nem prometa mudança automática.</p>
               </article>
+              <article className="rounded-xl border border-primary/30 bg-primary/5 p-5">
+                <h3 className="font-heading font-semibold text-foreground mb-2">Palavra hipnótica · atravessar</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">Ritmo e repetição suave: a palavra conduz sem empurrar.</p>
+              </article>
               <article className="rounded-xl border border-border/50 bg-card/60 p-5 md:p-6">
                 <h3 className="font-heading text-lg font-semibold text-foreground mb-3">Uso responsável</h3>
                 <p className="text-sm md:text-base leading-relaxed text-muted-foreground whitespace-pre-line">Evite comandos que sugiram perda de controle, recordações ocultas ou resultados garantidos. Não use a leitura para substituir cuidado clínico, induzir decisões ou afirmar que a pessoa entrou em um estado específico.</p>
@@ -2376,7 +2380,7 @@ const PoesiaHipnotica = () => {
               </div>
               <p className="mt-5 text-center text-muted-foreground leading-relaxed max-w-xl mx-auto">Deixe a linguagem fazer o caminho que a força não faz.</p>
             </figure>
-            <div className="mt-8 grid gap-4 md:grid-cols-3">
+            <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
               <article className="rounded-xl border border-border/50 bg-card/60 p-5">
                 <h3 className="font-heading font-semibold text-foreground mb-2">Quando usar</h3>
                 <p className="text-sm text-muted-foreground leading-relaxed">Quando a pessoa já caminhou as ferramentas anteriores e quer o sistema, a imersão completa.</p>

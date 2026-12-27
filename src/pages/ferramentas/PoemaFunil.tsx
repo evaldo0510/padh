@@ -600,6 +600,10 @@ const PoemaFunil = () => {
                 <h3 className="font-heading text-lg font-semibold text-foreground mb-3">3. Nomear o que importa</h3>
                 <p className="text-sm md:text-base leading-relaxed text-muted-foreground whitespace-pre-line">Pergunte: “Que emoção você identifica?”; “Que necessidade ou valor parece importante aqui?”; “O que você sabe e o que ainda é hipótese?”. Não imponha uma emoção nem trate interpretação como fato.</p>
               </article>
+              <article className="rounded-xl border border-primary/30 bg-primary/5 p-5">
+                <h3 className="font-heading font-semibold text-foreground mb-2">Palavra hipnótica · atravessar</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">Cada volta do funil troca a palavra da superfície pela palavra da raiz.</p>
+              </article>
               <article className="rounded-xl border border-border/50 bg-card/60 p-5 md:p-6">
                 <h3 className="font-heading text-lg font-semibold text-foreground mb-3">4. Encontrar a metáfora</h3>
                 <p className="text-sm md:text-base leading-relaxed text-muted-foreground whitespace-pre-line">Convide a escolher uma imagem: ponte, janela, mar, pedra, semente ou outra criada pela própria pessoa. Pergunte o que a metáfora significa para ela, sem interpretar por ela.</p>
@@ -638,7 +642,7 @@ const PoemaFunil = () => {
               </div>
               <p className="mt-5 text-center text-muted-foreground leading-relaxed max-w-xl mx-auto">Uma volta de cada vez, no seu ritmo, até a frase que sustenta tudo.</p>
             </figure>
-            <div className="mt-8 grid gap-4 md:grid-cols-3">
+            <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
               <article className="rounded-xl border border-border/50 bg-card/60 p-5">
                 <h3 className="font-heading font-semibold text-foreground mb-2">Quando usar</h3>
                 <p className="text-sm text-muted-foreground leading-relaxed">Quando a conversa está na superfície e a pessoa quer descer com segurança, no ritmo dela.</p>

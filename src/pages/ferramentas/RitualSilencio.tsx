@@ -523,6 +523,10 @@ const RitualSilencio = () => {
                 <h3 className="font-heading text-lg font-semibold text-foreground mb-3">3. Uma frase de registro</h3>
                 <p className="text-sm md:text-base leading-relaxed text-muted-foreground whitespace-pre-line">Se quiser, escreva: “Neste momento, noto…”; “O que pede minha atenção é…”; “Posso deixar para depois…”. Uma palavra já é suficiente.</p>
               </article>
+              <article className="rounded-xl border border-primary/30 bg-primary/5 p-5">
+                <h3 className="font-heading font-semibold text-foreground mb-2">Palavra hipnótica · ancorar</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">Depois da palavra, o silêncio — é nele que ela assenta e vira sua.</p>
+              </article>
               <article className="rounded-xl border border-border/50 bg-card/60 p-5 md:p-6">
                 <h3 className="font-heading text-lg font-semibold text-foreground mb-3">4. Encerramento e retorno</h3>
                 <p className="text-sm md:text-base leading-relaxed text-muted-foreground whitespace-pre-line">Olhe ao redor, identifique onde está e escolha o próximo gesto cotidiano: beber água, levantar-se, retomar uma tarefa ou falar com alguém. Se a pausa aumentar o desconforto, encerre antes.</p>
@@ -561,7 +565,7 @@ const RitualSilencio = () => {
               </div>
               <p className="mt-5 text-center text-muted-foreground leading-relaxed max-w-xl mx-auto">Não explique agora. Deixe a travessia assentar.</p>
             </figure>
-            <div className="mt-8 grid gap-4 md:grid-cols-3">
+            <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
               <article className="rounded-xl border border-border/50 bg-card/60 p-5">
                 <h3 className="font-heading font-semibold text-foreground mb-2">Quando usar</h3>
                 <p className="text-sm text-muted-foreground leading-relaxed">No fim de uma sessão, de um ciclo ou de um dia difícil, para selar o que foi vivido.</p>
