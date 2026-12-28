@@ -68,6 +68,19 @@ const Contato = () => {
           </div>{" "}
         </div>{" "}
       </section>{" "}
+      <section className="container mx-auto px-6 py-12 md:py-16">
+        <figure className="max-w-4xl mx-auto">
+          <div className="relative overflow-hidden rounded-3xl">
+            <img src="/imagens/contato.webp" alt="Duas xícaras de café com vapor: o contato" className="w-full h-[70vh] object-cover" loading="lazy" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
+            <figcaption className="absolute bottom-0 left-0 right-0 p-6 md:p-10">
+              <p className="text-xs uppercase tracking-[0.3em] text-amber-200/90 mb-2">Contato</p>
+              <p className="font-heading text-2xl md:text-4xl font-bold text-white leading-tight">Conversa boa começa sem pressa.</p>
+            </figcaption>
+          </div>
+          <p className="mt-5 text-center text-muted-foreground leading-relaxed max-w-xl mx-auto">Escreva como você chegaria para um café: do seu jeito.</p>
+        </figure>
+      </section>
       {/* Conteúdo */}
       <section className="container mx-auto px-6 md:px-8 py-16 md:py-20">
         {" "}
