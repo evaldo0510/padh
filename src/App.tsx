@@ -10,7 +10,6 @@ import PageTransition from "./components/layout/PageTransition";
 import { PageSkeleton, SessionSkeleton } from "./components/ui/page-skeleton";
 import PWAPrompt from "./components/layout/PWAPrompt";
 import JarvisFloatingButton from "./components/jarvis/JarvisFloatingButton";
-import ListenButton from "./components/layout/ListenButton";
 import PWAUpdatePrompt from "./components/layout/PWAUpdatePrompt";
 import SupabaseErrorBoundary from "./components/layout/SupabaseErrorBoundary";
 import ProtectedRoute from "./components/auth/ProtectedRoute";
@@ -636,7 +635,6 @@ const App = () => {
                 <AnimatedRoutes />
               </SupabaseErrorBoundary>
               <JarvisFloatingButton />
-              <ListenButton />
             </ProfileProvider>
           </BrowserRouter>
         </TooltipProvider>

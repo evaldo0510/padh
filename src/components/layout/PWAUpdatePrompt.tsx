@@ -80,7 +80,22 @@ const PWAUpdatePrompt = () => {
         const rodando = Array.from(document.scripts)
           .map((sc) => sc.src.match(/assets\/index-[A-Za-z0-9_-]+\.js/)?.[0])
           .find(Boolean);
-        if (publicado && rodando && publicado !== rodando) setNeedRefresh(true);
+        if (publicado && rodando && publicado !== rodando) {
+          // Atualiza sozinho (pedido de Evaldo, 2026-12-28), como na
+          // Cathedra e no Estúdio: sem ele precisar mexer em nada.
+          const chave = "pwa_auto_update_" + publicado;
+          if (sessionStorage.getItem(chave)) return;
+          sessionStorage.setItem(chave, "1");
+          try {
+            const regs = await navigator.serviceWorker?.getRegistrations?.();
+            await Promise.all((regs ?? []).map((r) => r.unregister()));
+            const chaves = await caches?.keys?.();
+            await Promise.all((chaves ?? []).map((c) => caches.delete(c)));
+          } catch { /* segue para recarregar */ }
+          const url = new URL(window.location.href);
+          url.searchParams.set("v", String(Date.now()));
+          window.location.replace(url.toString());
+        }
       } catch { /* sem rede: tenta de novo depois */ }
     };
     conferirVersaoPublicada();

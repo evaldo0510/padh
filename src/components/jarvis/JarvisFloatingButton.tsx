@@ -17,12 +17,14 @@ const JarvisFloatingButton: React.FC = () => {
   const { isAdmin } = useIsAdmin();
   const [released, setReleased] = useState(false);
   const [isOwnerEmail, setIsOwnerEmail] = useState(false);
+  const [logged, setLogged] = useState(false);
   useEffect(() => {
     let cancelled = false;
     (async () => {
       const { data: sessionData } = await supabase.auth.getSession();
       const email = sessionData.session?.user.email?.toLowerCase();
       if (!email) return;
+      if (!cancelled) setLogged(true);
       // Dono do Jarvis: mesmo entrando pelo Google (outro id), o botão aparece.
       if (!cancelled) setIsOwnerEmail(email === "mentefelizterapias@gmail.com");
       const { data } = await supabase
@@ -230,7 +232,7 @@ const JarvisFloatingButton: React.FC = () => {
   sendRef.current = send;
 
   useEffect(() => {
-    if (open && messages.length === 0) {
+    if (open && messages.length === 0 && (isAdmin || released || isOwnerEmail)) {
       const greeting =
         "E aí, meu irmão, como você está? Estou aqui, ouvindo você — me conta como chega hoje, que eu caminho no seu ritmo.";
       setMessages([{ role: "jarvis", text: greeting }]);
@@ -246,7 +248,8 @@ const JarvisFloatingButton: React.FC = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
 
-  if (!isAdmin && !released && !isOwnerEmail) return null;
+  const canTalk = isAdmin || released || isOwnerEmail;
+  if (!logged && !canTalk) return null;
 
   return (
     <>
@@ -309,6 +312,8 @@ const JarvisFloatingButton: React.FC = () => {
             >
               <Volume2 className="h-4 w-4" />
             </button>
+            {canTalk && (
+            <>
             <button
               type="button"
               aria-label="Falar com o Jarvis"
@@ -325,6 +330,9 @@ const JarvisFloatingButton: React.FC = () => {
               maxLength={4000}
               className="min-w-0 flex-1 rounded-full border border-border bg-background px-3 py-2 text-sm outline-none focus:border-primary/50"
             />
+            </>
+            )}
+            {canTalk && (
             <button
               type="submit"
               aria-label="Enviar"
@@ -333,6 +341,13 @@ const JarvisFloatingButton: React.FC = () => {
             >
               <Send className="h-4 w-4" />
             </button>
+            )}
+            {!canTalk && (
+              <p className="flex-1 text-xs text-muted-foreground">
+                Toque no alto-falante para ouvir esta página. A conversa com o
+                Jarvis é liberada pelo Evaldo.
+              </p>
+            )}
           </form>
         </div>
       )}
