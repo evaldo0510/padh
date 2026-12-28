@@ -40,6 +40,7 @@ const LoginPage = () => {
   const searchParams = new URLSearchParams(location.search);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [codigo, setCodigo] = useState('');
   const [name, setName] = useState('');
   const [mode, setMode] = useState<'signin' | 'signup'>(() =>
     searchParams.get('mode') === 'signup' ? 'signup' : 'signin',
@@ -146,6 +147,26 @@ const LoginPage = () => {
     }
   };
 
+  const handleCodigo = async () => {
+    setFormError('');
+    const destino = email.trim().toLowerCase();
+    const token = codigo.trim();
+    if (!destino.includes('@') || token.length < 6) {
+      setFormError('Escreva seu e-mail e o código de 6 números que chegou.');
+      return;
+    }
+    setIsLoading(true);
+    try {
+      const { error } = await supabase.auth.verifyOtp({ email: destino, token, type: 'email' });
+      if (error) throw error;
+      navigate(from, { replace: true });
+    } catch (error: unknown) {
+      setFormError(error instanceof Error ? error.message : 'Código não aceito. Peça um novo link e tente de novo.');
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
   const toggleMode = () => {
     setMode((current) => current === 'signin' ? 'signup' : 'signin');
     setFormError('');
@@ -217,6 +238,19 @@ const LoginPage = () => {
               >
                 Receber link de entrada no e-mail — sem senha
               </Button>
+              <div className="mb-4 flex gap-2">
+                <Input
+                  inputMode="numeric"
+                  autoComplete="one-time-code"
+                  placeholder="Código de 6 números do e-mail"
+                  value={codigo}
+                  onChange={(e) => setCodigo(e.target.value.replace(/\D/g, '').slice(0, 6))}
+                  className="py-6 text-base"
+                />
+                <Button type="button" className="py-6 px-5" onClick={handleCodigo} disabled={isLoading}>
+                  Entrar
+                </Button>
+              </div>
 
               <div className="relative my-4">
                 <div className="absolute inset-0 flex items-center">
