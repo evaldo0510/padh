@@ -55,6 +55,18 @@ const MapaCerebral = () => {
           <div className="flex justify-center flex-wrap gap-3"><Button asChild variant="outline"><Link to="/aula-exclusiva"><BookOpen className="h-4 w-4 mr-2" />Voltar à Aula Exclusiva</Link></Button><Button asChild variant="outline"><Link to="/biblioteca-exercicios">Abrir Biblioteca</Link></Button></div>
         </header>
 
+        <figure className="mb-10">
+          <div className="relative overflow-hidden rounded-3xl">
+            <img src="/imagens/mapa-cerebral.webp" alt="Galhos ramificados contra céu roxo: o mapa cerebral" className="w-full h-[70vh] object-cover" loading="lazy" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
+            <figcaption className="absolute bottom-0 left-0 right-0 p-6 md:p-10">
+              <p className="text-xs uppercase tracking-[0.3em] text-amber-200/90 mb-2">Mapa cerebral</p>
+              <p className="font-heading text-2xl md:text-4xl font-bold text-white leading-tight">A palavra acende caminhos.</p>
+            </figcaption>
+          </div>
+          <p className="mt-5 text-center text-muted-foreground leading-relaxed max-w-xl mx-auto">Forma poética facilita e intensifica — evidência com cautela, sem promessa.</p>
+        </figure>
+
         <Card className="border-primary/20">
           <CardHeader><CardTitle className="flex items-center gap-2"><BookOpen className="h-5 w-5 text-primary" />Experimento: ler, perceber, escrever</CardTitle><p className="text-sm text-muted-foreground">Reserve de 8 a 12 minutos. Você pode pular qualquer pergunta ou parar quando quiser.</p></CardHeader>
           <CardContent className="space-y-5">
