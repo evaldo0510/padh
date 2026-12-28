@@ -110,6 +110,9 @@ const LoginPage = () => {
         provider: 'google',
         options: {
           redirectTo: `${AUTH_CANONICAL_ORIGIN}/login?next=${encodeURIComponent(from)}`,
+          // Sempre mostrar os perfis Google já cadastrados no aparelho
+          // para a pessoa escolher (pedido de Evaldo, 2026-12-27).
+          queryParams: { prompt: 'select_account' },
         },
       });
       if (error) throw error;
