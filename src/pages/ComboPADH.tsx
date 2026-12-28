@@ -148,7 +148,8 @@ const ComboPADH = () => {
             </blockquote>{" "}
           </div>{" "}
         </div>{" "}
-      </section>{      <section className="container mx-auto px-6 py-12 md:py-16">
+      </section>{" "}
+      <section className="container mx-auto px-6 py-12 md:py-16">
         <figure className="max-w-4xl mx-auto">
           <div className="relative overflow-hidden rounded-3xl">
             <img src="/imagens/acesso-total.webp" alt="Chave antiga dourada sobre veludo roxo: o Acesso Total" className="w-full h-[70vh] object-cover" loading="lazy" />
@@ -160,8 +161,7 @@ const ComboPADH = () => {
           </div>
           <p className="mt-5 text-center text-muted-foreground leading-relaxed max-w-xl mx-auto">Viver, Formar e Ciência na mesma travessia.</p>
         </figure>
-      </section>
-" "}
+      </section>{" "}
       {/* 3 Pilares */}
       <section className="py-20 border-t border-border/30">
         {" "}
