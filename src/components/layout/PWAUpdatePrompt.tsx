@@ -93,9 +93,12 @@ const PWAUpdatePrompt = () => {
     // Atualização automática ao vivo (pedido de Evaldo, 2026-12-18):
     // versão nova do Jarvis/sistema/site entra sozinha, sem tocar em nada.
     const onControllerChange = () => {
-      // Sem recarregar à força: no iPhone isso derrubava o aplicativo
-      // (relato de Evaldo, 2026-12-18). A versão nova já está ativa para
-      // a próxima abertura; a checagem periódica continua valendo.
+      // Só recarrega quando o próprio Evaldo tocou em Atualizar.
+      if (sessionStorage.getItem("pwa_user_update") === "1") {
+        sessionStorage.removeItem("pwa_user_update");
+        if (acquireReloadLock("user update")) window.location.reload();
+        return;
+      }
       pwaDebugLog("controllerchange", "New SW took control; applies next open");
     };
     navigator.serviceWorker.addEventListener("controllerchange", onControllerChange);
@@ -103,6 +106,19 @@ const PWAUpdatePrompt = () => {
     navigator.serviceWorker.getRegistration().then((reg) => {
       if (!reg || isUnmounted) return;
       setRegistration(reg);
+
+      // Versão nova esperando: mostra o aviso "Atualizar" (2026-12-27).
+      if (reg.waiting && navigator.serviceWorker.controller) setNeedRefresh(true);
+      reg.addEventListener("updatefound", () => {
+        const novo = reg.installing;
+        if (!novo) return;
+        novo.addEventListener("statechange", () => {
+          if (novo.state === "installed" && navigator.serviceWorker.controller) {
+            setRegistration(reg);
+            setNeedRefresh(true);
+          }
+        });
+      });
 
       // Procura versão nova a cada minuto e ao voltar para o aplicativo.
       const checkForUpdate = () => {
@@ -155,6 +171,7 @@ const PWAUpdatePrompt = () => {
     reportPWAEvent("update_activated", "success", { method: "manual_force" });
     pwaDebugLog("skipWaiting_sent", "manual user click");
     if (registration?.waiting) {
+      sessionStorage.setItem("pwa_user_update", "1");
       registration.waiting.postMessage({ type: "SKIP_WAITING" });
     } else {
       if (!acquireReloadLock("manual handleUpdate fallback")) return;
