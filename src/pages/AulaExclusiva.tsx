@@ -376,6 +376,18 @@ const AulaExclusiva = () => (
         </div>
       </header>
 
+      <figure>
+        <div className="relative overflow-hidden rounded-3xl">
+          <img src="/imagens/aula-fundamentos.webp" alt="Primeira pedra de fundação com fio de prumo: a Aula de Fundamentos" className="w-full h-[70vh] object-cover" loading="lazy" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
+          <figcaption className="absolute bottom-0 left-0 right-0 p-6 md:p-10">
+            <p className="text-xs uppercase tracking-[0.3em] text-amber-200/90 mb-2">Aula de Fundamentos</p>
+            <p className="font-heading text-2xl md:text-4xl font-bold text-white leading-tight">Toda travessia começa pelo fundamento.</p>
+          </figcaption>
+        </div>
+        <p className="mt-5 text-center text-muted-foreground leading-relaxed max-w-xl mx-auto">Palavra, memória, atenção, imaginação e emoção — a base antes da prática.</p>
+      </figure>
+
       <Card className="border-primary/20">
         <CardHeader><CardTitle className="flex items-center gap-2"><Target className="h-5 w-5 text-primary" />O que você vai aprender</CardTitle></CardHeader>
         <CardContent className="grid sm:grid-cols-2 gap-4">
