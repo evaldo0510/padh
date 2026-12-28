@@ -256,7 +256,20 @@ const Prontuario: React.FC = () => {
                   />
                 </Field>{" "}
               </div>{" "}
-            </section>{" "}
+            </section>{      <section className="container mx-auto px-6 py-12 md:py-16">
+        <figure className="max-w-4xl mx-auto">
+          <div className="relative overflow-hidden rounded-3xl">
+            <img src="/imagens/prontuario.webp" alt="Pasta de couro fechada com pena dourada: o prontuário" className="w-full h-[70vh] object-cover" loading="lazy" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
+            <figcaption className="absolute bottom-0 left-0 right-0 p-6 md:p-10">
+              <p className="text-xs uppercase tracking-[0.3em] text-amber-200/90 mb-2">Prontuário PCH</p>
+              <p className="font-heading text-2xl md:text-4xl font-bold text-white leading-tight">Registrar com cuidado. Guardar com sigilo.</p>
+            </figcaption>
+          </div>
+          <p className="mt-5 text-center text-muted-foreground leading-relaxed max-w-xl mx-auto">Sem dado identificável de paciente aqui — privacidade primeiro.</p>
+        </figure>
+      </section>
+" "}
             {/* Queixa atual */}
             <section>
               {" "}
