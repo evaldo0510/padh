@@ -67,7 +67,7 @@ export default function ListenButton() {
       className="fixed bottom-28 left-4 z-[90] flex items-center gap-2 rounded-full border border-primary/40 bg-background/90 px-4 py-2 text-sm font-medium text-foreground shadow-lg backdrop-blur transition hover:bg-background"
     >
       {state === "loading" ? <Loader2 className="h-4 w-4 animate-spin text-primary" /> : state === "speaking" ? <Square className="h-4 w-4 text-primary" /> : <Volume2 className="h-4 w-4 text-primary" />}
-      {state === "loading" ? "Jarvis…" : state === "speaking" ? "Parar" : "Ouvir"}
+      {state === "loading" ? "Ouvir…" : state === "speaking" ? "Parar" : "Ouvir"}
     </button>
   );
 }
