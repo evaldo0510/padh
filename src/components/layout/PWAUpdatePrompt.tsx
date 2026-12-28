@@ -71,6 +71,25 @@ const PWAUpdatePrompt = () => {
       setNeedRefresh(true);
     };
 
+    // Conferência independente do service worker (2026-12-27): compara o
+    // pacote publicado com o que está rodando; se mudou, mostra o aviso.
+    const conferirVersaoPublicada = async () => {
+      try {
+        const html = await (await fetch("/", { cache: "no-store" })).text();
+        const publicado = html.match(/assets\/index-[A-Za-z0-9_-]+\.js/)?.[0];
+        const rodando = Array.from(document.scripts)
+          .map((sc) => sc.src.match(/assets\/index-[A-Za-z0-9_-]+\.js/)?.[0])
+          .find(Boolean);
+        if (publicado && rodando && publicado !== rodando) setNeedRefresh(true);
+      } catch { /* sem rede: tenta de novo depois */ }
+    };
+    conferirVersaoPublicada();
+    const versaoInterval = window.setInterval(conferirVersaoPublicada, 60_000);
+    const onVisibleVersao = () => {
+      if (document.visibilityState === "visible") conferirVersaoPublicada();
+    };
+    document.addEventListener("visibilitychange", onVisibleVersao);
+
     if (!("serviceWorker" in navigator)) return;
 
     const isInIframe = (() => {
@@ -166,7 +185,17 @@ const PWAUpdatePrompt = () => {
     };
   }, []);
 
-  const handleUpdate = () => {
+  const handleUpdate = async () => {
+    // Limpa o cache antigo e recarrega na versão publicada.
+    try {
+      const regs = await navigator.serviceWorker?.getRegistrations?.();
+      await Promise.all((regs ?? []).map((r) => r.unregister()));
+      const chaves = await caches?.keys?.();
+      await Promise.all((chaves ?? []).map((c) => caches.delete(c)));
+    } catch { /* segue para recarregar */ }
+    if (!acquireReloadLock("manual update clear")) return;
+    window.location.reload();
+    return;
     traceRef.current.activation_start = Date.now();
     reportPWAEvent("update_activated", "success", { method: "manual_force" });
     pwaDebugLog("skipWaiting_sent", "manual user click");
