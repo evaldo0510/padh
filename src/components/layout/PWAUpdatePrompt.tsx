@@ -186,27 +186,19 @@ const PWAUpdatePrompt = () => {
   }, []);
 
   const handleUpdate = async () => {
-    // Limpa o cache antigo e recarrega na versão publicada.
+    // Atualizar de verdade: limpa caches, desregistra o antigo e
+    // recarrega com endereço novo para o aparelho não servir o velho.
+    setNeedRefresh(false);
     try {
       const regs = await navigator.serviceWorker?.getRegistrations?.();
       await Promise.all((regs ?? []).map((r) => r.unregister()));
       const chaves = await caches?.keys?.();
       await Promise.all((chaves ?? []).map((c) => caches.delete(c)));
     } catch { /* segue para recarregar */ }
-    if (!acquireReloadLock("manual update clear")) return;
-    window.location.reload();
-    return;
-    traceRef.current.activation_start = Date.now();
-    reportPWAEvent("update_activated", "success", { method: "manual_force" });
-    pwaDebugLog("skipWaiting_sent", "manual user click");
-    if (registration?.waiting) {
-      sessionStorage.setItem("pwa_user_update", "1");
-      registration.waiting.postMessage({ type: "SKIP_WAITING" });
-    } else {
-      if (!acquireReloadLock("manual handleUpdate fallback")) return;
-      pwaDebugLog("reload_triggered", "manual fallback (no waiting worker)");
-      window.location.reload();
-    }
+    try { sessionStorage.removeItem(RELOAD_LOCK_KEY); } catch { /* ok */ }
+    const url = new URL(window.location.href);
+    url.searchParams.set("v", String(Date.now()));
+    window.location.replace(url.toString());
   };
 
   return (
@@ -217,7 +209,7 @@ const PWAUpdatePrompt = () => {
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: 80, opacity: 0 }}
           transition={{ type: "spring", damping: 22, stiffness: 240 }}
-          className="fixed bottom-6 left-1/2 -translate-x-1/2 z-[100] max-w-md w-[92%] md:w-auto"
+          className="fixed bottom-40 left-1/2 -translate-x-1/2 z-[200] max-w-md w-[92%] md:w-auto"
           role="status"
           aria-live="polite"
         >
