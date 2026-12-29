@@ -22,6 +22,7 @@ import {
   selectKnowledge,
 } from "./knowledge.ts";
 import { selectFullKnowledge } from "./knowledge-full.ts";
+import { selectArtigosPch } from "./knowledge-artigos-pch.ts";
 import { KNOWLEDGE_AUTO } from "./knowledge-auto.ts";
 
 const COMMANDS = new Set([
@@ -279,7 +280,8 @@ Deno.serve(async (req) => {
   }
 
   const sections = selectKnowledge(command, message);
-  const sources = sections.map((s) => s.id);
+  const artigosSections = selectArtigosPch(message, 2);
+  const sources = [...sections.map((s) => s.id), ...artigosSections.map((s) => s.id)];
 
   const audit = async (status: string) => {
     const { error } = await admin.from("jarvis_audit_log").insert({
@@ -321,6 +323,7 @@ Deno.serve(async (req) => {
     ...sections.slice(0, 2).map((s) => `## ${s.title} [${s.id}]\n${s.text.slice(0, 4000)}`),
     autoSection,
     ...fullSections.map((s) => `## ${s.title} [${s.id}]\n${s.text.slice(0, 7000)}`),
+    ...artigosSections.map((s) => `## ${s.title} [${s.id}]\n${s.text.slice(0, 7000)}`),
   ].join("\n\n");
 
   // Reserva open source (autonomia, 2026-12-18): se o motor principal
