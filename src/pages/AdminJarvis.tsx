@@ -44,32 +44,32 @@ const QUICK_COMMANDS: QuickCommand[] = [
   {
     command: "pilula",
     label: "Pílula de hoje",
-    prompt: "Jarvis, pílula de hoje sobre ansiedade: frase exata com origem, gancho e legenda.",
+    prompt: "Doutor Poesia, pílula de hoje sobre ansiedade: frase exata com origem, gancho e legenda.",
   },
   {
     command: "coluna_pch_news",
     label: "Coluna PCH News",
-    prompt: "Jarvis, monta a coluna Pílula do Poeta do PCH News: trecho do poema + Para refletir, sem o poema inteiro.",
+    prompt: "Doutor Poesia, monta a coluna Pílula do Poeta do PCH News: trecho do poema + Para refletir, sem o poema inteiro.",
   },
   {
     command: "ferramenta",
     label: "Qual ferramenta indicar",
-    prompt: "Jarvis, qual ferramenta do PADH serve para uma pessoa que não sabe o que está sentindo? Explique o porquê e o próximo passo.",
+    prompt: "Doutor Poesia, qual ferramenta do PADH serve para uma pessoa que não sabe o que está sentindo? Explique o porquê e o próximo passo.",
   },
   {
     command: "exercicio_pch",
     label: "Exercício PCH",
-    prompt: "Jarvis, monta um exercício PCH curto para medo, a partir dos exercícios e do currículo do PADH.",
+    prompt: "Doutor Poesia, monta um exercício PCH curto para medo, a partir dos exercícios e do currículo do PADH.",
   },
   {
     command: "pendencias",
     label: "Pendências",
-    prompt: "Jarvis, o que falta hoje nas minhas frentes? Se não tiver fonte da agenda, diga o que falta conferir.",
+    prompt: "Doutor Poesia, o que falta hoje nas minhas frentes? Se não tiver fonte da agenda, diga o que falta conferir.",
   },
   {
     command: "vender",
     label: "Vender com preço conferido",
-    prompt: "Jarvis, prepara a venda do Verso-Gatilho. Confira o estado do preço e do checkout antes de anunciar qualquer valor.",
+    prompt: "Doutor Poesia, prepara a venda do Verso-Gatilho. Confira o estado do preço e do checkout antes de anunciar qualquer valor.",
   },
 ];
 
@@ -93,7 +93,7 @@ const AdminJarvis = () => {
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
       role: "system",
-      text: "Jarvis fechado do Evaldo dentro do PADH, só para ele estudar PADH/PCH. Toque em Falar com o Jarvis e pergunte em voz alta — eu respondo falando e por escrito.",
+      text: "Jarvis fechado do Evaldo dentro do PADH, só para ele estudar PADH/PCH. Toque em Falar com o Doutor Poesia e pergunte em voz alta — eu respondo falando e por escrito.",
     },
   ]);
   const [sending, setSending] = useState(false);
@@ -231,7 +231,7 @@ const AdminJarvis = () => {
           ...prev,
           {
             role: "system",
-            text: "Não consegui falar com o Jarvis agora. Nenhuma resposta foi inventada — tente de novo ou confira a configuração no servidor.",
+            text: "Não consegui falar com o Doutor Poesia agora. Nenhuma resposta foi inventada — tente de novo ou confira a configuração no servidor.",
           },
         ]);
       }
@@ -240,7 +240,7 @@ const AdminJarvis = () => {
         ...prev,
         {
           role: "system",
-          text: "Falha de conexão com a função do Jarvis. Nada foi publicado, enviado ou cobrado.",
+          text: "Falha de conexão com a função do Doutor Poesia. Nada foi publicado, enviado ou cobrado.",
         },
       ]);
     } finally {
@@ -331,7 +331,7 @@ const AdminJarvis = () => {
                       {msg.role === "user"
                         ? "Evaldo"
                         : msg.role === "jarvis"
-                          ? "Jarvis"
+                          ? "Doutor Poesia"
                           : "Sistema"}
                     </p>
                     <p className="text-sm whitespace-pre-wrap">{msg.text}</p>
@@ -357,13 +357,13 @@ const AdminJarvis = () => {
                 }}
               >
                 <label htmlFor="jarvis-message" className="text-sm font-medium">
-                  Fale com o Jarvis
+                  Fale com o Doutor Poesia
                 </label>
                 <Textarea
                   id="jarvis-message"
                   value={draft}
                   onChange={(event) => setDraft(event.target.value)}
-                  placeholder="Ex.: Jarvis, pílula de hoje sobre ansiedade"
+                  placeholder="Ex.: Doutor Poesia, pílula de hoje sobre ansiedade"
                   maxLength={4000}
                   disabled={sending}
                 />
@@ -400,7 +400,7 @@ const AdminJarvis = () => {
                       ) : (
                         <Mic className="w-4 h-4 mr-2" />
                       )}
-                      {listening ? "Ouvindo… toque para parar" : "Falar com o Jarvis"}
+                      {listening ? "Ouvindo… toque para parar" : "Falar com o Doutor Poesia"}
                     </Button>
                     <Button type="submit" disabled={sending || !draft.trim()}>
                       <Send className="w-4 h-4 mr-2" /> Enviar

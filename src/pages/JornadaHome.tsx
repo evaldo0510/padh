@@ -148,7 +148,7 @@ const JornadaHome = () => {
           <div className="mt-6 max-w-3xl space-y-5 text-white/65 leading-relaxed">
             <p>Uma das bases que Evaldo usou na construção da PCH foi o <strong className="text-white">baralho terapêutico de Tomás Correia</strong> e o trabalho dele com as <strong className="text-white">palavras hipnóticas</strong>: palavras escolhidas não só pelo significado, mas pelo efeito — o som, o ritmo e a imagem que despertam em quem ouve.</p>
             <p>Na PCH, essa base vira linguagem própria. Cada palavra do poema é trabalhada em quatro funções: <strong className="text-white">abrir</strong> — convidar sem forçar; <strong className="text-white">acolher</strong> — baixar a defesa e dar segurança; <strong className="text-white">atravessar</strong> — conduzir a pessoa pela imagem até o sentido; e <strong className="text-white">ancorar</strong> — ficar na memória como palavra que liberta no dia a dia, como faz o Verso-Gatilho.</p>
-            <p>É por isso que, no PADH, nenhuma palavra entra por acaso: verso, imagem, voz do Jarvis e silêncio são escolhidos para a pessoa viver o conceito — indireta e eticamente, sempre com liberdade de interpretação.</p>
+            <p>É por isso que, no PADH, nenhuma palavra entra por acaso: verso, imagem, voz do Doutor Poesia e silêncio são escolhidos para a pessoa viver o conceito — indireta e eticamente, sempre com liberdade de interpretação.</p>
           </div>
           <h3 className="mt-12 text-2xl font-black tracking-tight">Ciência, sem exagero</h3>
           <div className="mt-6 max-w-3xl space-y-5 text-white/65 leading-relaxed">

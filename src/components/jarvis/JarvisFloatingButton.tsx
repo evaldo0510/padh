@@ -4,7 +4,7 @@ import { Feather, Loader2, Mic, Send, Volume2, X } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useIsAdmin } from "@/hooks/useIsAdmin";
 
-// Botão flutuante discreto do Jarvis (pedido de Evaldo, 2026-12-18).
+// Botão flutuante discreto do Doutor Poesia (pedido de Evaldo, 2026-12-18).
 // Só aparece para admin. Um toque abre a conversa e já ativa a escuta;
 // ele responde falando com voz natural e volta a ouvir sozinho.
 
@@ -25,7 +25,7 @@ const JarvisFloatingButton: React.FC = () => {
       const email = sessionData.session?.user.email?.toLowerCase();
       if (!email) return;
       if (!cancelled) setLogged(true);
-      // Dono do Jarvis: mesmo entrando pelo Google (outro id), o botão aparece.
+      // Dono do Doutor Poesia: mesmo entrando pelo Google (outro id), o botão aparece.
       if (!cancelled) setIsOwnerEmail(email === "mentefelizterapias@gmail.com");
       const { data } = await supabase
         .from("jarvis_access")
@@ -194,7 +194,7 @@ const JarvisFloatingButton: React.FC = () => {
         const reply =
           payload?.reply ??
           payload?.detail ??
-          "Não consegui falar com o Jarvis agora. Nada foi inventado — tente de novo.";
+          "Não consegui falar com o Doutor Poesia agora. Nada foi inventado — tente de novo.";
         setMessages((prev) => [...prev, { role: "jarvis", text: reply }]);
         setBusy(false);
         await speak(reply);
@@ -202,7 +202,7 @@ const JarvisFloatingButton: React.FC = () => {
       } catch {
         setMessages((prev) => [
           ...prev,
-          { role: "system", text: "Falha de conexão com o Jarvis." },
+          { role: "system", text: "Falha de conexão com o Doutor Poesia." },
         ]);
         setBusy(false);
       }
@@ -234,7 +234,7 @@ const JarvisFloatingButton: React.FC = () => {
   useEffect(() => {
     if (open && messages.length === 0 && (isAdmin || released || isOwnerEmail)) {
       const greeting =
-        "E aí, meu irmão, como você está? Estou aqui, ouvindo você — me conta como chega hoje, que eu caminho no seu ritmo.";
+        "E aí, meu irmão, como você está? Sou o Doutor Poesia, estou aqui ouvindo você — me conta como chega hoje, que eu caminho no seu ritmo.";
       setMessages([{ role: "jarvis", text: greeting }]);
       void speak(greeting).then(() => {
         if (openRef.current) listen();
@@ -257,11 +257,11 @@ const JarvisFloatingButton: React.FC = () => {
         <div
           className="fixed bottom-40 right-4 z-[90] flex max-h-[70vh] w-[min(92vw,380px)] flex-col overflow-hidden rounded-2xl border border-primary/25 bg-background/95 shadow-2xl backdrop-blur"
           role="dialog"
-          aria-label="Conversa com o Jarvis"
+          aria-label="Conversa com o Doutor Poesia"
         >
           <div className="flex items-center justify-between border-b border-primary/15 bg-primary/5 px-4 py-3">
             <p className="flex items-center gap-2 text-sm font-bold">
-              <Feather className="h-4 w-4 text-primary" /> Jarvis
+              <Feather className="h-4 w-4 text-primary" /> Doutor Poesia
               {listening && (
                 <span className="flex items-center gap-1 text-xs font-medium text-primary">
                   <Mic className="h-3 w-3 animate-pulse" /> ouvindo…
@@ -275,7 +275,7 @@ const JarvisFloatingButton: React.FC = () => {
             </p>
             <button
               type="button"
-              aria-label="Fechar o Jarvis"
+              aria-label="Fechar o Doutor Poesia"
               className="rounded-full p-1 text-muted-foreground hover:bg-primary/10"
               onClick={() => setOpen(false)}
             >
@@ -316,7 +316,7 @@ const JarvisFloatingButton: React.FC = () => {
             <>
             <button
               type="button"
-              aria-label="Falar com o Jarvis"
+              aria-label="Falar com o Doutor Poesia"
               aria-pressed={listening}
               className="rounded-full border border-primary/25 p-2 text-primary hover:bg-primary/10"
               onClick={listen}
@@ -345,7 +345,7 @@ const JarvisFloatingButton: React.FC = () => {
             {!canTalk && (
               <p className="flex-1 text-xs text-muted-foreground">
                 Toque no alto-falante para ouvir esta página. A conversa com o
-                Jarvis é liberada pelo Evaldo.
+                Doutor Poesia é liberada pelo Evaldo.
               </p>
             )}
           </form>
@@ -353,13 +353,13 @@ const JarvisFloatingButton: React.FC = () => {
       )}
       <button
         type="button"
-        aria-label={open ? "Fechar o Jarvis" : "Abrir o Jarvis e conversar"}
+        aria-label={open ? "Fechar o Doutor Poesia" : "Abrir o Doutor Poesia e conversar"}
         aria-expanded={open}
         onClick={() => setOpen((value) => !value)}
         className="fixed bottom-28 right-4 z-[90] flex items-center gap-2 rounded-full border border-amber-400/50 bg-[#170D2B]/95 py-2.5 pl-3 pr-4 text-amber-300 shadow-2xl backdrop-blur transition hover:scale-105"
       >
         <Feather className="h-5 w-5" />
-        <span className="text-sm font-bold tracking-wide">Jarvis</span>
+        <span className="text-sm font-bold tracking-wide">Doutor Poesia</span>
       </button>
     </>
   );

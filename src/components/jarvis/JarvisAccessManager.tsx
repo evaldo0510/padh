@@ -4,9 +4,9 @@ import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
-// Painel do Evaldo para liberar pessoas no Jarvis (2026-12-18).
+// Painel do Evaldo para liberar pessoas no Doutor Poesia (2026-12-18).
 // Ele cadastra e-mail (e WhatsApp, se quiser); a pessoa entra no PADH com
-// esse e-mail e o botão do Jarvis aparece para ela. Desativar corta na hora.
+// esse e-mail e o botão do Doutor Poesia aparece para ela. Desativar corta na hora.
 
 interface AccessRow {
   id: string;
@@ -61,7 +61,7 @@ const JarvisAccessManager: React.FC = () => {
     setName("");
     setWhatsapp("");
     setNotice(
-      `Liberado: ${cleanEmail}. A pessoa entra no PADH com esse e-mail e o botão do Jarvis aparece para ela.`,
+      `Liberado: ${cleanEmail}. A pessoa entra no PADH com esse e-mail e o botão do Doutor Poesia aparece para ela.`,
     );
     void load();
   };
@@ -82,11 +82,11 @@ const JarvisAccessManager: React.FC = () => {
   return (
     <section className="rounded-2xl border border-primary/20 bg-card p-5">
       <h2 className="flex items-center gap-2 text-lg font-bold">
-        <KeyRound className="h-5 w-5 text-primary" /> Quem pode usar o Jarvis
+        <KeyRound className="h-5 w-5 text-primary" /> Quem pode usar o Doutor Poesia
       </h2>
       <p className="mt-1 text-sm text-muted-foreground">
         Só você, por enquanto. Para liberar alguém, cadastre o e-mail dela
-        aqui — ela entra no PADH com esse e-mail e o botão do Jarvis aparece
+        aqui — ela entra no PADH com esse e-mail e o botão do Doutor Poesia aparece
         no painel principal dela. Desativar corta o acesso na hora.
       </p>
       <div className="mt-4 grid gap-2 sm:grid-cols-3">
