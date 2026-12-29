@@ -187,6 +187,19 @@ Deno.serve(async (req) => {
   }
 
   const command = typeof input.command === "string" ? input.command : "livre";
+  const history = Array.isArray(input.history)
+    ? input.history
+        .filter(
+          (h: { role?: unknown; content?: unknown }) =>
+            (h.role === "user" || h.role === "assistant") &&
+            typeof h.content === "string",
+        )
+        .slice(-8)
+        .map((h: { role: string; content: string }) => ({
+          role: h.role,
+          content: h.content.slice(0, 1000),
+        }))
+    : [];
   const message = typeof input.message === "string" ? input.message.trim() : "";
   if (!COMMANDS.has(command)) return json(400, { error: "invalid_command" });
   if (!message || message.length > MAX_MESSAGE_CHARS) {
@@ -325,6 +338,7 @@ Deno.serve(async (req) => {
         model,
         messages: [
           { role: "system", content: `${JARVIS_RULES}\n\nMemória durável do Evaldo (fatos que ele mandou guardar; use com origem, sem inventar além deles):\n${memories || "- (ainda vazia)"}\n\nBase de conhecimento (versão ${KNOWLEDGE_VERSION}):\n\n${context}` },
+          ...history,
           { role: "user", content: `[comando: ${command}]\n${message}` },
         ],
         temperature: 0.4,
