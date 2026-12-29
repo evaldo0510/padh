@@ -106,7 +106,16 @@ const JarvisFloatingButton: React.FC = () => {
       (window as unknown as { SpeechRecognition?: unknown }).SpeechRecognition ??
       (window as unknown as { webkitSpeechRecognition?: unknown })
         .webkitSpeechRecognition;
-    if (!SpeechRecognition) return;
+    if (!SpeechRecognition) {
+      setMessages((prev) => [
+        ...prev,
+        {
+          role: "system",
+          text: "Este aparelho não liberou o microfone para conversa ao vivo aqui. Escreva abaixo que eu respondo falando — ou abra no Chrome para conversar por voz.",
+        },
+      ]);
+      return;
+    }
     const recognition = new (SpeechRecognition as new () => {
       lang: string;
       interimResults: boolean;
@@ -121,10 +130,15 @@ const JarvisFloatingButton: React.FC = () => {
       stop: () => void;
     })();
     recognition.lang = "pt-BR";
-    recognition.interimResults = false;
+    recognition.interimResults = true;
     recognition.onresult = (event) => {
-      const transcript = event.results[0]?.[0]?.transcript ?? "";
-      if (transcript.trim()) void sendRef.current(transcript);
+      const ultimo = event.results[event.results.length - 1];
+      const transcript = ultimo?.[0]?.transcript ?? "";
+      const final = (ultimo as unknown as { isFinal?: boolean })?.isFinal;
+      if (transcript.trim() && final !== false) {
+        recognition.stop();
+        void sendRef.current(transcript);
+      }
     };
     recognition.onend = () => setListening(false);
     recognition.onerror = () => setListening(false);
@@ -179,7 +193,16 @@ const JarvisFloatingButton: React.FC = () => {
           reply?: string;
           error?: string;
           detail?: string;
-        }>("jarvis-chat", { body: { command: "livre", message } });
+        }>("jarvis-chat", {
+          body: {
+            command: "livre",
+            message,
+            history: messages.slice(-8).map((m) => ({
+              role: m.role === "user" ? "user" : "assistant",
+              content: m.text,
+            })),
+          },
+        });
         let payload = data ?? null;
         if (error && !payload) {
           const context = (error as { context?: Response }).context;
@@ -207,7 +230,7 @@ const JarvisFloatingButton: React.FC = () => {
         setBusy(false);
       }
     },
-    [busy, listen, navigate, speak],
+    [busy, listen, navigate, speak, messages],
   );
   // Leitura em voz natural (pedido de Evaldo, 2026-12-18): lê o texto
   // selecionado ou o conteúdo principal da página, frase a frase.
