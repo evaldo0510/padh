@@ -9,7 +9,7 @@ interface TextReaderProps {
   className?: string;
 }
 
-// Leitura na voz natural do Jarvis (servidor). Sem voz do aparelho:
+// Leitura na voz natural do Doutor Poesia (servidor). Sem voz do aparelho:
 // Evaldo proibiu voz robótica no PADH (2026-12-27).
 const TextReader: React.FC<TextReaderProps> = ({ text, label = "Ouvir texto", className = "" }) => {
   const [state, setState] = useState<"idle" | "loading" | "playing" | "paused">("idle");
@@ -85,7 +85,7 @@ const TextReader: React.FC<TextReaderProps> = ({ text, label = "Ouvir texto", cl
         </Button>
       )}
       {state === "loading" && (
-        <Button variant="ghost" size="sm" disabled className="gap-2 text-primary text-xs" aria-label="Preparando a voz do Jarvis">
+        <Button variant="ghost" size="sm" disabled className="gap-2 text-primary text-xs" aria-label="Preparando a voz do Doutor Poesia">
           <Loader2 className="spiritual-icon animate-spin" />
           <span className="hidden sm:inline">Jarvis…</span>
         </Button>

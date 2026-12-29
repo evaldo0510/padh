@@ -82,7 +82,7 @@ const Admin = () => {
                   Fase 1: Jarvis fechado do Evaldo dentro do PADH, só para ele.
                 </p>
                 <Button asChild>
-                  <Link to="/admin/jarvis">Abrir o Jarvis</Link>
+                  <Link to="/admin/jarvis">Abrir o Doutor Poesia</Link>
                 </Button>
               </CardContent>
             </Card>
