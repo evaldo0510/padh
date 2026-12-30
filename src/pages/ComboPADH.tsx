@@ -60,7 +60,11 @@ const ComboPADH = () => {
       mensagem: formData.mensagem.trim() || null,
     });
     if (error) {
-      toast.error("Não conseguimos salvar agora. Tente de novo em instantes.");
+      const corpo = encodeURIComponent(
+        `Nome: ${formData.nome}\nE-mail: ${formData.email}\nTelefone: ${formData.telefone}\nInteresse: ${formData.interesse || "Acesso Total PADH"}\nMensagem: ${formData.mensagem}`,
+      );
+      window.location.href = `mailto:mentefelizterapias@gmail.com?subject=${encodeURIComponent("Pedido Acesso Total PADH")}&body=${corpo}`;
+      toast.success("Abrimos seu e-mail com o pedido pronto. É só enviar.");
       return;
     }
     toast.success("Pedido salvo! Entraremos em contato em breve.");
