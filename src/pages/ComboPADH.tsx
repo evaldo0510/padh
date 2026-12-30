@@ -23,6 +23,7 @@ import PageLayout from "@/components/layout/PageLayout";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import { toast } from "sonner";
 import { pagesSEO } from "@/lib/seo-config";
+import { supabase } from "@/integrations/supabase/client";
 const ComboPADH = () => {
   const heroSection = useScrollAnimation();
   const pricingSection = useScrollAnimation();
@@ -45,22 +46,25 @@ const ComboPADH = () => {
       [name]: value,
     }));
   };
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.nome.trim() || !formData.email.trim()) {
       toast.error("Preencha pelo menos nome e e-mail.");
       return;
     }
-    toast.success(
-      "Inscrição enviada com sucesso! Entraremos em contato em breve.",
-    );
-    setFormData({
-      nome: "",
-      email: "",
-      telefone: "",
-      interesse: "",
-      mensagem: "",
+    const { error } = await (supabase as any).from("leads_combo").insert({
+      nome: formData.nome.trim(),
+      email: formData.email.trim().toLowerCase(),
+      telefone: formData.telefone.trim() || null,
+      interesse: formData.interesse || "acesso-total",
+      mensagem: formData.mensagem.trim() || null,
     });
+    if (error) {
+      toast.error("Não conseguimos salvar agora. Tente de novo em instantes.");
+      return;
+    }
+    toast.success("Pedido salvo! Entraremos em contato em breve.");
+    setFormData({ nome: "", email: "", telefone: "", interesse: "", mensagem: "" });
   };
   const seo = pagesSEO.comboPADH;
   const pillars = [
