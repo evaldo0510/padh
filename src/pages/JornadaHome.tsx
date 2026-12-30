@@ -70,7 +70,7 @@ const JornadaHome = () => {
           <p className="mt-3 max-w-2xl text-white/70 leading-relaxed">O PADH não se estuda de fora: vive-se por dentro. Cada movimento junta conceito, exercício e registro — dez minutos que atravessam o dia.</p>
           <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-5">
             {[
-              ["1 · Chegar", "Respira e nomeia o que você sente agora, sem julgar.", "/diagnostico", "Fazer o diagnóstico"],
+              ["1 · Chegar", "Respira e nomeia o que você sente agora, sem julgar.", "/viver/comecar", "Responder e avançar"],
               ["2 · Escutar", "Deixa a ferramenta da sua dor falar com você hoje.", "/ferramentas", "Abrir as ferramentas"],
               ["3 · Praticar", "Um exercício curto da biblioteca, feito no corpo.", "/biblioteca-exercicios", "Escolher a prática"],
               ["4 · Registrar", "Escreve o que mudou por dentro, com suas palavras.", "/ferramentas/caderno-voz-interna", "Abrir o caderno"],
