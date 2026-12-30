@@ -5,7 +5,6 @@ import { useIsAdmin } from "@/hooks/useIsAdmin";
 import { usePurchase } from "@/hooks/usePurchase";
 import { PageSkeleton } from "@/components/ui/page-skeleton";
 import { toast } from "sonner";
-import { Helmet } from "react-helmet-async";
 
 interface ProtectedRouteProps {
   children: React.ReactNode;
@@ -64,60 +63,32 @@ const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
   const { isAuthenticated, loading } = useAuth();
   const location = useLocation();
 
-  // Área interna/logada: nunca indexar (SEO lote PADH 2026-12-18).
-  const noindex = (
-    <Helmet>
-      <meta name="robots" content="noindex, nofollow" />
-    </Helmet>
-  );
-
-  if (loading)
-    return (
-      <>
-        {noindex}
-        <PageSkeleton />
-      </>
-    );
-
-  if (!isAuthenticated) {
-    return (
-      <>
-        {noindex}
+  // Acesso livre por decisão do Evaldo (30/12/2026): conteúdo aberto para
+  // a pessoa acessar e aprender; fechar depois. Admin segue restrito.
+  if (requireAdmin) {
+    if (loading) return <PageSkeleton />;
+    if (!isAuthenticated) {
+      return (
         <AuthRedirect
           to={redirectTo}
           from={location.pathname + location.search}
           message={authMessage}
         />
-      </>
-    );
+      );
+    }
+    return <AdminGate>{children}</AdminGate>;
   }
+  return <>{children}</>;
 
   if (requireProduct) {
     return (
-      <>
-        {noindex}
-        <ProductGate productId={requireProduct} salesRedirect={salesRedirect}>
-          {children}
-        </ProductGate>
-      </>
+      <ProductGate productId={requireProduct} salesRedirect={salesRedirect}>
+        {children}
+      </ProductGate>
     );
   }
 
-  if (requireAdmin) {
-    return (
-      <>
-        {noindex}
-        <AdminGate>{children}</AdminGate>
-      </>
-    );
-  }
-
-  return (
-    <>
-      {noindex}
-      {children}
-    </>
-  );
+  return <>{children}</>;
 };
 
 export default ProtectedRoute;
