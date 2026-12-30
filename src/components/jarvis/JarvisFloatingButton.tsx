@@ -284,7 +284,7 @@ const JarvisFloatingButton: React.FC = () => {
         >
           <div className="flex items-center justify-between border-b border-primary/15 bg-primary/5 px-4 py-3">
             <p className="flex items-center gap-2 text-sm font-bold">
-              <Feather className="h-4 w-4 text-primary" /> Doutor Poesia
+              <img src="/imagens/doutor-poesia-personagem.webp" alt="Doutor Poesia" className="h-10 w-10 rounded-full object-cover object-top ring-2 ring-amber-400/60" /> Doutor Poesia
               {listening && (
                 <span className="flex items-center gap-1 text-xs font-medium text-primary">
                   <Mic className="h-3 w-3 animate-pulse" /> ouvindo…
@@ -381,7 +381,7 @@ const JarvisFloatingButton: React.FC = () => {
         onClick={() => setOpen((value) => !value)}
         className="fixed bottom-28 right-4 z-[90] flex items-center gap-2 rounded-full border border-amber-400/50 bg-[#170D2B]/95 py-2.5 pl-3 pr-4 text-amber-300 shadow-2xl backdrop-blur transition hover:scale-105"
       >
-        <Feather className="h-5 w-5" />
+        <img src="/imagens/doutor-poesia-personagem.webp" alt="" className="h-9 w-9 rounded-full object-cover object-top ring-2 ring-amber-400/70" />
         <span className="text-sm font-bold tracking-wide">Doutor Poesia</span>
       </button>
     </>
