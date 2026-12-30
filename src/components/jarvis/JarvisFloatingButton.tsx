@@ -255,10 +255,12 @@ const JarvisFloatingButton: React.FC = () => {
   sendRef.current = send;
 
   useEffect(() => {
-    if (open && messages.length === 0 && (isAdmin || released || isOwnerEmail)) {
+    if (open && (isAdmin || released || isOwnerEmail)) {
       const greeting =
-        "E aí, meu irmão, como você está? Sou o Doutor Poesia, estou aqui ouvindo você — me conta como chega hoje, que eu caminho no seu ritmo.";
-      setMessages([{ role: "jarvis", text: greeting }]);
+        messages.length === 0
+          ? "E aí, meu irmão, como você está? Sou o Doutor Poesia. Me conta: o que você está sentindo hoje? E o que você quer aprender comigo?"
+          : "Estou aqui, meu irmão. O que você está sentindo? Pode falar que eu estou ouvindo.";
+      setMessages((prev) => [...prev, { role: "jarvis", text: greeting }]);
       void speak(greeting).then(() => {
         if (openRef.current) listen();
       });
