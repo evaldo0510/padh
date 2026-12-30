@@ -258,7 +258,7 @@ const JarvisFloatingButton: React.FC = () => {
     if (open && (isAdmin || released || isOwnerEmail)) {
       const greeting =
         messages.length === 0
-          ? "E aí, meu irmão, como você está? Sou o Doutor Poesia. Me conta: o que você está sentindo hoje? E o que você quer aprender comigo?"
+          ? "E aí, meu irmão, como você está? Sou o Doutor Poesia. Me conta: o que você está sentindo hoje? Você quer viver o PADH, estudar a formação, ver a ciência por trás, ou tirar alguma dúvida?"
           : "Estou aqui, meu irmão. O que você está sentindo? Pode falar que eu estou ouvindo.";
       setMessages((prev) => [...prev, { role: "jarvis", text: greeting }]);
       void speak(greeting).then(() => {
@@ -321,6 +321,25 @@ const JarvisFloatingButton: React.FC = () => {
               </div>
             ))}
           </div>
+          {canTalk && (
+            <div className="flex flex-wrap gap-2 border-t border-primary/15 px-3 pt-3">
+              {[
+                "Quero viver o PADH",
+                "Quero estudar a formação",
+                "Quero ver a ciência",
+                "Tenho uma dúvida",
+              ].map((label) => (
+                <button
+                  key={label}
+                  type="button"
+                  onClick={() => void send(label)}
+                  className="rounded-full border border-amber-400/50 bg-amber-400/10 px-3 py-1.5 text-xs font-semibold text-amber-700 dark:text-amber-300 hover:bg-amber-400/20"
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+          )}
           <form
             className="flex items-center gap-2 border-t border-primary/15 p-3"
             onSubmit={(event) => {
