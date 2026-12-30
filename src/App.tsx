@@ -29,6 +29,7 @@ const MapaCerebral = lazy(() => import("./pages/MapaCerebral"));
 const AulaExclusiva = lazy(() => import("./pages/AulaExclusiva"));
 const Contato = lazy(() => import("./pages/Contato"));
 const Sobre = lazy(() => import("./pages/Sobre"));
+const Privacidade = lazy(() => import("./pages/Privacidade"));
 const CursoPCH = lazy(() => import("./pages/CursoPCH"));
 const FerramentasIndex = lazy(
   () => import("./pages/ferramentas/FerramentasIndex"),
@@ -167,6 +168,10 @@ const AnimatedRoutes = () => {
                 <ProtectedRoute redirectTo="/login?mode=signup" authMessage="Crie uma conta ou entre para acessar o conteúdo completo."><AulaExclusiva /></ProtectedRoute>
               </PageTransition>
             }
+          />
+          <Route
+            path="/privacidade"
+            element={<Privacidade />}
           />
           <Route
             path="/sobre"
