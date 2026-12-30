@@ -195,7 +195,7 @@ const FerramentasIndex = () => {
                         </div>{" "}
                         <div className="flex items-center text-sm text-primary/70 group-hover:text-primary transition-colors mt-3">
                           {" "}
-                          Explorar ferramenta{" "}
+                          Explorar ferramenta · avulsa R$ 67{" "}
                           <ArrowRight className="ml-1 spiritual-icon spiritual-icon-sm group-hover:translate-x-1 transition-transform" />{" "}
                         </div>{" "}
                       </div>{" "}
