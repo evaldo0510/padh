@@ -64,6 +64,28 @@ const JornadaHome = () => {
         />
 
 
+        <section className="streaming-container pt-16">
+          <p className="text-xs uppercase tracking-[0.3em] text-primary/80 font-bold">Viver na prática</p>
+          <h2 className="mt-2 text-3xl md:text-4xl font-black tracking-tight">Hoje, em cinco movimentos</h2>
+          <p className="mt-3 max-w-2xl text-white/70 leading-relaxed">O PADH não se estuda de fora: vive-se por dentro. Cada movimento junta conceito, exercício e registro — dez minutos que atravessam o dia.</p>
+          <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-5">
+            {[
+              ["1 · Chegar", "Respira e nomeia o que você sente agora, sem julgar.", "/diagnostico", "Fazer o diagnóstico"],
+              ["2 · Escutar", "Deixa a ferramenta da sua dor falar com você hoje.", "/ferramentas", "Abrir as ferramentas"],
+              ["3 · Praticar", "Um exercício curto da biblioteca, feito no corpo.", "/biblioteca-exercicios", "Escolher a prática"],
+              ["4 · Registrar", "Escreve o que mudou por dentro, com suas palavras.", "/ferramentas/caderno-voz-interna", "Abrir o caderno"],
+              ["5 · Silenciar", "Fecha com o Ritual do Silêncio e ancora a frase do dia.", "/ferramentas/ritual-silencio", "Entrar no silêncio"],
+            ].map(([titulo, desc, href, cta]) => (
+              <div key={titulo} className="rounded-3xl border border-white/10 bg-white/5 p-5 flex flex-col gap-3">
+                <p className="font-heading font-bold text-lg">{titulo}</p>
+                <p className="text-sm text-white/70 leading-relaxed flex-1">{desc}</p>
+                <Button asChild variant="secondary" className="w-full"><Link to={href}>{cta}</Link></Button>
+              </div>
+            ))}
+          </div>
+          <p className="mt-5 text-sm text-white/60">Conceito sem prática vira informação. Prática sem registro se perde. No Viver, os três andam juntos.</p>
+        </section>
+
         {/* Sequência do Viver (organização de Evaldo, 2026-12-18) */}
         <section className="streaming-container pt-16">
           <p className="text-xs uppercase tracking-[0.3em] text-primary/80 font-bold">Trilha Viver</p>
