@@ -72,6 +72,35 @@ const PlanosPage: React.FC = () => {
           <p className="mt-5 text-center text-muted-foreground leading-relaxed max-w-xl mx-auto">Comece onde você está. A travessia não pede pressa.</p>
         </figure>
 
+        <section className="max-w-5xl mx-auto mb-16">
+          <h2 className="text-3xl font-heading font-bold text-center mb-3">A escada do PADH</h2>
+          <p className="text-center text-muted-foreground mb-8">Comece gratuito e suba degrau por degrau. Pagou, o e-mail da compra destrava o seu degrau.</p>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {[
+              ["Gratuito", "R$ 0", "Conta, diagnóstico e o Doutor Poesia lendo para você.", "/login"],
+              ["Ferramenta avulsa", "R$ 67", "Uma das 8 ferramentas da PCH, destravada só para você.", "https://central-pagamentos-blush.vercel.app/?produto=padh-ferramenta"],
+              ["Jornada Viver", "R$ 47/mês", "As 4 fases da travessia, ferramentas e biblioteca de práticas.", "https://central-pagamentos-blush.vercel.app/?produto=padh-jornada"],
+              ["Livro-Curso", "R$ 197", "O livro que você pratica, capítulo a capítulo.", "https://central-pagamentos-blush.vercel.app/?produto=padh-livro-curso"],
+              ["Formação completa", "R$ 1.497", "8 módulos em 4 etapas para conduzir outros com a PCH.", "https://central-pagamentos-blush.vercel.app/?produto=padh-formacao"],
+              ["Acesso Total", "Tudo", "Viver, Formar e Ciência + conversa com o Doutor Poesia.", "/combo-padh"],
+            ].map(([nome, preco, desc, href]) => (
+              <Card key={nome} className="border-primary/20">
+                <CardHeader>
+                  <p className="text-sm font-semibold text-primary">{nome}</p>
+                  <p className="text-3xl font-heading font-bold">{preco}</p>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <p className="text-muted-foreground text-sm leading-relaxed">{desc}</p>
+                  <Button asChild className="w-full">
+                    <a href={href}>{preco === "R$ 0" ? "Começar gratuito" : "Quero este degrau"}</a>
+                  </Button>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+          <p className="mt-6 text-center text-sm text-muted-foreground">Pagamento pela central oficial do Evaldo Poeta. Entrega assistida: após a confirmação, liberamos o acesso no e-mail da compra.</p>
+        </section>
+
         <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
           {PLAN_OPTIONS.map((opt) => {
             const featured = opt.key === "anual";
