@@ -40,6 +40,15 @@ if (typeof navigator !== "undefined" && "serviceWorker" in navigator) {
       caches.keys().then((keys) => keys.forEach((k) => caches.delete(k)));
     }
   } else {
+    // Atualização automática: procura versão nova ao abrir e a cada minuto;
+    // quando ela assume, recarrega uma vez sozinho (Evaldo, 31/12/2026).
+    let recarregou = false;
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      if (recarregou) return; recarregou = true; window.location.reload();
+    });
+    const procurar = () => navigator.serviceWorker.getRegistration().then((reg) => reg?.update()).catch(() => {});
+    procurar(); setInterval(procurar, 60000);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) procurar(); });
     // Production: listen for SKIP_WAITING messages from the update banner.
     navigator.serviceWorker.addEventListener("message", (event) => {
       if (event.data?.type === "SKIP_WAITING") {
