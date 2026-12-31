@@ -30,6 +30,5 @@ function initial(): RecordJourney | undefined {
 export default function TravessiaDois() {
   const navigate = useNavigate();
   return <Travessia speak={speak} save={save} initial={initial()} onExit={() => navigate("/padh-games")}
-    assets={{ entrada: "/imagens/jornada-despertar.webp", porta: "/imagens/jornada-sombra.webp", silencio: "/imagens/mapa-cerebral.webp", espelho: "/imagens/diagnostico.webp", pedra: "/imagens/poema-funil.webp", batalha: "/imagens/encenacao-poetica.webp", poema: "/imagens/jornada-expansao.webp", viver: "/imagens/jornada-reprogramacao.webp" }}
-    character={<img src="/imagens/doutor-poesia-personagem.webp" alt=""  />} />;
+    assets={{ entrada: "/imagens/travessia-porta.webp", porta: "/imagens/travessia-porta.webp", silencio: "/imagens/travessia-silencio.webp", espelho: "/imagens/travessia-espelho.webp", pedra: "/imagens/travessia-pedra.webp", batalha: "/imagens/encenacao-poetica.webp", poema: "/imagens/jornada-expansao.webp", viver: "/imagens/jornada-reprogramacao.webp" }} />
 }
