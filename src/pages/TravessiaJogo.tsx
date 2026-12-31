@@ -45,7 +45,7 @@ const TravessiaJogo: React.FC = () => {
           {VERSOS.map((_, i) => !coletados.includes(i) && (
             <div key={i} className="absolute bottom-[26%] text-3xl animate-bounce" style={{ left: `${i * 20 + 13}%` }}>✦</div>
           ))}
-          <img src="/imagens/doutor-poesia-personagem.webp" alt="Doutor Poesia andando"
+          <img src="/imagens/doutor-poesia-3d.png" alt="Doutor Poesia andando"
             className={`absolute bottom-[8%] w-24 md:w-32 drop-shadow-2xl ${andando ? "animate-bounce" : ""}`}
             style={{ left: `${x}%`, transform: "translateX(-50%)" }} />
           <div className="absolute top-3 left-3 right-3 h-2 rounded-full bg-white/20 overflow-hidden">
