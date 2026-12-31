@@ -146,7 +146,7 @@ function LaboratorioRoom({userId}:{userId:string|null}) {
     <main className="fixed inset-0 overflow-hidden bg-[#100b1d] text-[#f2e8d5]" style={{backgroundImage:`linear-gradient(rgba(16,11,29,.25),rgba(16,11,29,.88)),url(${CENAS[portal.id]})`,backgroundSize:"cover",backgroundPosition:"center"}}>
       <div className="mx-auto flex h-full max-w-xl flex-col px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-[max(1rem,env(safe-area-inset-top))]">
         <div className="flex items-center justify-between text-xs uppercase tracking-[0.25em] text-amber-200">
-          <Link to="/" className="rounded-full bg-black/40 px-3 py-2">Sair</Link>
+          <Link to="/padh-games" className="rounded-full bg-black/40 px-3 py-2">Jogos</Link>
           <span>Laboratório Cerebral</span>
           <span>{concluidas.length}/5 ✦</span>
         </div>
@@ -176,7 +176,7 @@ function LaboratorioRoom({userId}:{userId:string|null}) {
           {idx<4?<button onClick={proxima} className="mt-6 min-h-[58px] w-full animate-pulse rounded-full bg-[#c9a35d] text-lg font-bold text-[#170d28]">▶ Próxima sala</button>
           :<Link to="/padh-games/travessia" className="mt-6 flex min-h-[58px] w-full items-center justify-center rounded-full bg-[#c9a35d] text-lg font-bold text-[#170d28]">▶ Fazer A Travessia</Link>}
           <div className="mt-4 flex justify-center gap-4 text-sm text-amber-200"><Link to="/padh-games/prisao-interior">Prisão Interior</Link><Link to="/padh-games/batalha-interior">Batalha Interior</Link></div></>}
-          <div className="mt-5"><GameJarvisControls context={{game:"laboratorio",route:"/padh-games",roomId:portal.id,roomTitle:portal.nome,stage:etapa,stageTitle:portal.nome,text:jarvisText}}/></div>
+          <div className="mt-5"><GameJarvisControls context={{game:"laboratorio",route:"/padh-games/laboratorio",roomId:portal.id,roomTitle:portal.nome,stage:etapa,stageTitle:portal.nome,text:jarvisText}}/></div>
           <JourneyStatus {...journey}/>
         </div>
       </div>
