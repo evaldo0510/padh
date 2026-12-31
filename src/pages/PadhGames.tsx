@@ -523,6 +523,11 @@ function LaboratorioRoom({userId}:{userId:string|null}) {
           </section>
         )}
 
+        <section className="mt-6 rounded-2xl bg-[#1d0f3d] p-5 text-center">
+          <p className="font-serif text-xl text-[#f2c14e]">A Travessia</p>
+          <p className="mt-1 text-sm text-[#cfc4e8]">Uma porta só. O Doutor Poesia conduz, você sente, escolhe e sai com o seu poema.</p>
+          <Link to="/padh-games/travessia" className="mt-3 inline-flex rounded-full bg-[#f2c14e] px-6 py-3 font-semibold text-[#241243]">Começar minha travessia</Link>
+        </section>
         <section className="mt-6 grid gap-3 sm:grid-cols-2">
           <div className="rounded-2xl bg-[#1d0f3d] p-5">
             <img src="/padh-games/art/covers/prisao-interior.webp" alt="Símbolos originais: espelho, máscara e relógio" width={960} height={540} loading="lazy" decoding="async" className="mb-3 aspect-video w-full rounded-xl object-cover" />
