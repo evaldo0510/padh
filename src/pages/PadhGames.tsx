@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, BookOpen, Check, Compass, Headphones, Pause, Play, Sparkles, VolumeX } from "lucide-react";
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, BookOpen, Check, Compass, Pause, Play, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import TextReader from "@/components/ui/text-reader";
 import LabScene from "@/components/padh-games/LabScene";
 import PortalChallenge from "@/components/padh-games/PortalChallenge";
 import { PORTALS, readProgress, saveProgress, type PortalId } from "@/components/padh-games/journey";
@@ -20,27 +21,16 @@ export default function PadhGames() {
   const [paused, setPaused] = useState(false);
   const [direction,setDirection] = useState(zero);
   const [reflection, setReflection] = useState("");
-  const [speaking, setSpeaking] = useState(false);
   const focusRef = useRef<HTMLHeadingElement>(null);
   const portal = PORTALS.find(p => p.id === id)!;
   const nearPortal = PORTALS.find(p => p.id === near);
   const active = ["intro","challenge","reflection","practice","reward"].includes(screen);
   const next = PORTALS.find(p => !progress.includes(p.id));
-  const audioSupported = typeof window !== "undefined" && "speechSynthesis" in window;
-  const stopAudio = () => { if(audioSupported) window.speechSynthesis.cancel(); setSpeaking(false); };
   useEffect(() => { focusRef.current?.focus({preventScroll:true}); },[screen,id]);
-  useEffect(() => () => { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); },[]);
-  const navigate = (s: Screen) => { stopAudio();setDirection(zero);setPaused(false);setScreen(s); };
+  const navigate = (s: Screen) => {setDirection(zero);setPaused(false);setScreen(s); };
   const enter = (entry: PortalId) => {setId(entry);setVariant(0);setTarget(null);setReflection("");navigate("intro");};
   const back = () => {setReflection("");setTarget(null);setNear(null);navigate("map");};
   const finish = () => {setProgress(prev=>{const updated=PORTALS.filter(p=>p.id===id||prev.includes(p.id)).map(p=>p.id);saveProgress(updated);return updated;});setReflection("");navigate("reward");};
-  const speak = () => {
-    if (!audioSupported) return;
-    if (speaking) {stopAudio();return;}
-    const utterance=new SpeechSynthesisUtterance(portal.guide+"\n\n"+portal.verse);
-    utterance.lang="pt-BR";utterance.rate=.85;utterance.onend=()=>setSpeaking(false);utterance.onerror=()=>setSpeaking(false);
-    window.speechSynthesis.speak(utterance);setSpeaking(true);
-  };
   const control = (x:number,z:number,label:string,Icon:typeof ArrowUp) => <Button variant="outline" aria-label={label} className="h-12 w-12 p-0 border-[#846ab1] bg-[#211437] text-white touch-none hover:bg-[#3d2c59]" onPointerDown={e=>{e.currentTarget.setPointerCapture(e.pointerId);setDirection({x,z});setTarget(null);}} onPointerUp={()=>setDirection(zero)} onPointerCancel={()=>setDirection(zero)} onLostPointerCapture={()=>setDirection(zero)} onKeyDown={e=>{if(e.key===" "||e.key==="Enter")setDirection({x,z});}} onKeyUp={()=>setDirection(zero)}><Icon aria-hidden="true" className="h-5 w-5"/></Button>;
   return <main className="min-h-screen bg-[#10091d] text-[#f5efe0]">
     <div className="mx-auto max-w-6xl px-4 py-5 sm:px-6 sm:py-8 space-y-5">
@@ -51,7 +41,7 @@ export default function PadhGames() {
       {screen==="welcome" ? <section className="relative isolate overflow-hidden rounded-3xl border border-[#775b9b]/60 bg-gradient-to-br from-[#35204d] via-[#1e1237] to-[#10091d] p-6 sm:p-10">
         <div className="grid gap-6 sm:grid-cols-[1.3fr_1fr] sm:items-center">
           <div className="space-y-4">
-            <p className="text-xs uppercase tracking-[.25em] text-[#f2c14e]">Poesia cognitivo-hipnótica · Experiência 01</p>
+            <p className="text-xs uppercase tracking-[.25em] text-[#f2c14e]">Poesia Cognitiva Hipnótica · Experiência 01</p>
             <h1 ref={focusRef} tabIndex={-1} className="outline-none font-serif text-4xl leading-tight sm:text-5xl">A Jornada da Consciência</h1>
             <p className="text-lg text-[#d2bfe9]">Cinco dimensões. Um universo dentro de você.</p>
             <p className="max-w-xl text-sm leading-relaxed text-[#eee5f9]">Caminhe com o Doutor Poesia, explore o mapa simbólico e pratique atenção, observação, associação, imaginação e escolha. Você decide quando pausar, avançar ou sair.</p>
@@ -64,7 +54,7 @@ export default function PadhGames() {
         <section className="rounded-3xl border border-[#775b9b]/60 overflow-hidden bg-[#1c1131]">
           <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-6">
             <div><p className="text-xs uppercase tracking-widest text-[#e0bb74]">{active?portal.title:"Mapa Cerebral do Leitor Poético"}</p><h1 ref={focusRef} tabIndex={-1} className="font-serif text-2xl outline-none">{active?portal.room:"Laboratório Cerebral 3D"}</h1></div>
-            <div className="flex items-center gap-3"><span aria-label={progress.length+" de 5 dimensões concluídas"} className="rounded-full bg-[#2d2047] px-3 py-2 text-sm text-[#ffe3a0]">{progress.length}/5 ✦</span><Button variant="outline" className={secondary} onClick={()=>{if(paused)setPaused(false);else {stopAudio();setDirection(zero);setPaused(true);}}}>{paused?<Play className="h-4 w-4 mr-1"/>:<Pause className="h-4 w-4 mr-1"/>}{paused?"Retomar":"Pausar"}</Button></div>
+            <div className="flex items-center gap-3"><span aria-label={progress.length+" de 5 dimensões concluídas"} className="rounded-full bg-[#2d2047] px-3 py-2 text-sm text-[#ffe3a0]">{progress.length}/5 ✦</span><Button variant="outline" className={secondary} onClick={()=>{if(paused)setPaused(false);else {setDirection(zero);setPaused(true);}}}>{paused?<Play className="h-4 w-4 mr-1"/>:<Pause className="h-4 w-4 mr-1"/>}{paused?"Retomar":"Pausar"}</Button></div>
           </div>
           <div className="relative">
             <LabScene active={active?id:null} variant={variant} completed={progress} target={target} onNear={setNear} onTarget={setTarget} paused={paused} direction={direction}/>
@@ -84,7 +74,7 @@ export default function PadhGames() {
         {active && <section hidden={paused} className="rounded-3xl border border-[#775b9b]/60 bg-[#1e1237] p-5 sm:p-7 space-y-5">
           <div className="flex items-center justify-between gap-3"><div className="flex min-w-0 items-center gap-3"><img className="h-12 w-12 rounded-full object-cover object-top bg-[#714e95]" alt="" src="/imagens/doutor-poesia-personagem.webp"/><div><p className="text-xs uppercase tracking-widest text-[#f2c14e]">Doutor Poesia</p><p className="text-xs text-[#cfc4e8]">{({intro:"1 · Encontro",challenge:"2 · Experimento",reflection:"3 · Reflexão",practice:"4 · Aplicação",reward:"5 · Conquista"} as const)[screen as "intro"]}</p></div></div><Button onClick={back} variant="outline" className={secondary+" text-xs"}>Sair da sala</Button></div>
           {(screen==="intro"||screen==="challenge") && <blockquote className="border-l-2 pl-4 whitespace-pre-line font-serif text-lg italic text-[#ffe3a0]" style={{borderColor:portal.color}}>{portal.verse}</blockquote>}
-          {screen==="intro" && <><p className="text-base leading-relaxed">{portal.guide}</p><div className="flex flex-wrap gap-3">{audioSupported&&<Button variant="outline" className={secondary} onClick={speak}>{speaking?<VolumeX className="mr-2 h-4 w-4"/>:<Headphones className="mr-2 h-4 w-4"/>}{speaking?"Parar leitura":"Ouvir o Doutor Poesia"}</Button>}<Button className={primary} onClick={()=>navigate("challenge")}>Começar experimento <ArrowRight className="ml-2 h-4 w-4"/></Button></div></>}
+          {screen==="intro" && <><p className="text-base leading-relaxed">{portal.guide}</p><div className="flex flex-wrap gap-3">{!paused && <TextReader key={portal.id} text={portal.guide+"\n\n"+portal.verse} label="Ouvir o Doutor Poesia" className="rounded-xl border border-[#866dad] bg-[#20143d] px-2 py-1" />}<Button className={primary} onClick={()=>navigate("challenge")}>Começar experimento <ArrowRight className="ml-2 h-4 w-4"/></Button></div></>}
           {screen==="challenge"&&<PortalChallenge key={id} id={id} onScene={setVariant} onComplete={()=>navigate("reflection")}/>}
           {screen==="reflection"&&<><h2 className="font-serif text-xl">{portal.reflection}</h2><label htmlFor="padh-reflection" className="text-sm text-[#cfc4e8]">Escreva, se quiser. O texto fica só nesta sessão e é descartado ao concluir ou sair.</label><textarea id="padh-reflection" value={reflection} onChange={e=>setReflection(e.target.value)} rows={3} maxLength={1500} className="w-full rounded-xl border border-[#846ab1] bg-[#10091d] p-3" placeholder="Uma palavra, um verso, ou nada."/><div className="flex flex-wrap gap-3"><Button className={primary} onClick={()=>navigate("practice")}>Seguir para a prática</Button><Button variant="outline" className={secondary} onClick={()=>{setReflection("");navigate("practice");}}>Pular reflexão</Button></div></>}
           {screen==="practice"&&<><p className="text-xs uppercase tracking-widest text-[#f2c14e]">Da tela para a vida</p><h2 className="font-serif text-xl leading-relaxed">{portal.practice}</h2><p className="text-sm text-[#cfc4e8]">Esta é uma sugestão, não uma obrigação. Você não precisa realizá-la agora.</p><Button className={primary} onClick={finish}><Sparkles className="mr-2 h-4 w-4"/> Acender dimensão no mapa</Button></>}

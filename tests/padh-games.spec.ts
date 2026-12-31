@@ -59,3 +59,25 @@ test("mobile: five portals, distinct mechanics, branching and privacy", async ({
   await page.getByRole("button", { name: "Continuar minha jornada" }).click();
   await expect(page.getByLabel("5 de 5 dimensões concluídas")).toBeVisible();
 });
+
+test("touch entry, visible 3D canvas and keyboard locomotion", async ({ page }) => {
+  await page.goto("/padh-games");
+  await page.getByRole("button", { name: "Entrar no laboratório" }).tap();
+  await expect(page.locator("canvas")).toBeVisible();
+  const canvasFits = await page.locator("canvas").evaluate(el => {
+    const canvas = el.getBoundingClientRect();
+    const host = el.parentElement!.getBoundingClientRect();
+    return Math.abs(canvas.width - host.width) < 2 && Math.abs(canvas.height - host.height) < 2;
+  });
+  expect(canvasFits).toBe(true);
+  // Start at the hub, advance to the center-facing Memory portal.
+  await page.locator("canvas").tap({position:{x:10,y:10}});
+  await page.keyboard.down("w");
+  await expect(page.getByRole("button",{name:/Entrar · Memória e associação/i})).toBeVisible({timeout:12000});
+  await page.keyboard.up("w");
+  await page.getByRole("button",{name:/Entrar · Memória e associação/i}).tap();
+  await expect(page.getByRole("heading",{name:"Galeria das Conexões"})).toBeVisible();
+  await page.getByRole("button",{name:"Sair da sala"}).tap();
+  await page.getByRole("button",{name:/PORTAL 5/}).tap();
+  await expect(page.getByRole("heading",{name:"Sala dos Caminhos"})).toBeVisible();
+});

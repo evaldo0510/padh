@@ -96,7 +96,7 @@ export default function LabScene(props: Props) {
     const ray=new THREE.Raycaster();
     const click=(e:PointerEvent)=>{if(latest.current.active||latest.current.paused)return;const rect=renderer.domElement.getBoundingClientRect();ray.setFromCamera(new THREE.Vector2((e.clientX-rect.left)/rect.width*2-1,-(e.clientY-rect.top)/rect.height*2+1),camera);const hit=ray.intersectObjects(portalMeshes.map(p=>p.group),true)[0];let obj=hit?.object;while(obj&&!obj.userData.portal)obj=obj.parent as THREE.Object3D;if(obj?.userData.portal)latest.current.onTarget(obj.userData.portal);};
     renderer.domElement.addEventListener("pointerup",click);
-    const resize=()=>{const w=Math.max(1,host.clientWidth),h=Math.max(1,host.clientHeight);camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false);};
+    const resize=()=>{const w=Math.max(1,host.clientWidth),h=Math.max(1,host.clientHeight);camera.aspect=w/h;camera.fov=w/h<1.2?72:58;camera.updateProjectionMatrix();renderer.setSize(w,h,true);};
     const observer=new ResizeObserver(resize);observer.observe(host);resize();
     const reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const contextLost=(e:Event)=>{e.preventDefault();setAvailable(false);};renderer.domElement.addEventListener("webglcontextlost",contextLost);
@@ -127,13 +127,13 @@ export default function LabScene(props: Props) {
       shadow.position.x=person.position.x;shadow.position.z=person.position.z;
       let near:PortalId|null=null;if(!p.active)for(const portal of portalMeshes)if(person.position.distanceTo(portal.position)<2.6)near=portal.id;
       if(near!==priorNear){priorNear=near;p.onNear(near);}
-      const desired=p.active?v(0,4.7,9.8):v(person.position.x*.62,5.8,person.position.z+8.5);
-      camera.position.lerp(desired,reduce?1:Math.min(1,dt*5));camera.lookAt(p.active?v(0,1.1,-.8):v(person.position.x*.85,1.25,person.position.z-2.5));
+      const desired=p.active?v(0,6.8,13.5):v(person.position.x*.73,7.8,person.position.z+12.5);
+      camera.position.lerp(desired,reduce?1:Math.min(1,dt*5));camera.lookAt(p.active?v(0,1.1,.2):v(person.position.x*.85,1.1,person.position.z-2.2));
       renderer.render(scene,camera);
     };raf=requestAnimationFrame(tick);
     return()=>{cancelAnimationFrame(raf);observer.disconnect();window.removeEventListener("keydown",kdown);window.removeEventListener("keyup",kup);window.removeEventListener("blur",blur);renderer.domElement.removeEventListener("pointerup",click);renderer.domElement.removeEventListener("webglcontextlost",contextLost);dispose(scene);renderer.dispose();renderer.domElement.remove();};
   },[]);
-  return <div className="relative w-full h-[clamp(260px,42vh,470px)] overflow-hidden bg-[#10091d]" aria-label={props.active ? "Ambiente tridimensional da dimensão selecionada" : "Laboratório tridimensional, com cinco portais"}>
+  return <div className="relative w-full h-[clamp(300px,46vh,500px)] overflow-hidden bg-[#10091d]" aria-label={props.active ? "Ambiente tridimensional da dimensão selecionada" : "Laboratório tridimensional, com cinco portais"}>
     <div ref={mount} className="absolute inset-0" />
     {!available && <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[#211437] p-6 text-center"><img src="/imagens/doutor-poesia-personagem.webp" alt="Doutor Poesia" className="h-32 object-contain"/><p>Modo leve: o cenário 3D não está disponível neste aparelho. Você pode jogar todos os portais pelos botões abaixo.</p></div>}
   </div>;
