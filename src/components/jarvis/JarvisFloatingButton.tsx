@@ -273,8 +273,8 @@ const JarvisFloatingButton: React.FC = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
 
-  const canTalk = isAdmin || released || isOwnerEmail;
-  if (!logged && !canTalk) return null;
+  const canTalk = true; // Doutor Poesia livre para todos (Evaldo, 30/12/2026)
+  
 
   return (
     <>

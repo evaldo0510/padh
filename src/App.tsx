@@ -129,7 +129,7 @@ const AnimatedRoutes = () => {
             path="/livro-curso"
             element={
               <PageTransition>
-                <ProtectedRoute redirectTo="/login?mode=signup" authMessage="Crie uma conta ou entre para acessar o conteúdo completo."><LivroCurso /></ProtectedRoute>
+                <ProtectedRoute requireAuth redirectTo="/login?mode=signup" authMessage="O aprofundado pede conta gratuita. Crie a sua ou entre."><LivroCurso /></ProtectedRoute>
               </PageTransition>
             }
           />
@@ -137,7 +137,7 @@ const AnimatedRoutes = () => {
             path="/formacao"
             element={
               <PageTransition>
-                <Formacao />
+                <ProtectedRoute requireAuth redirectTo="/login?mode=signup" authMessage="A formação aprofundada pede conta gratuita. Crie a sua ou entre."><Formacao /></ProtectedRoute>
               </PageTransition>
             }
           />

@@ -12,6 +12,7 @@ interface ProtectedRouteProps {
   requireProduct?: string;
   /** Optional: require the authenticated user to have the `admin` role */
   requireAdmin?: boolean;
+  requireAuth?: boolean;
   redirectTo?: string;
   salesRedirect?: string;
   /** Custom message shown when redirecting unauthenticated users */
@@ -56,6 +57,7 @@ const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
   children,
   requireProduct,
   requireAdmin,
+  requireAuth,
   redirectTo = "/login",
   salesRedirect = "/prisao-interior",
   authMessage = "Você precisa estar logado para acessar essa área.",
@@ -63,6 +65,17 @@ const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
   const { isAuthenticated, loading } = useAuth();
   const location = useLocation();
 
+  // Só o aprofundado (curso/treinamento) pede login (Evaldo, 30/12/2026).
+  if (requireAuth && !isAuthenticated) {
+    if (loading) return <PageSkeleton />;
+    return (
+      <AuthRedirect
+        to={redirectTo}
+        from={location.pathname + location.search}
+        message={authMessage}
+      />
+    );
+  }
   // Acesso livre por decisão do Evaldo (30/12/2026): conteúdo aberto para
   // a pessoa acessar e aprender; fechar depois. Admin segue restrito.
   if (requireAdmin) {
