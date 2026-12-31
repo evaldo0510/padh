@@ -28,6 +28,7 @@ import { selectMazza } from "./knowledge-mazza.ts";
 import { selectNeuroPch } from "./knowledge-neurociencia-pch.ts";
 import { selectLeitorPoetico } from "./knowledge-leitor-poetico.ts";
 import { KNOWLEDGE_AUTO } from "./knowledge-auto.ts";
+import { parseGameContext, gamePrompt, GAME_RULES } from "./game-context.ts";
 
 const COMMANDS = new Set([
   "livre",
@@ -192,6 +193,8 @@ Deno.serve(async (req) => {
     }
   }
 
+  const gameContext = input.game_context === undefined ? null : parseGameContext(input.game_context);
+  if (input.game_context !== undefined && !gameContext) return json(400, { error: "invalid_game_context" });
   const command = typeof input.command === "string" ? input.command : "livre";
   const history = Array.isArray(input.history)
     ? input.history
@@ -215,15 +218,20 @@ Deno.serve(async (req) => {
 
   // Memória durável do Evaldo (modelada do OpenJarvis: extrair, guardar com
   // origem e data, recuperar o relevante). Só ele; sem dado de paciente.
-  const { data: memoryRows } = await admin
+  const { data: memoryRows } = user ? await admin
     .from("jarvis_memory")
     .select("fact, created_at")
     .eq("user_id", user?.id ?? "")
     .order("created_at", { ascending: false })
-    .limit(50);
+    .limit(50) : { data: [] };
   const memories = (memoryRows ?? []).map((row) => `- ${row.fact}`).join("\n");
 
   const learnMatch = message.match(/^jarvis,?\s*aprende isso[:\s-]*(.+)$/is);
+  if (learnMatch && gameContext) return json(200, {
+    reply: "Durante o jogo não gravo reflexões ou fatos pessoais na memória durável. Podemos conversar sobre esta etapa sem registrar novas informações.",
+    knowledge_version: KNOWLEDGE_VERSION,
+    sources: [],
+  });
   if (learnMatch && user) {
     const fact = learnMatch[1].trim().slice(0, 1000);
     const { error: learnError } = await admin
@@ -252,7 +260,8 @@ Deno.serve(async (req) => {
             method: "POST",
             headers: { "x-goog-api-key": searchKey, "Content-Type": "application/json" },
             body: JSON.stringify({
-              contents: [{ parts: [{ text: `Pesquise e responda em português brasileiro, só com informação real encontrada, citando as fontes. Se não encontrar, diga que não encontrou — nunca invente. Pergunta do Evaldo: ${message}` }] }],
+              contents: [{ parts: [{ text: `Pesquise e responda em português brasileiro, só com informação real encontrada, citando as fontes. Se não encontrar, diga que não encontrou — nunca invente. Pergunta ${gameContext ? "do jogador (tema: " + gameContext.roomTitle + ")" : "do Evaldo"}: ${message}` }] }],
+              ...(gameContext ? { systemInstruction: { parts: [{ text: GAME_RULES }] } } : {}),
               tools: [{ google_search: {} }],
             }),
           },
@@ -284,12 +293,13 @@ Deno.serve(async (req) => {
     });
   }
 
-  const sections = selectKnowledge(command, message);
-  const artigosSections = selectArtigosPch(message, 2);
-  const cienciaSections = selectCienciaPch(message, 2);
-  const mazzaSections = selectMazza(message, 2);
-  const neuroSections = selectNeuroPch(message, 2);
-  const leitorSections = selectLeitorPoetico(message, 2);
+  const knowledgeQuery = gameContext ? message + " " + gameContext.game + " " + gameContext.roomTitle + " " + gameContext.stageTitle : message;
+  const sections = selectKnowledge(command, knowledgeQuery);
+  const artigosSections = selectArtigosPch(knowledgeQuery, 2);
+  const cienciaSections = selectCienciaPch(knowledgeQuery, 2);
+  const mazzaSections = selectMazza(knowledgeQuery, 2);
+  const neuroSections = selectNeuroPch(knowledgeQuery, 2);
+  const leitorSections = selectLeitorPoetico(knowledgeQuery, 2);
   const sources = [...sections.map((s) => s.id), ...artigosSections.map((s) => s.id), ...cienciaSections.map((s) => s.id), ...mazzaSections.map((s) => s.id), ...neuroSections.map((s) => s.id), ...leitorSections.map((s) => s.id)];
 
   const audit = async (status: string) => {
@@ -327,7 +337,7 @@ Deno.serve(async (req) => {
 
   // Contexto enxuto para responder rápido (relato de Evaldo, 2026-12-18):
   // só as seções mais relevantes, cortadas, sem perder a base completa.
-  const fullSections = selectFullKnowledge(message, 2);
+  const fullSections = selectFullKnowledge(knowledgeQuery, 2);
   const autoSection = `Estrutura atual do PADH (ingestão automática ${KNOWLEDGE_AUTO.geradoEm}): navegação ${KNOWLEDGE_AUTO.navegacao.join(", ")}.`;
   const context = [
     ...sections.slice(0, 2).map((s) => `## ${s.title} [${s.id}]\n${s.text.slice(0, 4000)}`),
@@ -354,7 +364,7 @@ Deno.serve(async (req) => {
       body: JSON.stringify({
         model,
         messages: [
-          { role: "system", content: `${JARVIS_RULES}\n\nMemória durável do Evaldo (fatos que ele mandou guardar; use com origem, sem inventar além deles):\n${memories || "- (ainda vazia)"}\n\nBase de conhecimento (versão ${KNOWLEDGE_VERSION}):\n\n${context}` },
+          { role: "system", content: `${JARVIS_RULES}\n\n${gameContext ? "Memória durável da conta autenticada (fatos previamente guardados; use somente se relevantes e não sensíveis)" : "Memória durável do Evaldo (fatos que ele mandou guardar; use com origem, sem inventar além deles)"}:\n${memories || "- (ainda vazia)"}\n\nBase de conhecimento (versão ${KNOWLEDGE_VERSION}):\n\n${context}${gameContext ? "\n\n" + gamePrompt(gameContext) : ""}` },
           ...history,
           { role: "user", content: `[comando: ${command}]\n${message}` },
         ],

@@ -38,6 +38,7 @@ const LaboratorioCerebral = lazy(() => import("./pages/LaboratorioCerebral"));
 const ObservatorioPiloto = lazy(() => import("./pages/ObservatorioPiloto"));
 const PadhGames = lazy(() => import("./pages/PadhGames"));
 const PrisaoInteriorGame = lazy(() => import("./pages/PrisaoInteriorGame"));
+const BatalhaInteriorGame = lazy(() => import("./pages/BatalhaInteriorGame"));
 const CursoPCH = lazy(() => import("./pages/CursoPCH"));
 const FerramentasIndex = lazy(
   () => import("./pages/ferramentas/FerramentasIndex"),
@@ -184,6 +185,10 @@ const AnimatedRoutes = () => {
           <Route
             path="/padh-games/prisao-interior"
             element={<PrisaoInteriorGame />}
+          />
+          <Route
+            path="/padh-games/batalha-interior"
+            element={<BatalhaInteriorGame />}
           />
           <Route
             path="/observatorio"

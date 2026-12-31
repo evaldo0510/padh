@@ -1,412 +1,262 @@
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import { Feather, Loader2, Mic, Send, Volume2, X } from "lucide-react";
+import { Mic, Send, Volume2, X, Square, Play } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
-import { useIsAdmin } from "@/hooks/useIsAdmin";
+import { getGameJarvis, onGameAction, setGameVoiceStatus, useGameJarvis, type GameContext, type VoiceStatus } from "./gameBridge";
 
-// Botão flutuante discreto do Doutor Poesia (pedido de Evaldo, 2026-12-18).
-// Só aparece para admin. Um toque abre a conversa e já ativa a escuta;
-// ele responde falando com voz natural e volta a ouvir sozinho.
-
-interface Msg {
-  role: "user" | "jarvis" | "system";
-  text: string;
+interface Msg { role: "user" | "jarvis" | "system"; text: string }
+interface Recognition {
+  lang: string; interimResults: boolean; continuous?: boolean;
+  onresult: ((event: { results: ArrayLike<ArrayLike<{ transcript: string }> & { isFinal?: boolean }> }) => void) | null;
+  onend: (() => void) | null; onerror: ((event: { error?: string }) => void) | null;
+  start: () => void; stop: () => void; abort?: () => void;
 }
+const STATUS: Record<VoiceStatus,string> = {idle:"Pronto",listening:"Ouvindo…",thinking:"Preparando…",speaking:"Falando…","needs-play":"Aguardando reprodução",error:"Confira a mensagem"};
+function chunks(text: string): string[] {
+  const result: string[] = [];
+  let remaining = text.trim();
+  while (remaining) {
+    if (remaining.length <= 1100) { result.push(remaining); break; }
+    const prefix = remaining.slice(0, 1100);
+    const punctuation = Math.max(prefix.lastIndexOf(". "),prefix.lastIndexOf("? "),prefix.lastIndexOf("! "),prefix.lastIndexOf("\n"));
+    const split = punctuation > 500 ? punctuation + 1 : Math.max(prefix.lastIndexOf(" "), 500);
+    result.push(remaining.slice(0, split).trim()); remaining = remaining.slice(split).trim();
+  }
+  return result;
+}
+const routes: Array<[RegExp,string,string]> = [
+  [/laborat[oó]rio|mapa cerebral|padh games/,"/padh-games","o Laboratório Cerebral"],
+  [/batalha interior/,"/padh-games/batalha-interior","a Batalha Interior"],
+  [/livro[- ]curso|livro do padh/,"/livro-curso","o Livro-Curso"],
+  [/jornada/,"/jornada","a Jornada"], [/ferramenta/,"/ferramentas","as Ferramentas"],
+  [/biblioteca/,"/biblioteca-exercicios","a Biblioteca de Exercícios"],
+  [/forma[cç][aã]o|curso/,"/formacao","a Formação"], [/ci[eê]ncia/,"/ciencia-da-poesia","a Ciência da Poesia"],
+  [/diagn[oó]stico/,"/diagnosticos","os Diagnósticos"], [/pris[aã]o interior/,"/prisao-interior","o Prisão Interior"],
+  [/planos|pre[cç]o/,"/planos","os Planos"], [/explorar|v[ií]deo/,"/explorar","o Explorar"],
+  [/in[ií]cio|home|p[aá]gina principal/,"/","o Início"], [/painel|dashboard|minha [aá]rea/,"/dashboard","seu painel"],
+];
 
 const JarvisFloatingButton: React.FC = () => {
-  const { isAdmin } = useIsAdmin();
-  const [released, setReleased] = useState(false);
-  const [isOwnerEmail, setIsOwnerEmail] = useState(false);
-  const [logged, setLogged] = useState(false);
-  useEffect(() => {
-    let cancelled = false;
-    (async () => {
-      const { data: sessionData } = await supabase.auth.getSession();
-      const email = sessionData.session?.user.email?.toLowerCase();
-      if (!email) return;
-      if (!cancelled) setLogged(true);
-      // Dono do Doutor Poesia: mesmo entrando pelo Google (outro id), o botão aparece.
-      if (!cancelled) setIsOwnerEmail(email === "mentefelizterapias@gmail.com");
-      const { data } = await supabase
-        .from("jarvis_access")
-        .select("active")
-        .eq("email", email)
-        .eq("active", true)
-        .maybeSingle();
-      if (!cancelled) setReleased(Boolean(data));
-    })();
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-  const location = useLocation();
-  const navigate = useNavigate();
-  const [open, setOpen] = useState(false);
-  const [messages, setMessages] = useState<Msg[]>([]);
-  const [draft, setDraft] = useState("");
-  const [busy, setBusy] = useState(false);
-  const [listening, setListening] = useState(false);
-  const audioRef = useRef<HTMLAudioElement | null>(null);
-  const recognitionRef = useRef<{ stop: () => void } | null>(null);
-  const openRef = useRef(false);
-  openRef.current = open;
+  const location = useLocation(), navigate = useNavigate();
+  const bridge = useGameJarvis();
+  const ctx = bridge.context?.route === location.pathname ? bridge.context : null;
+  const [open,setOpen] = useState(false);
+  const [messages,setMessages] = useState<Msg[]>([]);
+  const [draft,setDraft] = useState("");
+  const [status,setStatus] = useState<VoiceStatus>("idle");
+  const [live,setLive] = useState(false);
+  const [retry,setRetry] = useState(false);
+  const messagesRef = useRef<Msg[]>([]);
+  const statusRef = useRef<VoiceStatus>("idle");
+  const liveRef = useRef(false), openRef = useRef(false), token = useRef(0);
+  const audioRef = useRef<HTMLAudioElement|null>(null);
+  const recognitionRef = useRef<Recognition|null>(null);
+  const resolvePlayback = useRef<(() => void)|null>(null);
+  const retryRef = useRef<(() => void)|null>(null);
+  const abortRef = useRef<AbortController|null>(null);
+  const pathRef = useRef(location.pathname); pathRef.current = location.pathname;
+  const tail = useRef<HTMLDivElement>(null);
+  const current = () => {
+    const b = getGameJarvis();
+    return b.context?.route === pathRef.current ? b.context : null;
+  };
+  const isPaused = () => Boolean(current() && getGameJarvis().paused);
+  const update = (s: VoiceStatus) => { statusRef.current=s; setStatus(s); setGameVoiceStatus(s); };
+  const setLiveMode = (v:boolean) => { liveRef.current=v; setLive(v); };
+  const show = (v:boolean) => { openRef.current=v; setOpen(v); };
+  const append = (m:Msg) => { messagesRef.current=[...messagesRef.current,m].slice(-60); setMessages(messagesRef.current); };
+  const stopMic = () => {
+    const r=recognitionRef.current; recognitionRef.current=null;
+    if (!r) return;
+    r.onresult=null; r.onend=null; r.onerror=null;
+    try { if(r.abort) r.abort(); else r.stop(); } catch { /* already stopped */ }
+  };
+  const cancel = () => {
+    ++token.current;
+    abortRef.current?.abort(); abortRef.current=null;
+    stopMic();
+    const a=audioRef.current; audioRef.current=null;
+    if(a){ a.pause(); a.removeAttribute("src"); }
+    resolvePlayback.current?.(); resolvePlayback.current=null;
+    retryRef.current=null; setRetry(false);
+    setLiveMode(false); update("idle");
+  };
+  const close = () => { cancel(); show(false); };
+  const fail = (text:string) => { setLiveMode(false); append({role:"system",text}); update("error"); };
+  const valid = (id:number) => id===token.current && openRef.current && !isPaused();
 
-  // Modo live (2026-12-18): fala frase a frase, começando pela primeira
-  // sem esperar o texto inteiro; tocar no microfone interrompe e ouve.
-  const speakTokenRef = useRef(0);
-  const speak = useCallback(async (text: string) => {
-    const token = ++speakTokenRef.current;
-    const sentences = text
-      .split(/(?<=[.!?…])\s+/)
-      .map((part) => part.trim())
-      .filter(Boolean);
-    const queue = sentences.length ? sentences : [text];
-    // Pré-busca a próxima frase enquanto a atual toca.
-    let nextPromise: Promise<string | null> | null = null;
-    const fetchAudio = async (sentence: string): Promise<string | null> => {
+  async function speak(text:string,id:number):Promise<boolean> {
+    for(const part of chunks(text)) {
+      if(!valid(id)) return false;
+      update("thinking");
+      const controller=new AbortController(); abortRef.current=controller;
+      let src:string;
       try {
-        const { data } = await supabase.functions.invoke<{
-          audio_base64?: string;
-          mime?: string;
-        }>("jarvis-chat", { body: { action: "tts", text: sentence } });
-        return data?.audio_base64
-          ? `data:${data.mime ?? "audio/wav"};base64,${data.audio_base64}`
-          : null;
+        const { data,error }=await supabase.functions.invoke<{audio_base64?:string;mime?:string}>("jarvis-chat",{body:{action:"tts",text:part},signal:controller.signal});
+        if(!valid(id)) return false;
+        if(error || !data?.audio_base64 || (data.mime && data.mime!=="audio/wav")) throw new Error("tts");
+        src="data:audio/wav;base64,"+data.audio_base64;
       } catch {
-        return null;
+        if(valid(id)) fail("A voz natural está indisponível agora. O texto continua disponível; tente ouvir novamente mais tarde.");
+        return false;
       }
-    };
-    for (let i = 0; i < queue.length; i++) {
-      if (token !== speakTokenRef.current) return;
-      const src = nextPromise ? await nextPromise : await fetchAudio(queue[i]);
-      nextPromise = i + 1 < queue.length ? fetchAudio(queue[i + 1]) : null;
-      if (!src || token !== speakTokenRef.current) continue;
-      audioRef.current?.pause();
-      const audio = new Audio(src);
-      audioRef.current = audio;
-      try {
-        await audio.play();
-      } catch {
-        continue;
-      }
-      await new Promise<void>((resolve) => {
-        audio.onended = () => resolve();
-        audio.onerror = () => resolve();
-        audio.onpause = () => resolve();
+      const audio=new Audio(src); audioRef.current=audio;
+      const played=await new Promise<boolean>(resolve=>{
+        let settled=false;
+        const finish=(ok:boolean)=>{
+          if(settled)return; settled=true;
+          audio.onended=null; audio.onerror=null;
+          if(audioRef.current===audio){audioRef.current=null;resolvePlayback.current=null;retryRef.current=null;setRetry(false);}
+          resolve(ok);
+        };
+        resolvePlayback.current=()=>finish(false);
+        audio.onended=()=>finish(true);
+        audio.onerror=()=>finish(false);
+        const play=()=>{
+          if(!valid(id)){finish(false);return;}
+          setRetry(false);retryRef.current=null;update("speaking");
+          void audio.play().catch((error:unknown)=>{
+            if(!valid(id)||settled){finish(false);return;}
+            if(error instanceof DOMException && error.name==="NotAllowedError"){
+              retryRef.current=play;setRetry(true);update("needs-play");
+            }else finish(false);
+          });
+        };
+        play();
       });
+      if(!valid(id))return false;
+      if(!played){fail("Não foi possível reproduzir a voz natural neste dispositivo. Você pode ler a resposta ou tentar novamente.");return false;}
     }
-  }, []);
+    if(valid(id))update("idle");
+    return valid(id);
+  }
 
-  const listen = useCallback(() => {
-    if (!openRef.current || busy) return;
-    // Interromper falando: para a voz dele na hora e ouve você.
-    speakTokenRef.current++;
-    audioRef.current?.pause();
-    const SpeechRecognition =
-      (window as unknown as { SpeechRecognition?: unknown }).SpeechRecognition ??
-      (window as unknown as { webkitSpeechRecognition?: unknown })
-        .webkitSpeechRecognition;
-    if (!SpeechRecognition) {
-      setMessages((prev) => [
-        ...prev,
-        {
-          role: "system",
-          text: "Este aparelho não liberou o microfone para conversa ao vivo aqui. Escreva abaixo que eu respondo falando — ou abra no Chrome para conversar por voz.",
-        },
-      ]);
-      return;
-    }
-    const recognition = new (SpeechRecognition as new () => {
-      lang: string;
-      interimResults: boolean;
-      onresult:
-        | ((event: {
-            results: ArrayLike<ArrayLike<{ transcript: string }>>;
-          }) => void)
-        | null;
-      onend: (() => void) | null;
-      onerror: (() => void) | null;
-      start: () => void;
-      stop: () => void;
-    })();
-    recognition.lang = "pt-BR";
-    recognition.interimResults = true;
-    recognition.onresult = (event) => {
-      const ultimo = event.results[event.results.length - 1];
-      const transcript = ultimo?.[0]?.transcript ?? "";
-      const final = (ultimo as unknown as { isFinal?: boolean })?.isFinal;
-      if (transcript.trim() && final !== false) {
-        recognition.stop();
-        void sendRef.current(transcript);
-      }
+  function listen() {
+    if(!openRef.current || isPaused() || !liveRef.current) return;
+    stopMic();
+    const browser=window as unknown as {SpeechRecognition?:new()=>Recognition;webkitSpeechRecognition?:new()=>Recognition};
+    const SpeechRecognition=browser.SpeechRecognition??browser.webkitSpeechRecognition;
+    if(!SpeechRecognition){fail("A conversa por microfone não está disponível neste navegador. Escreva abaixo; a resposta pode ser ouvida em voz natural.");return;}
+    const id=token.current, recognition=new SpeechRecognition(); recognitionRef.current=recognition;
+    recognition.lang="pt-BR"; recognition.interimResults=false; recognition.continuous=false;
+    recognition.onresult=(event)=>{
+      if(!valid(id)||recognitionRef.current!==recognition)return;
+      const last=event.results[event.results.length-1]; const transcript=last?.[0]?.transcript?.trim();
+      if(transcript && last.isFinal!==false){stopMic();void send(transcript);}
     };
-    recognition.onend = () => setListening(false);
-    recognition.onerror = () => setListening(false);
-    recognitionRef.current = recognition;
-    setListening(true);
-    try {
-      recognition.start();
-    } catch {
-      setListening(false);
+    recognition.onend=()=>{
+      if(recognitionRef.current!==recognition)return;
+      recognitionRef.current=null;setLiveMode(false);if(valid(id))update("idle");
+    };
+    recognition.onerror=()=>{
+      if(recognitionRef.current!==recognition)return;
+      stopMic();if(valid(id))fail("Não consegui ouvir. Confira a permissão do microfone ou escreva sua mensagem.");
+    };
+    update("listening");
+    try{recognition.start();}catch{stopMic();fail("Não consegui iniciar o microfone. Você ainda pode escrever.");}
+  }
+  function talk() {
+    cancel();show(true);
+    if(isPaused())return;
+    setLiveMode(true);listen();
+  }
+  async function send(raw:string,ctxOverride?:GameContext) {
+    const message=raw.trim().slice(0,4000);
+    if(!message || isPaused() || statusRef.current==="thinking")return;
+    const context=ctxOverride??current();
+    const resume=liveRef.current; cancel();show(true);setLiveMode(resume);
+    const id=token.current;
+    const history=messagesRef.current.filter(m=>m.role!=="system").slice(-8).map(m=>({role:m.role==="user"?"user":"assistant",content:m.text.slice(0,1000)}));
+    append({role:"user",text:message});setDraft("");
+    const lower=message.toLowerCase();
+    if(/^(jarvis,?\s*)?(abre|abrir|vai para|ir para|mostra|mostrar)\b/.test(lower)){
+      const hit=(context&&/pris[aã]o interior/.test(lower)) ? [/pris[aã]o interior/,"/padh-games/prisao-interior","a Prisão Interior"] as const : routes.find(([pattern])=>pattern.test(lower));
+      if(hit){append({role:"jarvis",text:"Abrindo "+hit[2]+"."});navigate(hit[1]);cancel();return;}
     }
-  }, [busy]);
-
-  const send = useCallback(
-    async (text: string) => {
-      const message = text.trim();
-      if (!message || busy) return;
-      // Abrir e buscar dentro do próprio site por voz (2026-12-18).
-      const lower = message.toLowerCase();
-      const routes: Array<[RegExp, string, string]> = [
-        [/livro[- ]curso|livro do padh/, "/livro-curso", "o Livro-Curso"],
-        [/jornada/, "/jornada", "a Jornada"],
-        [/ferramenta/, "/ferramentas", "as Ferramentas"],
-        [/biblioteca/, "/biblioteca-exercicios", "a Biblioteca de Exercícios"],
-        [/forma[cç][aã]o|curso/, "/formacao", "a Formação"],
-        [/ci[eê]ncia/, "/ciencia-da-poesia", "a Ciência da Poesia"],
-        [/diagn[oó]stico/, "/diagnosticos", "os Diagnósticos"],
-        [/pris[aã]o interior/, "/prisao-interior", "o Prisão Interior"],
-        [/planos|pre[cç]o/, "/planos", "os Planos"],
-        [/explorar|v[ií]deo/, "/explorar", "o Explorar"],
-        [/in[ií]cio|home|p[aá]gina principal/, "/", "o Início"],
-        [/painel|dashboard|minha [aá]rea/, "/dashboard", "seu painel"],
-      ];
-      if (/^(jarvis,?\s*)?(abre|abrir|vai para|ir para|mostra|mostrar)\b/.test(lower)) {
-        const hit = routes.find(([pattern]) => pattern.test(lower));
-        if (hit) {
-          setMessages((prev) => [
-            ...prev,
-            { role: "user", text: message },
-            { role: "jarvis", text: `Abrindo ${hit[2]} para você, meu irmão.` },
-          ]);
-          setDraft("");
-          navigate(hit[1]);
-          void speak(`Abrindo ${hit[2]} para você, meu irmão.`);
-          return;
-        }
-      }
-      setBusy(true);
-      setMessages((prev) => [...prev, { role: "user", text: message }]);
-      setDraft("");
-      try {
-        const { data, error } = await supabase.functions.invoke<{
-          reply?: string;
-          error?: string;
-          detail?: string;
-        }>("jarvis-chat", {
-          body: {
-            command: "livre",
-            message,
-            history: messages.slice(-8).map((m) => ({
-              role: m.role === "user" ? "user" : "assistant",
-              content: m.text,
-            })),
-          },
-        });
-        let payload = data ?? null;
-        if (error && !payload) {
-          const context = (error as { context?: Response }).context;
-          if (context) {
-            try {
-              payload = await context.clone().json();
-            } catch {
-              payload = null;
-            }
-          }
-        }
-        const reply =
-          payload?.reply ??
-          payload?.detail ??
-          "Não consegui falar com o Doutor Poesia agora. Nada foi inventado — tente de novo.";
-        setMessages((prev) => [...prev, { role: "jarvis", text: reply }]);
-        setBusy(false);
-        await speak(reply);
-        if (openRef.current) listen();
-      } catch {
-        setMessages((prev) => [
-          ...prev,
-          { role: "system", text: "Falha de conexão com o Doutor Poesia." },
-        ]);
-        setBusy(false);
-      }
-    },
-    [busy, listen, navigate, speak, messages],
-  );
-  // Leitura em voz natural (pedido de Evaldo, 2026-12-18): lê o texto
-  // selecionado ou o conteúdo principal da página, frase a frase.
-  const readPage = useCallback(async () => {
-    const selected = window.getSelection()?.toString().trim();
-    const main =
-      document.querySelector("main")?.innerText ??
-      document.body.innerText;
-    const text = (selected && selected.length > 20 ? selected : main)
-      .replace(/\s+/g, " ")
-      .trim()
-      .slice(0, 6000);
-    if (!text) return;
-    setMessages((prev) => [
-      ...prev,
-      { role: "jarvis", text: "Lendo para você em voz natural…" },
-    ]);
-    await speak(text);
-  }, [speak]);
-
-  const sendRef = useRef(send);
-  sendRef.current = send;
-
-  useEffect(() => {
-    if (open && (isAdmin || released || isOwnerEmail)) {
-      const greeting =
-        messages.length === 0
-          ? "E aí, meu irmão, como você está? Sou o Doutor Poesia. Me conta: o que você está sentindo hoje? Você quer viver o PADH, estudar a formação, ver a ciência por trás, ou tirar alguma dúvida?"
-          : "Estou aqui, meu irmão. O que você está sentindo? Pode falar que eu estou ouvindo.";
-      setMessages((prev) => [...prev, { role: "jarvis", text: greeting }]);
-      void speak(greeting).then(() => {
-        if (openRef.current) listen();
+    update("thinking");
+    const controller=new AbortController();abortRef.current=controller;
+    try{
+      const {data,error}=await supabase.functions.invoke<{reply?:string;error?:string;detail?:string}>("jarvis-chat",{
+        body:{command:"livre",message,history,...(context?{game_context:{...context,text:context.text.slice(0,6000)}}:{})},
+        signal:controller.signal
       });
+      if(!valid(id))return;
+      if(error||!data?.reply){fail("O Doutor Poesia não conseguiu responder agora. Tente novamente em instantes.");return;}
+      append({role:"jarvis",text:data.reply});
+      const ok=await speak(data.reply,id);
+      if(ok&&valid(id)&&liveRef.current)listen();
+    }catch{
+      if(valid(id))fail("Falha de conexão com o Doutor Poesia. Tente novamente.");
     }
-    if (!open) {
-      recognitionRef.current?.stop();
-      audioRef.current?.pause();
-      setListening(false);
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open]);
-
-  const canTalk = true; // Doutor Poesia livre para todos (Evaldo, 30/12/2026)
-  
-
-  return (
-    <>
-      {open && (
-        <div
-          className="fixed bottom-40 right-4 z-[90] flex max-h-[70vh] w-[min(92vw,380px)] flex-col overflow-hidden rounded-2xl border border-primary/25 bg-background/95 shadow-2xl backdrop-blur"
-          role="dialog"
-          aria-label="Conversa com o Doutor Poesia"
-        >
-          <div className="flex items-center justify-between border-b border-primary/15 bg-primary/5 px-4 py-3">
-            <p className="flex items-center gap-2 text-sm font-bold">
-              <img src="/imagens/doutor-poesia-personagem.webp" alt="Doutor Poesia" className="h-10 w-10 rounded-full object-cover object-top ring-2 ring-amber-400/60" /> Doutor Poesia
-              {listening && (
-                <span className="flex items-center gap-1 text-xs font-medium text-primary">
-                  <Mic className="h-3 w-3 animate-pulse" /> ouvindo…
-                </span>
-              )}
-              {busy && (
-                <span className="flex items-center gap-1 text-xs font-medium text-muted-foreground">
-                  <Loader2 className="h-3 w-3 animate-spin" /> pensando…
-                </span>
-              )}
-            </p>
-            <button
-              type="button"
-              aria-label="Fechar o Doutor Poesia"
-              className="rounded-full p-1 text-muted-foreground hover:bg-primary/10"
-              onClick={() => setOpen(false)}
-            >
-              <X className="h-4 w-4" />
-            </button>
-          </div>
-          <div className="flex-1 space-y-3 overflow-y-auto p-4" aria-live="polite">
-            {messages.map((msg, index) => (
-              <div
-                key={index}
-                className={
-                  msg.role === "user"
-                    ? "ml-auto max-w-[85%] rounded-2xl border border-primary/20 bg-primary/10 p-3"
-                    : "mr-auto max-w-[85%] rounded-2xl border border-border bg-card p-3"
-                }
-              >
-                <p className="text-sm whitespace-pre-wrap">{msg.text}</p>
-              </div>
-            ))}
-          </div>
-          {canTalk && (
-            <div className="flex flex-wrap gap-2 border-t border-primary/15 px-3 pt-3">
-              {[
-                "Quero viver o PADH",
-                "Quero estudar a formação",
-                "Quero ver a ciência",
-                "Tenho uma dúvida",
-              ].map((label) => (
-                <button
-                  key={label}
-                  type="button"
-                  onClick={() => void send(label)}
-                  className="rounded-full border border-amber-400/50 bg-amber-400/10 px-3 py-1.5 text-xs font-semibold text-amber-700 dark:text-amber-300 hover:bg-amber-400/20"
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
-          )}
-          <form
-            className="flex items-center gap-2 border-t border-primary/15 p-3"
-            onSubmit={(event) => {
-              event.preventDefault();
-              void send(draft);
-            }}
-          >
-            <button
-              type="button"
-              aria-label="Ouvir esta página em voz natural"
-              title="Ouvir esta página"
-              className="rounded-full border border-primary/25 p-2 text-primary hover:bg-primary/10"
-              onClick={() => void readPage()}
-            >
-              <Volume2 className="h-4 w-4" />
-            </button>
-            {canTalk && (
-            <>
-            <button
-              type="button"
-              aria-label="Falar com o Doutor Poesia"
-              aria-pressed={listening}
-              className="rounded-full border border-primary/25 p-2 text-primary hover:bg-primary/10"
-              onClick={listen}
-            >
-              <Mic className="h-4 w-4" />
-            </button>
-            <input
-              value={draft}
-              onChange={(event) => setDraft(event.target.value)}
-              placeholder="Ou escreva aqui…"
-              maxLength={4000}
-              className="min-w-0 flex-1 rounded-full border border-border bg-background px-3 py-2 text-sm outline-none focus:border-primary/50"
-            />
-            </>
-            )}
-            {canTalk && (
-            <button
-              type="submit"
-              aria-label="Enviar"
-              disabled={busy || !draft.trim()}
-              className="rounded-full bg-primary p-2 text-primary-foreground disabled:opacity-40"
-            >
-              <Send className="h-4 w-4" />
-            </button>
-            )}
-            {!canTalk && (
-              <p className="flex-1 text-xs text-muted-foreground">
-                Toque no alto-falante para ouvir esta página. A conversa com o
-                Doutor Poesia é liberada pelo Evaldo.
-              </p>
-            )}
-          </form>
-        </div>
-      )}
-      <button
-        type="button"
-        aria-label={open ? "Fechar o Doutor Poesia" : "Abrir o Doutor Poesia e conversar"}
-        aria-expanded={open}
-        onClick={() => setOpen((value) => !value)}
-        className="fixed bottom-28 right-4 z-[90] flex items-center gap-2 rounded-full border border-amber-400/50 bg-[#170D2B]/95 py-2.5 pl-3 pr-4 text-amber-300 shadow-2xl backdrop-blur transition hover:scale-105"
-      >
-        <img src="/imagens/doutor-poesia-personagem.webp" alt="" className="h-9 w-9 rounded-full object-cover object-top ring-2 ring-amber-400/70" />
-        <span className="text-sm font-bold tracking-wide">Doutor Poesia</span>
-      </button>
-    </>
-  );
+  }
+  async function read(context?:GameContext) {
+    if(isPaused())return;
+    const game=context??current();
+    const text=game?.text??((window.getSelection()?.toString().trim()||document.querySelector("main")?.innerText||"").trim());
+    if(!text.trim())return;
+    cancel();show(true);const id=token.current;
+    append({role:"system",text:game?"Leitura da etapa: "+game.roomTitle+" · "+game.stageTitle:"Lendo o conteúdo selecionado ou principal da página."});
+    await speak(text.slice(0,6000),id);
+  }
+  const actionRef=useRef<(action:"talk"|"read"|"explain"|"stop",c:GameContext)=>void>(()=>{});
+  actionRef.current=(action,c)=>{
+    if(c.route!==pathRef.current)return;
+    if(action==="stop"){cancel();return;}
+    if(isPaused())return;
+    if(action==="talk")talk();
+    if(action==="read")void read(c);
+    if(action==="explain"){cancel();show(true);void send("Explique a etapa atual do jogo e sua metáfora com um exemplo fictício, sem revelar a resposta do desafio.",c);}
+  };
+  useLayoutEffect(()=>onGameAction((a,c)=>actionRef.current(a,c)),[]);
+  const contextKey=JSON.stringify(ctx);
+  const lastKey=useRef(contextKey+"|"+location.pathname+"|"+bridge.paused);
+  useLayoutEffect(()=>{
+    const key=contextKey+"|"+location.pathname+"|"+bridge.paused;
+    if(lastKey.current!==key){lastKey.current=key;cancel();setDraft("");}
+  },[contextKey,location.pathname,bridge.paused]);
+  const cleanup=useRef(cancel);cleanup.current=cancel;
+  useEffect(()=>{
+    const hidden=()=>{if(document.hidden)cleanup.current()};
+    document.addEventListener("visibilitychange",hidden);
+    return ()=>{document.removeEventListener("visibilitychange",hidden);cleanup.current()};
+  },[]);
+  useEffect(()=>{
+    let identity:string|null|undefined;
+    const {data:{subscription}}=supabase.auth.onAuthStateChange((_event,session)=>{
+      const next=session?.user.id??null;
+      if(identity!==undefined&&identity!==next){cleanup.current();messagesRef.current=[];setMessages([]);setDraft("");}
+      identity=next;
+    });
+    return ()=>subscription.unsubscribe();
+  },[]);
+  useEffect(()=>{tail.current?.scrollIntoView({block:"nearest"});},[messages,open]);
+  const blocked=Boolean(ctx&&bridge.paused);
+  return <>
+    {open&&<div data-jarvis-panel className="fixed bottom-40 right-4 z-[90] flex max-h-[70vh] w-[min(92vw,380px)] flex-col overflow-hidden rounded-2xl border border-primary/25 bg-background/95 text-foreground shadow-2xl backdrop-blur" role="dialog" aria-label="Conversa com o Doutor Poesia" onKeyDown={e=>{if(e.key==="Escape"){e.preventDefault();close();}e.stopPropagation();}}>
+      <div className="flex items-center justify-between border-b border-primary/15 bg-primary/5 px-4 py-3">
+        <div className="flex items-center gap-2"><img src="/imagens/doutor-poesia-personagem.webp" alt="" className="h-10 w-10 rounded-full object-cover object-top ring-2 ring-amber-400/60"/><div><strong className="text-sm">Doutor Poesia</strong><p className="text-xs" role="status">{blocked?"Jogo pausado":STATUS[status]}</p></div></div>
+        <button type="button" aria-label="Fechar o Doutor Poesia" className="rounded-full p-2" onClick={close}><X className="h-5 w-5"/></button>
+      </div>
+      {ctx&&<p className="border-b border-primary/15 px-4 py-2 text-xs">{ctx.roomTitle} · {ctx.stageTitle}</p>}
+      <div className="min-h-16 flex-1 space-y-3 overflow-y-auto p-4" aria-live="polite">
+        {messages.length===0&&<p className="text-sm">{ctx?"Estou aqui para conversar sobre esta etapa. Você pode escrever, ouvir ou ativar o microfone.":"Olá! Sou o Doutor Poesia. Como posso ajudar?"}</p>}
+        {messages.map((m,i)=><div key={i} className={m.role==="user"?"ml-auto max-w-[85%] rounded-2xl border border-primary/20 bg-primary/10 p-3":"mr-auto max-w-[95%] rounded-2xl border border-border bg-card p-3"}><p className="whitespace-pre-wrap break-words text-sm">{m.text}</p></div>)}<div ref={tail}/>
+      </div>
+      {!ctx&&<div className="flex flex-wrap gap-2 border-t border-primary/15 px-3 pt-3">{["Quero viver o PADH","Quero estudar a formação","Quero ver a ciência","Tenho uma dúvida"].map(label=><button key={label} type="button" disabled={status==="thinking"} onClick={()=>void send(label)} className="rounded-full border border-amber-400/50 px-3 py-1.5 text-xs">{label}</button>)}</div>}
+      <div className="flex flex-wrap items-center gap-2 border-t border-primary/15 px-3 pt-2">
+        {retry&&<button type="button" className="flex items-center gap-1 rounded border p-2 text-xs" onClick={()=>retryRef.current?.()}><Play size={16}/> Reproduzir voz</button>}
+        {(status!=="idle"||live)&&<button type="button" className="flex items-center gap-1 rounded border p-2 text-xs" onClick={cancel}><Square size={14}/> Parar voz e microfone</button>}
+        {live&&<small>Conversa ao vivo ativa</small>}
+      </div>
+      <form className="flex items-center gap-2 p-3" onSubmit={e=>{e.preventDefault();void send(draft);}}>
+        <button type="button" disabled={blocked} aria-label={ctx?"Ouvir esta etapa em voz natural":"Ouvir esta página em voz natural"} className="rounded-full border border-primary/25 p-2" onClick={()=>void read()}><Volume2 size={20}/></button>
+        <button type="button" disabled={blocked} aria-pressed={live} aria-label="Ativar conversa por microfone" className="rounded-full border border-primary/25 p-2" onClick={live&&status==="listening"?cancel:talk}><Mic size={20}/></button>
+        <input disabled={blocked} value={draft} onChange={e=>setDraft(e.target.value)} placeholder="Ou escreva aqui…" aria-label="Mensagem ao Doutor Poesia" maxLength={4000} className="min-w-0 flex-1 rounded-full border border-border bg-background px-3 py-2 text-sm"/>
+        <button type="submit" disabled={blocked||status==="thinking"||!draft.trim()} aria-label="Enviar" className="rounded-full bg-primary p-2 text-primary-foreground disabled:opacity-40"><Send size={20}/></button>
+      </form>
+      <p className="px-3 pb-3 text-xs text-muted-foreground">Compartilhe apenas o que desejar enviar ao assistente. Experiência educativa, sem diagnóstico ou promessa de cura.</p>
+    </div>}
+    {!ctx&&<button type="button" aria-label={open?"Fechar o Doutor Poesia":"Abrir o Doutor Poesia e conversar"} aria-expanded={open} onClick={()=>open?close():talk()} className="fixed bottom-28 right-4 z-[90] flex items-center gap-2 rounded-full border border-amber-400/50 bg-[#170D2B]/95 py-2.5 pl-3 pr-4 text-amber-300 shadow-2xl backdrop-blur transition hover:scale-105"><img src="/imagens/doutor-poesia-personagem.webp" alt="" className="h-9 w-9 rounded-full object-cover object-top ring-2 ring-amber-400/70"/><span className="text-sm font-bold tracking-wide">Doutor Poesia</span></button>}
+  </>;
 };
-
 export default JarvisFloatingButton;

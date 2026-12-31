@@ -1,3 +1,4 @@
+import GameJarvisControls from "../components/jarvis/GameJarvisControls";
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import { Link } from "react-router-dom";
 import { PRISONS, DIMENSIONS, PRISON_SOURCE, getPrison, type PrisonId } from "../games/prisao-interior/content";
@@ -136,6 +137,16 @@ export default function PrisaoInteriorGame(){
   const classButton="pi-button";
   const nearbyPrison=nearby?getPrison(nearby.id):null;
   const currentRound=current?.rounds[round];
+  // Explicitly select only public, currently visible stage content.
+  // Never include writing, answers, hidden feedback, progress or account data.
+  const jarvisText = !current ? "As câmaras representam situações simbólicas. Você pode explorá-las em qualquer ordem, refazer atividades ou sair quando desejar." :
+    phase === "dialogue" ? [current.person, current.objective, current.scene, current.verse].join("\n") :
+    phase === "clues" ? ["Revele os fragmentos para conhecer informações para a próxima decisão.", ...collected.map(i=>current.clues[i])].join("\n") :
+    phase === "challenge" && currentRound ? [currentRound.prompt, ...currentRound.options.map(o=>o.text)].join("\n") :
+    phase === "reflect" ? current.reflection :
+    phase === "practice" ? current.practice :
+    "Esta chave marca a conclusão da atividade.";
+
   return <main className="pi-game">
     <div className="pi-container">
       <nav className="pi-top" aria-label="Navegação da sala">
@@ -183,6 +194,7 @@ export default function PrisaoInteriorGame(){
         </aside>
       </div>
 
+      <GameJarvisControls paused={paused} context={{game:"prisao-interior",route:"/padh-games/prisao-interior",roomId:current?.id??"hall",roomTitle:current?.title??"Salão das sete prisões",stage:phase,stageTitle:STEPS[phase],text:jarvisText}}/>
       <section ref={panel} className="pi-experience" aria-label="Experiência" style={{"--pi-accent":current?.color??"#f4d26f"} as React.CSSProperties}>
         {phase==="explore"&&<>
           <div className="pi-message"><p className="pi-eyebrow">Doutor Poesia</p><h2>O caminho começa pela observação.</h2>
