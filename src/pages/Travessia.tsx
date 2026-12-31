@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "react-router-dom";
 import PageLayout from "@/components/layout/PageLayout";
 import { Button } from "@/components/ui/button";
@@ -30,6 +31,15 @@ const FASES = [
 const Travessia: React.FC = () => {
   const [fase, setFase] = useState(0);
   const [versos, setVersos] = useState<string[]>([]);
+  const [respirando, setRespirando] = useState(false);
+  const [segundos, setSegundos] = useState(0);
+  useEffect(() => {
+    if (!respirando) return;
+    setSegundos(0);
+    const t = setInterval(() => setSegundos((v) => v + 1), 1000);
+    const fim = setTimeout(() => { setRespirando(false); setFase((f) => f + 1); }, 8000);
+    return () => { clearInterval(t); clearTimeout(fim); };
+  }, [respirando]);
   const fim = fase >= FASES.length;
   return (
     <PageLayout seo={{ title: "A Travessia — jogo que ajuda | PADH", description: "Cinco símbolos, cinco escolhas, um poema seu no fim. Leitura simbólica da PCH.", path: "/travessia" }} currentPage="Travessia">
@@ -39,20 +49,31 @@ const Travessia: React.FC = () => {
           <h1 className="text-4xl font-heading font-bold">A Travessia</h1>
           <p className="text-muted-foreground">Cinco símbolos, cinco escolhas. No fim, o poema é seu. Sem pontos, sem pressa — você pode sair quando quiser.</p>
         </div>
-        {!fim ? (
+        <div className="h-2 rounded-full bg-primary/15 overflow-hidden"><motion.div className="h-full bg-primary" animate={{ width: `${(fase / FASES.length) * 100}%` }} transition={{ duration: 0.6 }} /></div>
+        {respirando ? (
+          <Card className="border-primary/20"><CardContent className="p-10 flex flex-col items-center gap-6">
+            <motion.div className="w-36 h-36 rounded-full bg-primary/25 border-2 border-primary flex items-center justify-center font-heading text-lg"
+              animate={{ scale: [1, 1.35, 1] }} transition={{ duration: 8, ease: "easeInOut" }}>
+              {segundos < 4 ? "Inspira" : "Solta"}
+            </motion.div>
+            <p className="text-muted-foreground text-center">Respira com o círculo. O verso já está guardado.</p>
+          </CardContent></Card>
+        ) : !fim ? (
+          <AnimatePresence mode="wait"><motion.div key={fase} initial={{ opacity: 0, x: 60 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -60 }} transition={{ duration: 0.45 }}>
           <Card className="border-primary/20 overflow-hidden">
-            <img src={FASES[fase].imagem} alt={FASES[fase].simbolo} className="w-full h-64 object-cover" loading="lazy" />
+            <motion.img src={FASES[fase].imagem} alt={FASES[fase].simbolo} className="w-full h-64 object-cover" loading="lazy" initial={{ scale: 1.12 }} animate={{ scale: 1 }} transition={{ duration: 2.5 }} />
             <CardContent className="p-6 space-y-5">
               <p className="text-sm text-muted-foreground">Fase {fase + 1} de {FASES.length} · {FASES[fase].simbolo}</p>
               <h2 className="text-2xl font-heading font-semibold">{FASES[fase].pergunta}</h2>
               <div className="grid gap-3">
                 {FASES[fase].opcoes.map(([rotulo, verso]) => (
                   <Button key={rotulo} variant="outline" className="justify-start h-auto py-4 text-left whitespace-normal"
-                    onClick={() => { setVersos([...versos, verso]); setFase(fase + 1); }}>{rotulo}</Button>
+                    onClick={() => { setVersos([...versos, verso]); setRespirando(true); }}>{rotulo}</Button>
                 ))}
               </div>
             </CardContent>
           </Card>
+          </motion.div></AnimatePresence>
         ) : (
           <Card className="border-primary/30">
             <CardContent className="p-8 space-y-6 text-center">
