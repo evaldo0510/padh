@@ -1,6 +1,6 @@
 // Gerado por scripts/gerar-base-jarvis.mjs — não editar à mão.
 export const KNOWLEDGE_AUTO = {
-  "geradoEm": "2026-12-22T16:37:49.150Z",
+  "geradoEm": "2026-12-31T16:12:39.211Z",
   "navegacao": [
     "Início",
     "Meu painel",
