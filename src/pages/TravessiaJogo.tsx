@@ -14,6 +14,7 @@ const FASES = [
 const TravessiaJogo: React.FC = () => {
   const [x, setX] = useState(4);
   const [dir, setDir] = useState(0);
+  const [quadro, setQuadro] = useState(2);
   const [versos, setVersos] = useState<string[]>([]);
   const [escolhendo, setEscolhendo] = useState<number | null>(null);
   const raf = useRef<number>();
@@ -32,6 +33,11 @@ const TravessiaJogo: React.FC = () => {
     if (i < 5 && x > i * 20 + 13 && versos.length === i && escolhendo === null) { setEscolhendo(i); setDir(0); }
   }, [x, versos, escolhendo]);
 
+  useEffect(() => {
+    if (!dir) { setQuadro(2); return; }
+    const t = setInterval(() => setQuadro((q) => q % 4 + 1), 160);
+    return () => clearInterval(t);
+  }, [dir]);
   useEffect(() => {
     const down = (e: KeyboardEvent) => { if (e.key === "ArrowRight" || e.key === "d") setDir(1); if (e.key === "ArrowLeft" || e.key === "a") setDir(-1); };
     const up = () => setDir(0);
@@ -54,8 +60,8 @@ const TravessiaJogo: React.FC = () => {
           {FASES.map((_, i) => versos.length <= i && (
             <div key={i} className="absolute bottom-[30%] text-3xl text-amber-300 animate-bounce" style={{ left: `${i * 20 + 13}%` }}>✦</div>
           ))}
-          <img src="/imagens/doutor-poesia-3d.png" alt="Doutor Poesia 3D andando"
-            className={`absolute bottom-[6%] w-28 md:w-36 drop-shadow-2xl ${dir ? "animate-bounce" : ""}`}
+          <img src={`/imagens/doutor-andando-${quadro}.png`} alt="Doutor Poesia 3D andando"
+            className="absolute bottom-[6%] w-28 md:w-36 drop-shadow-2xl"
             style={{ left: `${x}%`, transform: `translateX(-50%) scaleX(${dir < 0 ? -1 : 1})` }} />
           <div className="absolute top-3 left-3 right-3 h-2 rounded-full bg-white/20 overflow-hidden">
             <div className="h-full bg-amber-300 transition-all" style={{ width: `${x}%` }} />
