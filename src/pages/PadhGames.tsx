@@ -1,3 +1,5 @@
+import {JourneyScope,JourneyStatus} from "../games/journey/JourneyStatus";
+import {useJourney} from "../games/journey/useJourney";
 import {createDoutorRig} from "../games/avatar/doutorRig";
 import {createArtifact,createPortalSurround,type ArtId} from "../games/visual/artFactory";
 import {compactScene,fitArtRenderer,installWorldArt,disposeArtScene,markArtFrame,artStatsEnabled} from "../games/visual/worldArt";
@@ -135,17 +137,17 @@ function rotulo(texto: string, cor: string) {
   return sp;
 }
 
-export default function PadhGames() {
+export default function PadhGames(){return <JourneyScope Room={LaboratorioRoom}/>;}
+function LaboratorioRoom({userId}:{userId:string|null}) {
   const mountRef = useRef<HTMLDivElement>(null);
   const joyRef = useRef({ x: 0, y: 0, ativo: false });
   const [etapa, setEtapa] = useState<Etapa>("explorar");
   const [perto, setPerto] = useState<string | null>(null);
   const [rodada, setRodada] = useState(0);
   const [reflexao, setReflexao] = useState("");
-  const [concluidas, setConcluidas] = useState<string[]>(() => {
-    try { return JSON.parse(localStorage.getItem("padh-games-concluidas") || (localStorage.getItem("padh-games-atencao") === "1" ? '["atencao"]' : "[]")); }
-    catch { return []; }
-  });
+  const journey=useJourney("laboratorio",userId);
+  const concluidas:string[]=journey.completed;
+  const proximo=PORTAIS.find(p=>!concluidas.includes(p.id));
   const [dimensao, setDimensao] = useState("atencao");
   const etapaRef=useRef(etapa),dimensaoRef=useRef(dimensao);
   etapaRef.current=etapa;dimensaoRef.current=dimensao;
@@ -381,10 +383,9 @@ export default function PadhGames() {
   };
 
   const concluir = () => {
-    const novas = Array.from(new Set([...concluidas, dimensao]));
-    localStorage.setItem("padh-games-concluidas", JSON.stringify(novas));
-    if (reflexao.trim()) localStorage.setItem(`padh-games-reflexao-${dimensao}`, reflexao.trim());
-    setConcluidas(novas);
+    journey.complete(dimensao);
+    // A reflexão é voluntária e permanece somente em memória nesta etapa.
+    setReflexao("");
     setEtapa("fim");
   };
 
@@ -415,6 +416,8 @@ export default function PadhGames() {
           No celular, use o círculo de movimento. Aproxime-se de um portal para entrar.
         </p>
         <p className="mt-2 text-sm text-[#f2c14e]">Mapa Cerebral: {concluidas.length} de 5 dimensões acesas {concluidas.length > 0 && "✦".repeat(concluidas.length)}</p>
+        <JourneyStatus {...journey}/>
+        {etapa==="explorar"&&proximo&&<button type="button" onClick={()=>{setDimensao(proximo.id);setReflexao("");setEtapa("dialogo");}} className="mb-2 rounded-full border border-[#f2c14e] px-4 py-2 text-sm text-[#f2c14e]">Continuar: {proximo.nome}</button>}
         {erro && <p className="mt-3 rounded-lg bg-red-900/40 p-3 text-sm">{erro}</p>}
 
         <div className="relative mt-4 overflow-hidden rounded-2xl border border-[#6b4fae]/50">
@@ -481,11 +484,11 @@ export default function PadhGames() {
               value={reflexao}
               onChange={(e) => setReflexao(e.target.value)}
               rows={3}
-              placeholder="Escreva sem pressa. Fica guardado neste aparelho."
+              placeholder="Se quiser, escreva. O texto não será salvo."
               className="mt-3 w-full rounded-xl border border-[#6b4fae]/60 bg-[#120826] p-3 text-sm outline-none focus:border-[#f2c14e]"
             />
             <button onClick={() => setEtapa("pratica")} className="mt-4 rounded-full bg-[#f2c14e] px-5 py-2 font-semibold text-[#241243]">
-              Guardar e seguir
+              Seguir
             </button>
           </section>
         )}
@@ -552,7 +555,7 @@ export default function PadhGames() {
         </section>
 
         <p className="mt-6 text-xs text-[#8f7fc0]">
-          Experiência de reflexão e aprendizagem da PCH — Poesia Cognitiva Hipnótica.
+          Experiência de reflexão e aprendizagem da PCH — Poesia Cognitiva Hipnótica. A jornada registra apenas atividades concluídas. Não salva reflexões novas nem conversas. Registros locais antigos de escrita não são importados para a conta.
           Não é diagnóstico, não promete cura e não substitui acompanhamento profissional.
         </p>
       </div>
