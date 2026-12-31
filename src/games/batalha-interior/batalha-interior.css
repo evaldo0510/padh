@@ -1,0 +1,105 @@
+/* Escopo exclusivo da sala. Não altera o tema, componentes ou layout globais do PADH. */
+.bi-game{--bi-accent:#f0cf78;--bi-text:#f6efe6;--bi-muted:#becfe0;--bi-border:#4d6883;min-height:100svh;background:#0e192b;color:var(--bi-text);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.55;padding:18px 16px 38px}
+.bi-game *{box-sizing:border-box}
+.bi-game h1,.bi-game h2,.bi-game h3,.bi-game p,.bi-game blockquote{margin:0}
+.bi-game h1,.bi-game h2{font-family:Georgia,"Times New Roman",serif;font-weight:500;line-height:1.17}
+.bi-game h1{font-size:clamp(2rem,4vw,3.4rem);letter-spacing:-.035em}
+.bi-game h2{font-size:clamp(1.4rem,2.5vw,2rem)}
+.bi-game h3{font-size:1.15rem;line-height:1.4}
+.bi-game p{color:var(--bi-muted)}
+.bi-game a{color:inherit;text-decoration:none}
+.bi-game button,.bi-game a,.bi-game summary{font:inherit}
+.bi-game button{cursor:pointer}
+.bi-game button:disabled{cursor:not-allowed;opacity:.55}
+.bi-game :where(button,a,summary,textarea):focus-visible{outline:3px solid #f0cf78;outline-offset:3px}
+.bi-game .bi-container{max-width:1180px;margin:0 auto}
+.bi-game .bi-top,.bi-game .bi-tools,.bi-game .bi-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.bi-game .bi-top{justify-content:space-between;margin-bottom:24px}
+.bi-game .bi-back{color:#f1d18a;font-size:.9rem;display:inline-flex;align-items:center;min-height:44px}
+.bi-game .bi-header{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:24px}
+.bi-game .bi-header p{max-width:650px;margin-top:8px}
+.bi-game .bi-eyebrow{font-size:.72rem;color:var(--bi-accent);font-weight:700;text-transform:uppercase;letter-spacing:.13em}
+.bi-game .bi-header h1{margin-top:4px}
+.bi-game .bi-progress{min-width:220px;border:1px solid #415b75;border-radius:16px;background:#16273d;padding:13px 17px;display:grid;gap:4px;flex-shrink:0}
+.bi-game .bi-progress strong{font-size:2rem;line-height:1.2;color:#f0cf78;font-variant-numeric:tabular-nums}
+.bi-game .bi-progress strong span{font-size:1.1rem;color:#9db1c8}
+.bi-game .bi-progress>span{font-size:.78rem;color:var(--bi-muted)}
+.bi-game .bi-segments{display:flex;gap:5px;margin-top:5px}
+.bi-game .bi-segments i{height:5px;flex:1;background:#2f465d;border-radius:4px}
+.bi-game .bi-main-grid{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:16px}
+.bi-game .bi-world{position:relative;isolation:isolate;border:1px solid #4d6883;border-radius:20px;overflow:hidden;background:#09172a;min-width:0}
+.bi-game .bi-canvas{height:clamp(340px,53vh,620px);width:100%;overflow:hidden;touch-action:none}
+.bi-game .bi-canvas canvas{display:block;width:100%;height:100%}
+.bi-game .bi-world-top{display:flex;position:absolute;top:12px;left:12px;right:12px;gap:8px;justify-content:space-between;z-index:2;font-size:.75rem;color:#efdfa9;pointer-events:none}
+.bi-game .bi-world-top span,.bi-game .bi-controls-hint{background:#102133e6;border:1px solid #47627c;border-radius:20px;padding:6px 11px}
+.bi-game .bi-controls-hint{position:absolute;left:14px;bottom:14px;color:#d2e0ed;font-size:.75rem;pointer-events:none}
+.bi-game .bi-near{position:absolute;bottom:16px;right:16px;max-width:55%;background:#f0cf78;color:#172b41;border:0;border-radius:13px;padding:11px 14px;font-weight:700;min-height:44px}
+.bi-game .bi-joystick{display:none;position:absolute;bottom:14px;left:14px;width:98px;height:98px;border-radius:50%;border:2px solid #91c8e9;background:#1b3b55b8;touch-action:none;place-items:center;z-index:3}
+.bi-game .bi-thumb{width:42px;height:42px;background:#a6d8f3;border-radius:50%;pointer-events:none}
+.bi-game .bi-unavailable,.bi-game .bi-pause{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;gap:15px;padding:24px;background:#102337ed;z-index:5}
+.bi-game .bi-unavailable{z-index:1;inset:46px 0 0;color:#eadbd5}
+.bi-game .bi-map,.bi-game .bi-experience{background:#182e45;border:1px solid #3c5670;border-radius:20px;padding:18px}
+.bi-game .bi-map h2{font-size:1.45rem}
+.bi-game .bi-map>p{font-size:.8rem;margin:8px 0 10px}
+.bi-game .bi-map ol{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.bi-game .bi-map-item{width:100%;display:grid;grid-template-columns:33px 1fr 16px;align-items:center;gap:9px;text-align:left;min-height:52px;border:1px solid #3d5870;background:#1d324a;border-radius:11px;padding:6px 9px;color:var(--bi-text)}
+.bi-game .bi-map-item:not(:disabled):hover,.bi-game .bi-map-item.is-active{border-color:var(--bi-accent);background:#264663}
+.bi-game .bi-map-item.is-active:disabled{opacity:1}
+.bi-game .bi-map-item strong,.bi-game .bi-map-item small{display:block}
+.bi-game .bi-map-item strong{font-size:.92rem}
+.bi-game .bi-map-item small{font-size:.7rem;color:#becfe0}
+.bi-game .bi-index,.bi-game .bi-indicator{color:var(--bi-accent)}
+.bi-game .bi-index{font-variant-numeric:tabular-nums;font-size:.85rem;text-align:center;font-weight:700}
+.bi-game .bi-caption{color:#a2b9ce!important;font-size:.72rem!important;margin-top:12px!important}
+.bi-game .bi-experience{margin-top:16px;padding:clamp(16px,3vw,28px)}
+.bi-game .bi-panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+.bi-game .bi-panel-head h2{margin-top:4px}
+.bi-game .bi-fieldset{border:0;min-width:0;margin:0;padding:0;display:grid;gap:14px}
+.bi-game .bi-fieldset:disabled{opacity:.65}
+.bi-game .bi-fieldset>button{justify-self:start}
+.bi-game .bi-dimensions{color:var(--bi-accent);font-size:.83rem}
+.bi-game .bi-objective{font-size:.9rem}
+.bi-game blockquote{white-space:pre-line;padding:18px 22px;border-left:3px solid var(--bi-accent);background:#1d324a;color:#fff0d8;font-family:Georgia,serif;font-size:clamp(1.05rem,2vw,1.3rem);border-radius:0 12px 12px 0}
+.bi-game .bi-button,.bi-game .bi-small{display:inline-flex;justify-content:center;align-items:center;min-height:44px;line-height:1.35;padding:10px 15px;border-radius:10px;font-weight:650;text-align:center}
+.bi-game .bi-button{background:#f0cf78;border:1px solid #f0cf78;color:#182e45}
+.bi-game .bi-button:not(:disabled):hover{background:#ffdf8d}
+.bi-game .bi-small{color:#f6e9d4;background:#21384f;border:1px solid #526f8a;font-size:.85rem}
+.bi-game .bi-small:not(:disabled):hover{border-color:#f0cf78}
+.bi-game .bi-clues{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.bi-game .bi-clue{background:#1d324a;border:1px solid #5f477d;border-radius:12px;padding:14px;min-height:110px;display:grid;gap:8px;align-content:start}
+.bi-game .bi-clue button{justify-self:start}
+.bi-game .bi-options{display:grid;gap:9px}
+.bi-game .bi-option{border:1px solid #526f8a;border-radius:11px;padding:13px 15px;min-height:48px;background:#1d324a;color:#f6efe6;text-align:left}
+.bi-game .bi-option:not(:disabled):hover,.bi-game .bi-option.is-selected{border-color:var(--bi-accent);background:#294763}
+.bi-game .bi-option.is-selected:disabled{opacity:1}
+.bi-game .bi-feedback{display:grid;gap:9px;border:1px solid #56718d;border-radius:12px;padding:16px;background:#21384f}
+.bi-game .bi-feedback p{color:#f6efe6}
+.bi-game .bi-feedback small{color:#becfe0}
+.bi-game .bi-feedback>div{display:flex;gap:8px;flex-wrap:wrap;margin-top:3px}
+.bi-game .bi-writing{display:grid;gap:8px;font-size:.85rem;color:#e6d6bf}
+.bi-game .bi-writing textarea{resize:vertical;min-height:110px;background:#0f1e30;border:1px solid #63809b;color:#fff;padding:12px;border-radius:10px;font:inherit;width:100%}
+.bi-game .bi-writing button{justify-self:start}
+.bi-game .bi-poetic-question{font-family:Georgia,serif;color:#fff0d8;font-size:1.28rem}
+.bi-game .bi-message{display:grid;gap:8px}
+.bi-game .bi-all-done{border:1px solid #aa854b;border-radius:15px;background:#243d53;padding:18px;margin-top:16px;display:grid;gap:10px}
+.bi-game .bi-all-done a{justify-self:start}
+.bi-game .bi-save{font-size:.9rem;color:#f0cf78}
+.bi-game .bi-footer{margin-top:20px;display:grid;gap:12px;font-size:.78rem;color:#becfe0}
+.bi-game .bi-footer p{margin-top:6px}
+.bi-game details summary{cursor:pointer;color:#e8d4a7}
+@media(pointer:coarse){.bi-game .bi-joystick{display:grid}.bi-game .bi-controls-hint{display:none}}
+@media(max-width:790px){.bi-game .bi-main-grid{grid-template-columns:1fr}.bi-game .bi-map ol{grid-template-columns:repeat(2,minmax(0,1fr))}.bi-game .bi-header{align-items:stretch;flex-direction:column;gap:12px}.bi-game .bi-progress{min-width:0}.bi-game .bi-canvas{height:clamp(330px,46vh,520px)}}
+@media(max-width:420px){.bi-game{padding:12px 10px 30px}.bi-game .bi-top{gap:6px;margin-bottom:15px}.bi-game .bi-map,.bi-game .bi-experience{padding:13px}.bi-game .bi-clues{grid-template-columns:1fr}.bi-game .bi-map-item{grid-template-columns:24px 1fr 12px;gap:5px;padding:6px}.bi-game .bi-map-item strong{font-size:.83rem}}
+@media(prefers-reduced-motion:reduce){.bi-game *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+/* O cenário acompanha a altura da coluna de mapa no desktop. */
+.bi-game .bi-world{display:flex;flex-direction:column}
+.bi-game .bi-canvas{flex:1 0 auto;min-height:clamp(340px,53vh,620px)}
+@media(max-width:790px){.bi-game .bi-canvas{min-height:330px}.bi-game .bi-joystick{display:grid}.bi-game .bi-controls-hint{display:none}}
+
+.bi-game .bi-map-note{margin-top:19px;border-top:1px solid #405a72;padding-top:15px;display:grid;gap:9px}.bi-game .bi-map-note p{font-size:.81rem}
+.bi-game .bi-orbs{display:flex;justify-content:center;gap:8px}.bi-game .bi-orbs i{width:26px;height:26px;background:#78c9fa;border-radius:50%;box-shadow:0 0 15px #78c9fa4d}.bi-game .bi-orbs i+i{background:#f1c575;box-shadow:0 0 15px #f1c5754d}
+.bi-game .bi-voices{display:grid;grid-template-columns:1fr 1fr;gap:12px}.bi-game .bi-voice{background:#1c3249;border:1px solid #5d88a6;border-radius:14px;padding:18px;display:grid;gap:10px;align-content:start}.bi-game .bi-voice.voice-1{border-color:#ab8b4d}.bi-game .bi-voice.voice-0 .bi-eyebrow{color:#8ed4fd}.bi-game .bi-voice.voice-1 .bi-eyebrow{color:#f6d689}.bi-game .bi-voice strong{display:block;color:#f6e9d4;font-size:.9rem;margin-top:8px}.bi-game .bi-voice button{justify-self:start}
+.bi-game .bi-card-text{font-family:Georgia,serif;font-size:1.28rem;line-height:1.45;color:#f6efe6;background:#213952;border:1px solid #627e98;padding:18px;border-radius:12px}
+.bi-game .bi-option strong,.bi-game .bi-option small{display:block}.bi-game .bi-option small{font-size:.82rem;color:#becfe0;margin-top:4px;line-height:1.4}.bi-game .bi-feedback strong{color:#f4d693}
+.bi-game .bi-bridge-progress{display:flex;gap:5px;max-width:400px}.bi-game .bi-bridge-progress i{flex:1;height:9px;border-radius:3px;background:var(--bi-accent)}
+@media(max-width:550px){.bi-game .bi-voices{grid-template-columns:1fr}}

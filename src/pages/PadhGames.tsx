@@ -1,3 +1,4 @@
+import GameJarvisControls from "../components/jarvis/GameJarvisControls";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import * as THREE from "three";
@@ -254,7 +255,7 @@ export default function PadhGames() {
     scene.add(sombra);
 
     const teclas = new Set<string>();
-    const kd = (e: KeyboardEvent) => teclas.add(e.key.toLowerCase());
+    const kd = (e: KeyboardEvent) => { if (e.target instanceof HTMLElement && e.target.closest("input,textarea,select,[contenteditable],[data-jarvis-panel],[data-jarvis-controls]")) return; teclas.add(e.key.toLowerCase()); };
     const ku = (e: KeyboardEvent) => teclas.delete(e.key.toLowerCase());
     window.addEventListener("keydown", kd);
     window.addEventListener("keyup", ku);
@@ -347,6 +348,12 @@ export default function PadhGames() {
 
   const conteudo = CONTEUDO[dimensao];
   const portalAtual = PORTAIS.find((p) => p.id === dimensao)!;
+  const stageNames: Record<Etapa,string> = {explorar:"Exploração",dialogo:"Diálogo",desafio:"Desafio",reflexao:"Reflexão",pratica:"Prática",fim:"Conclusão"};
+  const jarvisText = etapa === "explorar" ? "Ande pelo laboratório e aproxime-se de um portal para entrar." :
+    etapa === "dialogo" ? [portalAtual.pergunta,conteudo.dialogo,conteudo.frase].join("\n") :
+    etapa === "desafio" ? [conteudo.rodadas[rodada]?.pergunta,...(conteudo.rodadas[rodada]?.opcoes.map(o=>o.texto)??[])].filter(Boolean).join("\n") :
+    etapa === "reflexao" ? conteudo.reflexao : etapa === "pratica" ? [conteudo.pratica,conteudo.frase].join("\n") : "A dimensão foi acesa no Mapa Cerebral.";
+
   const tocarOpcao = (opcao: { texto: string; certa?: boolean; retorno: string }) => {
     setRetorno(opcao.retorno);
     if (!opcao.certa) return;
@@ -418,6 +425,7 @@ export default function PadhGames() {
           </div>
         </div>
 
+        <GameJarvisControls context={{game:"laboratorio",route:"/padh-games",roomId:etapa==="explorar"?"hall":dimensao,roomTitle:etapa==="explorar"?"Laboratório Cerebral":portalAtual.nome,stage:etapa,stageTitle:stageNames[etapa],text:jarvisText}}/>
         {etapa === "dialogo" && (
           <section className="mt-4 rounded-2xl bg-[#1d0f3d] p-5">
             <p className="text-xs uppercase tracking-widest text-[#f2c14e]">Doutor Poesia</p>
@@ -507,6 +515,9 @@ export default function PadhGames() {
           <div className="rounded-2xl bg-[#1d0f3d] p-5">
             <p className="font-serif text-lg text-[#f2c14e]">Batalha Interior — O Conflito das Escolhas</p>
             <p className="mt-1 text-sm text-[#cfc4e8]">Pensamentos, desejos e receios em tensão: observar, compreender e escolher — sem derrotar partes de si.</p>
+            <Link to="/padh-games/batalha-interior" className="mt-3 inline-flex rounded-full bg-[#f2c14e] px-5 py-2 font-semibold text-[#241243]">
+              Explorar Batalha Interior →
+            </Link>
           </div>
         </section>
         <section className="mt-3 rounded-2xl bg-[#1d0f3d] p-5">
