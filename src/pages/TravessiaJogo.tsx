@@ -13,7 +13,7 @@ const FASES = [
 
 const TravessiaJogo: React.FC = () => {
   const [x, setX] = useState(4);
-  const [dir, setDir] = useState(0);
+  const [dir, setDir] = useState(1);
   const [quadro, setQuadro] = useState(2);
   const [versos, setVersos] = useState<string[]>([]);
   const [escolhendo, setEscolhendo] = useState<number | null>(null);
@@ -45,7 +45,7 @@ const TravessiaJogo: React.FC = () => {
     return () => { window.removeEventListener("keydown", down); window.removeEventListener("keyup", up); };
   }, []);
 
-  const escolher = (verso: string) => { setVersos([...versos, verso]); setEscolhendo(null); };
+  const escolher = (verso: string) => { setVersos([...versos, verso]); setEscolhendo(null); setDir(1); };
 
   return (
     <PageLayout seo={{ title: "A Travessia — jogo | PADH", description: "O Doutor Poesia conduz você andando pelo cenário. Colete versos e receba seu poema.", path: "/travessia-jogo" }} currentPage="Travessia">
@@ -85,10 +85,7 @@ const TravessiaJogo: React.FC = () => {
           </div>
         )}
         {!fim ? (
-          <div className="grid grid-cols-2 gap-3">
-            <Button className="h-16 text-lg touch-none" onPointerDown={() => setDir(-1)} onPointerUp={() => setDir(0)} onPointerLeave={() => setDir(0)}>← Voltar</Button>
-            <Button className="h-16 text-lg touch-none" onPointerDown={() => setDir(1)} onPointerUp={() => setDir(0)} onPointerLeave={() => setDir(0)}>Andar →</Button>
-          </div>
+          <Button className="w-full h-14 text-lg" variant="outline" onClick={() => setDir(dir ? 0 : 1)}>{dir ? "Pausar" : "Continuar andando"}</Button>
         ) : (
           <div className="space-y-4 text-center rounded-3xl border border-primary/30 bg-card/60 p-8">
             <p className="text-xs uppercase tracking-[0.3em] text-primary/80 font-bold">Seu poema da travessia</p>
