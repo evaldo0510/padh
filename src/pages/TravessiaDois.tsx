@@ -31,5 +31,5 @@ export default function TravessiaDois() {
   const navigate = useNavigate();
   return <Travessia speak={speak} save={save} initial={initial()} onExit={() => navigate("/padh-games")}
     assets={{ entrada: "/imagens/jornada-despertar.webp", porta: "/imagens/jornada-sombra.webp", silencio: "/imagens/mapa-cerebral.webp", espelho: "/imagens/diagnostico.webp", pedra: "/imagens/poema-funil.webp", batalha: "/imagens/encenacao-poetica.webp", poema: "/imagens/jornada-expansao.webp", viver: "/imagens/jornada-reprogramacao.webp" }}
-    character={<img src="/imagens/doutor-poesia-personagem.webp" alt="" style={{ maxHeight: "38vh", objectFit: "contain" }} />} />;
+    character={<img src="/imagens/doutor-poesia-personagem.webp" alt=""  />} />;
 }
