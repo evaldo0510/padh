@@ -40,6 +40,7 @@ const PadhGames = lazy(() => import("./pages/PadhGames"));
 const TravessiaDois = lazy(() => import("./pages/TravessiaDois"));
 const PrisaoInteriorGame = lazy(() => import("./pages/PrisaoInteriorGame"));
 const AutoimagemFase = lazy(() => import("./pages/AutoimagemFase"));
+const Despertar = lazy(() => import("./pages/Despertar"));
 const BatalhaInteriorGame = lazy(() => import("./pages/BatalhaInteriorGame"));
 const CursoPCH = lazy(() => import("./pages/CursoPCH"));
 const FerramentasIndex = lazy(
@@ -196,6 +197,7 @@ const AnimatedRoutes = () => {
             path="/padh-games/prisao-interior"
             element={<PrisaoInteriorGame />}
           />
+          <Route path="/padh-games/batalha-invisivel" element={<Despertar />} />
           <Route
             path="/padh-games/batalha-interior"
             element={<BatalhaInteriorGame />}

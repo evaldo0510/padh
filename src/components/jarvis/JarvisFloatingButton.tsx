@@ -26,6 +26,7 @@ function chunks(text: string): string[] {
 }
 const routes: Array<[RegExp,string,string]> = [
   [/laborat[oó]rio|mapa cerebral|padh games/,"/padh-games","o Laboratório Cerebral"],
+  [/batalha invisivel|o despertar/,"/padh-games/batalha-invisivel","O despertar"],
   [/batalha interior/,"/padh-games/batalha-interior","a Batalha Interior"],
   [/livro[- ]curso|livro do padh/,"/livro-curso","o Livro-Curso"],
   [/jornada/,"/jornada","a Jornada"], [/ferramenta/,"/ferramentas","as Ferramentas"],

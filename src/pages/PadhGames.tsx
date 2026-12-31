@@ -157,7 +157,7 @@ function LaboratorioRoom({userId}:{userId:string|null}) {
           <p className="mt-3 text-base text-[#e8e0f5]">Aqui você encontra seus pensamentos, emoções e sentimentos. O Doutor Poesia caminha com você — e está sempre à disposição quando precisar de um conselho.</p>
           <div className="mt-5 flex flex-col gap-3">
             <button onClick={()=>setEtapa("dialogo")} className="min-h-[58px] w-full animate-pulse rounded-full bg-[#c9a35d] text-lg font-bold text-[#170d28]">▶ Aventura guiada com o Doutor</button>
-            <Link to="/padh-games/batalha-interior" className="flex min-h-[58px] w-full items-center justify-center rounded-2xl border border-amber-200/50 bg-black/45 text-lg">⚔ Batalha Invisível</Link>
+            <Link to="/padh-games/batalha-invisivel" className="flex min-h-[58px] w-full items-center justify-center rounded-2xl border border-amber-200/50 bg-black/45 text-lg">Batalha Invisível · O despertar</Link>
             <Link to="/padh-games/prisao-autoimagem" className="flex min-h-[58px] w-full items-center justify-center rounded-2xl border border-amber-200/50 bg-black/45 text-lg">🪞 Explorar: Prisão da Autoimagem</Link>
             <Link to="/padh-games/travessia" className="flex min-h-[58px] w-full items-center justify-center rounded-2xl border border-amber-200/50 bg-black/45 text-lg">🚪 A Travessia</Link>
           </div></>}
