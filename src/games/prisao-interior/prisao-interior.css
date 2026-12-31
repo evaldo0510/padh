@@ -1,0 +1,97 @@
+/* Escopo exclusivo da sala. Não altera o tema, componentes ou layout globais do PADH. */
+.pi-game{--pi-accent:#f4d26f;--pi-text:#f6efe6;--pi-muted:#c7b9d7;--pi-border:#614c7c;min-height:100svh;background:#120a24;color:var(--pi-text);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.55;padding:18px 16px 38px}
+.pi-game *{box-sizing:border-box}
+.pi-game h1,.pi-game h2,.pi-game h3,.pi-game p,.pi-game blockquote{margin:0}
+.pi-game h1,.pi-game h2{font-family:Georgia,"Times New Roman",serif;font-weight:500;line-height:1.17}
+.pi-game h1{font-size:clamp(2rem,4vw,3.4rem);letter-spacing:-.035em}
+.pi-game h2{font-size:clamp(1.4rem,2.5vw,2rem)}
+.pi-game h3{font-size:1.15rem;line-height:1.4}
+.pi-game p{color:var(--pi-muted)}
+.pi-game a{color:inherit;text-decoration:none}
+.pi-game button,.pi-game a,.pi-game summary{font:inherit}
+.pi-game button{cursor:pointer}
+.pi-game button:disabled{cursor:not-allowed;opacity:.55}
+.pi-game :where(button,a,summary,textarea):focus-visible{outline:3px solid #f4d26f;outline-offset:3px}
+.pi-game .pi-container{max-width:1180px;margin:0 auto}
+.pi-game .pi-top,.pi-game .pi-tools,.pi-game .pi-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pi-game .pi-top{justify-content:space-between;margin-bottom:24px}
+.pi-game .pi-back{color:#f1d18a;font-size:.9rem;display:inline-flex;align-items:center;min-height:44px}
+.pi-game .pi-header{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:24px}
+.pi-game .pi-header p{max-width:650px;margin-top:8px}
+.pi-game .pi-eyebrow{font-size:.72rem;color:var(--pi-accent);font-weight:700;text-transform:uppercase;letter-spacing:.13em}
+.pi-game .pi-header h1{margin-top:4px}
+.pi-game .pi-progress{min-width:220px;border:1px solid #594471;border-radius:16px;background:#211432;padding:13px 17px;display:grid;gap:4px;flex-shrink:0}
+.pi-game .pi-progress strong{font-size:2rem;line-height:1.2;color:#f4d26f;font-variant-numeric:tabular-nums}
+.pi-game .pi-progress strong span{font-size:1.1rem;color:#ad9ebc}
+.pi-game .pi-progress>span{font-size:.78rem;color:var(--pi-muted)}
+.pi-game .pi-segments{display:flex;gap:5px;margin-top:5px}
+.pi-game .pi-segments i{height:5px;flex:1;background:#49365e;border-radius:4px}
+.pi-game .pi-main-grid{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:16px}
+.pi-game .pi-world{position:relative;isolation:isolate;border:1px solid #614c7c;border-radius:20px;overflow:hidden;background:#11091e;min-width:0}
+.pi-game .pi-canvas{height:clamp(340px,53vh,620px);width:100%;overflow:hidden;touch-action:none}
+.pi-game .pi-canvas canvas{display:block;width:100%;height:100%}
+.pi-game .pi-world-top{display:flex;position:absolute;top:12px;left:12px;right:12px;gap:8px;justify-content:space-between;z-index:2;font-size:.75rem;color:#efdfa9;pointer-events:none}
+.pi-game .pi-world-top span,.pi-game .pi-controls-hint{background:#170e2cd9;border:1px solid #5b457b;border-radius:20px;padding:6px 11px}
+.pi-game .pi-controls-hint{position:absolute;left:14px;bottom:14px;color:#d8c9e8;font-size:.75rem;pointer-events:none}
+.pi-game .pi-near{position:absolute;bottom:16px;right:16px;max-width:55%;background:#f4d26f;color:#251736;border:0;border-radius:13px;padding:11px 14px;font-weight:700;min-height:44px}
+.pi-game .pi-joystick{display:none;position:absolute;bottom:14px;left:14px;width:98px;height:98px;border-radius:50%;border:2px solid #aa91ce;background:#2b1b48b8;touch-action:none;place-items:center;z-index:3}
+.pi-game .pi-thumb{width:42px;height:42px;background:#c5a8e8;border-radius:50%;pointer-events:none}
+.pi-game .pi-unavailable,.pi-game .pi-pause{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;gap:15px;padding:24px;background:#190f2bed;z-index:5}
+.pi-game .pi-unavailable{z-index:1;inset:46px 0 0;color:#eadbd5}
+.pi-game .pi-map,.pi-game .pi-experience{background:#211435;border:1px solid #503967;border-radius:20px;padding:18px}
+.pi-game .pi-map h2{font-size:1.45rem}
+.pi-game .pi-map>p{font-size:.8rem;margin:8px 0 10px}
+.pi-game .pi-map ol{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.pi-game .pi-map-item{width:100%;display:grid;grid-template-columns:33px 1fr 16px;align-items:center;gap:9px;text-align:left;min-height:52px;border:1px solid #543d70;background:#2c1c42;border-radius:11px;padding:6px 9px;color:var(--pi-text)}
+.pi-game .pi-map-item:not(:disabled):hover,.pi-game .pi-map-item.is-active{border-color:var(--pi-accent);background:#39254f}
+.pi-game .pi-map-item.is-active:disabled{opacity:1}
+.pi-game .pi-map-item strong,.pi-game .pi-map-item small{display:block}
+.pi-game .pi-map-item strong{font-size:.92rem}
+.pi-game .pi-map-item small{font-size:.7rem;color:#c7b9d7}
+.pi-game .pi-index,.pi-game .pi-indicator{color:var(--pi-accent)}
+.pi-game .pi-index{font-variant-numeric:tabular-nums;font-size:.85rem;text-align:center;font-weight:700}
+.pi-game .pi-caption{color:#ad9ec0!important;font-size:.72rem!important;margin-top:12px!important}
+.pi-game .pi-experience{margin-top:16px;padding:clamp(16px,3vw,28px)}
+.pi-game .pi-panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+.pi-game .pi-panel-head h2{margin-top:4px}
+.pi-game .pi-fieldset{border:0;min-width:0;margin:0;padding:0;display:grid;gap:14px}
+.pi-game .pi-fieldset:disabled{opacity:.65}
+.pi-game .pi-fieldset>button{justify-self:start}
+.pi-game .pi-dimensions{color:var(--pi-accent);font-size:.83rem}
+.pi-game .pi-objective{font-size:.9rem}
+.pi-game blockquote{white-space:pre-line;padding:18px 22px;border-left:3px solid var(--pi-accent);background:#2c1b45;color:#fff0d8;font-family:Georgia,serif;font-size:clamp(1.05rem,2vw,1.3rem);border-radius:0 12px 12px 0}
+.pi-game .pi-button,.pi-game .pi-small{display:inline-flex;justify-content:center;align-items:center;min-height:44px;line-height:1.35;padding:10px 15px;border-radius:10px;font-weight:650;text-align:center}
+.pi-game .pi-button{background:#f4d26f;border:1px solid #f4d26f;color:#211435}
+.pi-game .pi-button:not(:disabled):hover{background:#ffdf8d}
+.pi-game .pi-small{color:#f6e9d4;background:#2a1b40;border:1px solid #6d5689;font-size:.85rem}
+.pi-game .pi-small:not(:disabled):hover{border-color:#f4d26f}
+.pi-game .pi-clues{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pi-game .pi-clue{background:#2c1b45;border:1px solid #5f477d;border-radius:12px;padding:14px;min-height:110px;display:grid;gap:8px;align-content:start}
+.pi-game .pi-clue button{justify-self:start}
+.pi-game .pi-options{display:grid;gap:9px}
+.pi-game .pi-option{border:1px solid #695085;border-radius:11px;padding:13px 15px;min-height:48px;background:#2c1b45;color:#f6efe6;text-align:left}
+.pi-game .pi-option:not(:disabled):hover,.pi-game .pi-option.is-selected{border-color:var(--pi-accent);background:#3c2854}
+.pi-game .pi-option.is-selected:disabled{opacity:1}
+.pi-game .pi-feedback{display:grid;gap:9px;border:1px solid #75608e;border-radius:12px;padding:16px;background:#2a1b40}
+.pi-game .pi-feedback p{color:#f6efe6}
+.pi-game .pi-feedback small{color:#c7b9d7}
+.pi-game .pi-feedback>div{display:flex;gap:8px;flex-wrap:wrap;margin-top:3px}
+.pi-game .pi-writing{display:grid;gap:8px;font-size:.85rem;color:#e6d6bf}
+.pi-game .pi-writing textarea{resize:vertical;min-height:110px;background:#150d29;border:1px solid #80659b;color:#fff;padding:12px;border-radius:10px;font:inherit;width:100%}
+.pi-game .pi-writing button{justify-self:start}
+.pi-game .pi-poetic-question{font-family:Georgia,serif;color:#fff0d8;font-size:1.28rem}
+.pi-game .pi-message{display:grid;gap:8px}
+.pi-game .pi-all-done{border:1px solid #aa854b;border-radius:15px;background:#39284d;padding:18px;margin-top:16px;display:grid;gap:10px}
+.pi-game .pi-all-done a{justify-self:start}
+.pi-game .pi-save{font-size:.9rem;color:#f4d26f}
+.pi-game .pi-footer{margin-top:20px;display:grid;gap:12px;font-size:.78rem;color:#c7b9d7}
+.pi-game .pi-footer p{margin-top:6px}
+.pi-game details summary{cursor:pointer;color:#e8d4a7}
+@media(pointer:coarse){.pi-game .pi-joystick{display:grid}.pi-game .pi-controls-hint{display:none}}
+@media(max-width:790px){.pi-game .pi-main-grid{grid-template-columns:1fr}.pi-game .pi-map ol{grid-template-columns:repeat(2,minmax(0,1fr))}.pi-game .pi-header{align-items:stretch;flex-direction:column;gap:12px}.pi-game .pi-progress{min-width:0}.pi-game .pi-canvas{height:clamp(330px,46vh,520px)}}
+@media(max-width:420px){.pi-game{padding:12px 10px 30px}.pi-game .pi-top{gap:6px;margin-bottom:15px}.pi-game .pi-map,.pi-game .pi-experience{padding:13px}.pi-game .pi-clues{grid-template-columns:1fr}.pi-game .pi-map-item{grid-template-columns:24px 1fr 12px;gap:5px;padding:6px}.pi-game .pi-map-item strong{font-size:.83rem}}
+@media(prefers-reduced-motion:reduce){.pi-game *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+/* O cenário acompanha a altura da coluna de mapa no desktop. */
+.pi-game .pi-world{display:flex;flex-direction:column}
+.pi-game .pi-canvas{flex:1 0 auto;min-height:clamp(340px,53vh,620px)}
+@media(max-width:790px){.pi-game .pi-canvas{min-height:330px}.pi-game .pi-joystick{display:grid}.pi-game .pi-controls-hint{display:none}}

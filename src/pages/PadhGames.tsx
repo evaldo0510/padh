@@ -499,7 +499,10 @@ export default function PadhGames() {
         <section className="mt-6 grid gap-3 sm:grid-cols-2">
           <div className="rounded-2xl bg-[#1d0f3d] p-5">
             <p className="font-serif text-lg text-[#f2c14e]">Prisão Interior — A Jornada da Liberdade</p>
-            <p className="mt-1 text-sm text-[#cfc4e8]">As sete prisões do livro como experiências de reconhecimento e saída consciente. Próxima sala do universo PADH Games.</p>
+            <p className="mt-1 text-sm text-[#cfc4e8]">Sete experiências simbólicas para explorar situações, interpretações e escolhas.</p>
+            <Link to="/padh-games/prisao-interior" className="mt-3 inline-flex rounded-full bg-[#f2c14e] px-5 py-2 font-semibold text-[#241243]">
+              Explorar Prisão Interior →
+            </Link>
           </div>
           <div className="rounded-2xl bg-[#1d0f3d] p-5">
             <p className="font-serif text-lg text-[#f2c14e]">Batalha Interior — O Conflito das Escolhas</p>
