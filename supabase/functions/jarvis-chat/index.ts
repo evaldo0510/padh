@@ -92,23 +92,26 @@ Deno.serve(async (req) => {
 
   const authHeader = req.headers.get("Authorization") ?? "";
   const token = authHeader.replace(/^Bearer\s+/i, "").trim();
-  if (!token) return json(401, { error: "unauthorized" });
 
   const admin = createClient(supabaseUrl, serviceRoleKey, {
     auth: { persistSession: false, autoRefreshToken: false },
   });
 
-  const { data: userData, error: userError } = await admin.auth.getUser(token);
-  const user = userData?.user;
-  if (userError || !user) return json(401, { error: "unauthorized" });
+  // Doutor Poesia livre para todos (Evaldo, 30/12/2026): token opcional.
+  let user: { id: string; email?: string } | null = null;
+  if (token) {
+    const { data: userData } = await admin.auth.getUser(token);
+    user = userData?.user ?? null;
+  }
+  const anonId = "anon:" + (req.headers.get("x-forwarded-for") ?? "sem-ip").split(",")[0].trim();
 
   // Acesso: admin (Evaldo) OU e-mail liberado por ele em jarvis_access.
   // PADH_ADMIN_EMAIL, se configurado, continua valendo para o admin.
-  const userEmail = (user.email ?? "").trim().toLowerCase();
+  const userEmail = (user?.email ?? "").trim().toLowerCase();
   const { data: roleRow } = await admin
     .from("user_roles")
     .select("role")
-    .eq("user_id", user.id)
+    .eq("user_id", user?.id ?? "")
     .eq("role", "admin")
     .maybeSingle();
   const isAdminUser = userEmail === "mentefelizterapias@gmail.com" || (Boolean(roleRow) && (!adminEmail || userEmail === adminEmail));
@@ -122,7 +125,7 @@ Deno.serve(async (req) => {
       .maybeSingle();
     isReleased = Boolean(accessRow);
   }
-  if (rateLimited(user.id)) return json(429, { error: "rate_limited" });
+  if (rateLimited(user?.id ?? anonId)) return json(429, { error: "rate_limited" });
 
   let body: unknown;
   try {
@@ -133,9 +136,7 @@ Deno.serve(async (req) => {
   const input = (body ?? {}) as Record<string, unknown>;
   // Conversa com o Jarvis segue fechada (admin/liberado). A leitura em voz
   // natural (tts) vale para qualquer pessoa logada: é o botão Ouvir do PADH.
-  if (input.action !== "tts" && !isAdminUser && !isReleased) {
-    return json(403, { error: "forbidden" });
-  }
+  // Conversa livre; memória pessoal só para quem está logado.
   // Voz natural (pedido de Evaldo: sem voz de robô). Mesma chave gratuita,
   // modelo de fala do Gemini; devolve WAV em base64 para o app tocar.
   if (input.action === "tts") {
@@ -217,13 +218,13 @@ Deno.serve(async (req) => {
   const { data: memoryRows } = await admin
     .from("jarvis_memory")
     .select("fact, created_at")
-    .eq("user_id", user.id)
+    .eq("user_id", user?.id ?? "")
     .order("created_at", { ascending: false })
     .limit(50);
   const memories = (memoryRows ?? []).map((row) => `- ${row.fact}`).join("\n");
 
   const learnMatch = message.match(/^jarvis,?\s*aprende isso[:\s-]*(.+)$/is);
-  if (learnMatch) {
+  if (learnMatch && user) {
     const fact = learnMatch[1].trim().slice(0, 1000);
     const { error: learnError } = await admin
       .from("jarvis_memory")
@@ -292,6 +293,7 @@ Deno.serve(async (req) => {
   const sources = [...sections.map((s) => s.id), ...artigosSections.map((s) => s.id), ...cienciaSections.map((s) => s.id), ...mazzaSections.map((s) => s.id), ...neuroSections.map((s) => s.id), ...leitorSections.map((s) => s.id)];
 
   const audit = async (status: string) => {
+    if (!user) return;
     const { error } = await admin.from("jarvis_audit_log").insert({
       user_id: user.id,
       command,
