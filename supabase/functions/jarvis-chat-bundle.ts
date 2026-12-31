@@ -140,10 +140,10 @@ const FULL_KNOWLEDGE: FullSection[] = [
   { id: "gpt-projetos", title: "Projetos do Evaldo", text: "# Projetos — base do GPT da Mente Feliz\n\n> Estado = evidência dentro do GPT (link/build/relato dele), **sem verificação ao vivo** nesta extração. **[E]** decisão dele · **[GPT]** rascunho/proposta · ⚠️ a confirmar. Nomes de terceiros/clientes omitidos (só papéis).\n\n## Padrão de construção\n\nDois núcleos: **PCH** (terapia, poesia, fé, educação) e **marcenaria** (SaaS, render, vendas). Fluxo típico: ideia no ChatGPT → comando/briefing → Lovable ou Google AI Studio/Gemini → GitHub → Vercel/Supabase. Ele cola relatórios de uma ferramenta no GPT pedindo comando para a outra. Autodiagnóstico recorrente [E]: facilidade de criar, dificuldade de constância/aprofundamento; muitos projetos simultâneos; pedido explícito de priorização desde nov/2025. **Dor central: monetização, foco e constância — não geração de ideias.**\n\n## Projetos principais\n\n### Cathedra Digital — no ar / evolução ativa (2026)\nPlataforma católica (Lovable, MCP próprio somente-leitura): Santos, Acervo, Coleções Temáticas, Nexus, Bíblia, Catecismo, glossário/SEO, dashboard admin em roadmap. Vídeos curtos 8–16s, tradição conectada à atualidade mantendo a verdade da Igreja. ⚠️ Narrativa comercial em aberto: ele pergunta \"qual a dor que o Cathedra resolve\" (jul–ago/2026) — produto à frente da narrativa.\n\n### Pura Graça — movimento vivo\nPoema → 40 dias de oração → site → Terço da Graça Interior diário + reuniões quinzenais presenciais. Decisão [E]: **não criar outro movimento; aprofundar o que já vive**, com documento fundador oficial (série de conversas nov/2026). Tese: conhecer Jesus ≠ caminhar ≠ intimidade.\n\n### PCH News — formato validado, monetização em aberto\nTelejornal com personagens, roteiros virais; ele atribui a viralização ao formato telejornal [E]. Coluna Pílula do Poeta com arte padrão e aviso de arte por IA; proposta comercial em andamento (set/2026). Regra dele: adaptar conteúdo de cliente só com o material enviado, esquecer versão anterior. Aqui PCH = linguagem de venda, não abordagem clínica.\n\n### PADH (+ Livro-Curso PCH) — publicado, em correção/validação\nPlataforma de treinamento com jornada do usuário (GitHub/Vercel): livro-curso, biblioteca, aula exclusiva, laboratório. Decisões: PADH = nome da plataforma, \"Curso PCH\" = título futuro; preservar conteúdo autoral e ressalvas científicas; educativo ≠ tratamento; **não declarar corrigido/testado sem evidência**; não mesclar/migrar sem validação; custo novo só com confirmação. Out/2026: erros de login/biblioteca geram pedido de agente corretor autônomo [E].\n\n### MarcenApp + IARA — protótipo avançado, pré-venda\nSaaS para marceneiros: chat IA IARA, render fotorrealista de rascunho/foto/voz, orçamento, plano de corte, materiais, contratos, agenda, diário de obra. Origem [E]: chatbot próprio porque terceiro cobrava mensalidade. Estado jul/2026: publicado em subdomínio Lovable, domínio próprio não conectado, render ainda não fiel ao rascunho (\"não está profissional\" [E]). Urgência declarada: validar e vender (set/2026).\n\n### MadePrimer — operação comercial ativa\nMarcenaria premium; ele no atendimento/estratégia. Reposicionamento premium sem trocar logo a princípio; planos Casa e Business; prospecção de arquitetos/designers com regra dele: **não inventar contatos nem afirmar parceria sem confirmação**, só contatos públicos com fonte. Retorno baixo relatado (26 mensagens, 2 retornos não positivos) → revisão de estratégia. Academia IA para vendedor-projetista (nov/2026); aula semanal de inteligência em marcenaria até dez/2026.\n\n### SentiPae — protótipo publicado, pré-lançamento\nPlataforma de atendimento emocional: IA + terapeuta humano, agendamento, diário emocional, jornada/gamificação. Segurança/LGPD como frente central. Modelo em discussão [E a validar]: trial, mensalidade, custo de IA sem investidor, planos para prefeituras, marketplace de ferramentas por etapas.\n\n### Voice Interior — protótipo duplicado\nApp PCH inclusivo (público geral, síndrome de Down, autismo e outras necessidades): conversa com a \"voz interior\" que encaminha a ajuda profissional — **IA não substitui terapeuta** [E]. Acessibilidade (frases rápidas, TTS/STT). Estado nov/2026: dois repos GitHub, fusão e publicação pedidas [E]. Duplicação é o problema.\n\n### Instituto Gaia / Gaia Acolher — parceria em fase inicial\nEle atua em site, identidade, comunicação e sistemas (gestão clínica a partir de planilhas de agenda multidisciplinar — dados de pacientes omitidos). Comunicação: não parecer clínica nem vender sessão; pilares dor/pertencimento/esperança, maternidade atípica.\n\n### Empório do Licuri — marca + marketplace em construção\nLinha longa (licuri desde 2023; Royal Licuri, Verde Sertão) virando ecossistema/marketplace onde outras empresas de licuri vendem, modelado no Mercado Livre. Sem evidência de operação/vendas no material. ⚠️ Alegações de saúde/suplemento são [GPT] — cautela regulatória.\n\n### Poetise Conecta — provavelmente pausado/absorvido\nRede social de poetas (2023), site existia em jun/2025; sem sinais depois → pausado ou absorvido por PCH/PADH/Pura Graça (inferência marcada).\n\n### Pronto-Socorro Emocional — antecessor reaproveitado\nTese de atendimento em crise com encaminhamento (2025–26), reaproveitada em SentiPae/Voice Interior/Gaia Acolher. Não tratar como produto separado ativo.\n\n### Agentes / Jarvis / Evaldo.OS — linha contínua, sem produto único\nAgentes especializados em série (PCH, MarcenApp, PCH News, estratégia digital, vendas, corretor PADH). Regras do agente PCH [E]: tom poético/terapêutico, evitar \"cura\", exercícios só quando solicitado. **Jarvis próprio** (out/2026): Windows + iPhone, híbrido local+nuvem, MVP pedido; preocupação explícita com **domínio total, segurança e limites de autonomia** [E]. Evaldo.OS/PCH Agent OS: reaproveitar open-source de agentes/skills no GitHub dele.\n\n### Menores / ideia / cliente\nEditora Alma Poética (agente editorial completo — ideia), Folheia (PDF→livro digital interativo), plataforma de Pílulas 365 dias, app infantil PCH, Creative Studio AI (⚠️ chave de API relatada exposta no client — só existência registrada), Nexo OS/HForge (gerador de sites/CRM com agentes open-source; gratuidade como critério), Vox (treino vocal), D'ESSENCE (perfumaria), Vizuhalizando (consultor de imagem IA) e projetos para terceiros (imobiliária, construtora, produto de beleza, site médico) com ele como prestador/estrategista. Ideias soltas (micro-SaaS, rifa, galinheiro) são brainstorm [GPT], não projetos.\n\n## Ferramentas que ele usa (evidência no export)\n\nConstrução: Lovable, Google AI Studio/Gemini, ChatGPT/GPTs/GEMs, Base44, GitHub, Vercel, Supabase, Firebase. Conteúdo: Google Veo, Canva, CapCut, Landbot, Z-API/WhatsApp Business, Instagram/Facebook/TikTok/YouTube, Drive, Notion (cogitado). Pagamento/comércio citados: Mercado Pago, Hotmart, Mercado Livre, WhatsApp catálogo/CRM. (Asaas/Cakto são de fase posterior.)\n\n## Linha do tempo resumida\n\n- **2023**: Poetise Conecta, licuri, Pura Graça (poema), vendas poéticas.\n- **2024**: *Prisão Interior*, PCH se estrutura (set).\n- **2025**: Pronto-Socorro Emocional, PADH/ferramentas (jun), agentes PCH, pílulas 365 dias, precificação, organização de projetos.\n- **2026-01/03**: MarcenApp/IARA, Voice Interior, Instituto Gaia.\n- **2026-04/06**: PADH plataforma, Empório marketplace, PCH News, SentiPae.\n- **2026-07/09**: Cathedra, MarcenApp publicado/refatoração, Gaia Acolher, Evaldo.OS, frustração de monetização.\n- **2026-10/11**: MadePrimer premium, Jarvis, PADH validação/segurança, Pura Graça documento fundador, Academia IA, Vox, Nexo OS.\n- **2026-12**: aula semanal de inteligência em marcenaria (última atualização do export).\n\n## Duplicações a resolver antes de automatizar\n\nVoice Interior (2 repos); Pronto-Socorro ≈ SentiPae ≈ Gaia Acolher; versões do MarcenApp; capítulos (1)–(13) do Pura Graça; vários agentes PCH. Prioridade pela fala dele: monetização + constância + poucos projetos, não nova plataforma.\n" },
 ];
 
-const STOP = new Set("jarvis qual como para uma com que dos das pelo pela sobre isso esse essa meu minha seu sua voce você".split(" "));
+const STOP_1 = new Set("jarvis qual como para uma com que dos das pelo pela sobre isso esse essa meu minha seu sua voce você".split(" "));
 function selectFullKnowledge(message: string, limit = 4): FullSection[] {
   const words = message.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
-    .split(/[^a-z0-9]+/).filter((w) => w.length > 3 && !STOP.has(w));
+    .split(/[^a-z0-9]+/).filter((w) => w.length > 3 && !STOP_1.has(w));
   const scored = FULL_KNOWLEDGE.map((section) => {
     const hay = (section.title + " " + section.text).toLowerCase()
       .normalize("NFD").replace(/[\u0300-\u036f]/g, "");
@@ -202,20 +202,20 @@ const ARTIGOS_PCH: ArtigoSection[] = [
   },
 ];
 
-const STOP = new Set("jarvis qual como para uma com que dos das pelo pela sobre isso esse essa meu minha seu sua voce você".split(" "));
+const STOP_2 = new Set("jarvis qual como para uma com que dos das pelo pela sobre isso esse essa meu minha seu sua voce você".split(" "));
 
-function norm(s: string): string {
+function norm_2(s: string): string {
   return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 }
 
 // Só entra no contexto quando a pergunta toca nos artigos/temas deles;
 // corpos idênticos (3 títulos, mesmo texto) entram uma vez só.
 function selectArtigosPch(message: string, limit = 2): ArtigoSection[] {
-  const words = norm(message).split(/[^a-z0-9%]+/).filter((w) => w.length > 3 && !STOP.has(w));
+  const words = norm_2(message).split(/[^a-z0-9%]+/).filter((w) => w.length > 3 && !STOP_2.has(w));
   if (!words.length) return [];
   const scored = ARTIGOS_PCH.map((section) => {
-    const title = norm(section.title + " " + section.tags.join(" "));
-    const hay = norm(section.text);
+    const title = norm_2(section.title + " " + section.tags.join(" "));
+    const hay = norm_2(section.text);
     let score = 0;
     for (const word of words) {
       if (title.includes(word)) score += 3;
@@ -300,19 +300,19 @@ const CIENCIA_PCH: CienciaSection[] = [
   },
 ];
 
-const STOP = new Set("jarvis qual como para uma com que dos das pelo pela sobre isso esse essa meu minha seu sua voce você".split(" "));
+const STOP_3 = new Set("jarvis qual como para uma com que dos das pelo pela sobre isso esse essa meu minha seu sua voce você".split(" "));
 
-function norm(s: string): string {
+function norm_3(s: string): string {
   return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 }
 
 // Só entra no contexto quando a pergunta toca em ciência/estudo/componente.
 function selectCienciaPch(message: string, limit = 2): CienciaSection[] {
-  const words = norm(message).split(/[^a-z0-9%]+/).filter((w) => w.length > 3 && !STOP.has(w));
+  const words = norm_3(message).split(/[^a-z0-9%]+/).filter((w) => w.length > 3 && !STOP_3.has(w));
   if (!words.length) return [];
   const scored = CIENCIA_PCH.map((section) => {
-    const title = norm(section.title + " " + section.tags.join(" "));
-    const hay = norm(section.text);
+    const title = norm_3(section.title + " " + section.tags.join(" "));
+    const hay = norm_3(section.text);
     let score = 0;
     for (const word of words) {
       if (title.includes(word)) score += 3;
@@ -389,18 +389,18 @@ const MAZZA: MazzaSection[] = [
   },
 ];
 
-const STOP = new Set("jarvis qual como para uma com que dos das pelo pela sobre isso esse essa meu minha seu sua voce você".split(" "));
+const STOP_4 = new Set("jarvis qual como para uma com que dos das pelo pela sobre isso esse essa meu minha seu sua voce você".split(" "));
 
-function norm(s: string): string {
+function norm_4(s: string): string {
   return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 }
 
 function selectMazza(message: string, limit = 2): MazzaSection[] {
-  const words = norm(message).split(/[^a-z0-9%]+/).filter((w) => w.length > 3 && !STOP.has(w));
+  const words = norm_4(message).split(/[^a-z0-9%]+/).filter((w) => w.length > 3 && !STOP_4.has(w));
   if (!words.length) return [];
   const scored = MAZZA.map((section) => {
-    const title = norm(section.title + " " + section.tags.join(" "));
-    const hay = norm(section.text);
+    const title = norm_4(section.title + " " + section.tags.join(" "));
+    const hay = norm_4(section.text);
     let score = 0;
     for (const word of words) {
       if (title.includes(word)) score += 3;
@@ -489,18 +489,18 @@ const NEURO_PCH: NeuroSection[] = [
   },
 ];
 
-const STOP = new Set("jarvis qual como para uma com que dos das pelo pela sobre isso esse essa meu minha seu sua voce você".split(" "));
+const STOP_5 = new Set("jarvis qual como para uma com que dos das pelo pela sobre isso esse essa meu minha seu sua voce você".split(" "));
 
-function norm(s: string): string {
+function norm_5(s: string): string {
   return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 }
 
 function selectNeuroPch(message: string, limit = 2): NeuroSection[] {
-  const words = norm(message).split(/[^a-z0-9%]+/).filter((w) => w.length > 3 && !STOP.has(w));
+  const words = norm_5(message).split(/[^a-z0-9%]+/).filter((w) => w.length > 3 && !STOP_5.has(w));
   if (!words.length) return [];
   const scored = NEURO_PCH.map((section) => {
-    const title = norm(section.title + " " + section.tags.join(" "));
-    const hay = norm(section.text);
+    const title = norm_5(section.title + " " + section.tags.join(" "));
+    const hay = norm_5(section.text);
     let score = 0;
     for (const word of words) {
       if (title.includes(word)) score += 3;
@@ -560,15 +560,15 @@ const LEITOR_POETICO: LeitorSection[] = [
   },
 ];
 
-const norm = (s: string) =>
+const norm_6 = (s: string) =>
   s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
 
 function selectLeitorPoetico(message: string, max = 2): LeitorSection[] {
-  const q = norm(message);
+  const q = norm_6(message);
   return LEITOR_POETICO.map((s) => ({
     s,
-    score: s.tags.reduce((acc, t) => acc + (q.includes(norm(t)) ? 2 : 0), 0) +
-      norm(s.title).split(/\W+/).filter((w) => w.length > 4 && q.includes(w)).length,
+    score: s.tags.reduce((acc, t) => acc + (q.includes(norm_6(t)) ? 2 : 0), 0) +
+      norm_6(s.title).split(/\W+/).filter((w) => w.length > 4 && q.includes(w)).length,
   }))
     .filter((x) => x.score > 0)
     .sort((a, b) => b.score - a.score)
