@@ -1,21 +1,22 @@
+import {JourneyScope,JourneyStatus} from "../games/journey/JourneyStatus";
+import {useJourney} from "../games/journey/useJourney";
 import GameJarvisControls from "../components/jarvis/GameJarvisControls";
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import { Link } from "react-router-dom";
 import { PRISONS, DIMENSIONS, PRISON_SOURCE, getPrison, type PrisonId } from "../games/prisao-interior/content";
 import { createWorld, type Nearby, type Vector, type WorldController, type WorldState } from "../games/prisao-interior/scene";
-import { completePrison, readProgress, writeProgress, type Progress } from "../games/prisao-interior/progress";
 import "../games/prisao-interior/prisao-interior.css";
 
 type ClueIndex = 0 | 1;
 type Phase = WorldState["phase"];
 const STEPS: Record<Phase,string> = {explore:"Exploração",dialogue:"Encontro",clues:"Investigação",challenge:"Decisão",reflect:"Reflexão",practice:"Prática",finish:"Conclusão"};
-function readInitialProgress():Progress {
-  try{return readProgress(window.localStorage)}catch{return {version:1,completed:[]}}
-}
 function initialMotion(){return typeof window!=="undefined"&&window.matchMedia("(prefers-reduced-motion: reduce)").matches}
 
-export default function PrisaoInteriorGame(){
-  const [progress,setProgress]=useState(readInitialProgress);
+export default function PrisaoInteriorGame(){return <JourneyScope Room={PrisaoRoom}/>;}
+function PrisaoRoom({userId}:{userId:string|null}){
+  const journey=useJourney("prisao-interior",userId);
+  const progress={completed:journey.completed};
+  const proximo=PRISONS.find(p=>!progress.completed.includes(p.id));
   const [phase,setPhase]=useState<Phase>("explore");
   const [active,setActive]=useState<PrisonId|null>(null);
   const [collected,setCollected]=useState<ClueIndex[]>([]);
@@ -25,7 +26,6 @@ export default function PrisaoInteriorGame(){
   const [reducedMotion,setReducedMotion]=useState(initialMotion);
   const [nearby,setNearby]=useState<Nearby>(null);
   const [error,setError]=useState("");
-  const [saveStatus,setSaveStatus]=useState("");
   const [writing,setWriting]=useState("");
   const [showWriting,setShowWriting]=useState(false);
   const [joy,setJoy]=useState<Vector>({x:0,y:0});
@@ -36,7 +36,6 @@ export default function PrisaoInteriorGame(){
   const joyPointer=useRef<number|null>(null);
   const state=useRef<WorldState>({phase,active,completed:progress.completed,collected,paused,reducedMotion});
   const interact=useRef<(value:NonNullable<Nearby>)=>void>(()=>{});
-  const progressRef=useRef(progress);
   const answeringRef=useRef(false);
   const titleRef=useRef<HTMLHeadingElement>(null);
 
@@ -52,7 +51,7 @@ export default function PrisaoInteriorGame(){
     if(state.current.phase!=="explore"||state.current.paused)return;
     if(travel)controller.current?.travelTo(id);
     setActive(id);setCollected([]);setRound(0);setAnswered(null);answeringRef.current=false;
-    setWriting("");setShowWriting(false);setSaveStatus("");setNearby(null);
+    setWriting("");setShowWriting(false);setNearby(null);
     state.current={...state.current,active:id,collected:[]};go("dialogue");
   }
   function collect(index:ClueIndex){
@@ -71,12 +70,8 @@ export default function PrisaoInteriorGame(){
   }
   function finish(){
     if(state.current.phase!=="practice"||!state.current.active)return;
-    const next=completePrison(progressRef.current,state.current.active);
-    progressRef.current=next;
-    setProgress(next);state.current={...state.current,completed:next.completed};
-    // Nenhum texto íntimo é persistido. Apenas IDs de experiências concluídas.
-    let ok=false;try{ok=writeProgress(window.localStorage,next)}catch{/* sessão em memória */}
-    setSaveStatus(ok?"Progresso salvo neste navegador.":"Progresso mantido nesta sessão; o navegador não permitiu salvá-lo.");
+    const next=journey.complete(state.current.active);
+    state.current={...state.current,completed:next};
     setWriting("");setShowWriting(false);go("finish");
   }
   useEffect(()=>{
@@ -165,6 +160,8 @@ export default function PrisaoInteriorGame(){
           <div className="pi-segments">{PRISONS.map(p=><i key={p.id} title={p.title} className={progress.completed.includes(p.id)?"is-lit":""} style={{background:progress.completed.includes(p.id)?p.color:undefined}}/>)}</div>
         </div>
       </header>
+      <JourneyStatus {...journey}/>
+      {phase==="explore"&&!paused&&proximo&&<button type="button" className="pi-button" onClick={()=>enter(proximo.id,true)}>Continuar: {proximo.title}</button>}
       <div className="pi-main-grid">
         <section className="pi-world" aria-label="Exploração do cenário">
           <div className="pi-world-top"><span>✦ {STEPS[phase]}</span><span>{current?.title??"Salão das sete prisões"}</span></div>
@@ -248,7 +245,7 @@ export default function PrisaoInteriorGame(){
             </>}
             {phase==="finish"&&<>
               <p>Você explorou {current.title}, reuniu informações, analisou respostas e conheceu uma prática. Esta chave marca a conclusão da atividade.</p>
-              <p role="status" className="pi-save">{saveStatus}</p>
+              <p role="status" className="pi-save">{journey.status==="local"?"Progresso salvo neste navegador.":journey.status==="synced"?"Atividade registrada na conta.":journey.status==="memory"?"Atividade concluída nesta sessão.":"Atividade concluída. Consulte o estado de sincronização acima."}</p>
               <div className="pi-actions"><button type="button" className={classButton} onClick={backToHall}>Explorar outra câmara</button><Link to="/padh-games" className="pi-small">Retornar ao laboratório</Link></div>
             </>}
           </fieldset>
@@ -257,7 +254,7 @@ export default function PrisaoInteriorGame(){
       <footer className="pi-footer">
         <details><summary>Origem dos conteúdos e privacidade</summary>
           <p>{PRISON_SOURCE} Nomes, personagens e símbolos foram mantidos. Diálogos, atividades e versos são adaptações propostas para o jogo, não transcrições nem citações atribuídas ao autor.</p>
-          <p>Somente o identificador das experiências concluídas é salvo no navegador. Não são salvas respostas, reflexões escritas nem informações clínicas. Em aparelhos compartilhados, o progresso local também é compartilhado.</p>
+          <p>Somente os identificadores das experiências concluídas são salvos. Com conta, o progresso é sincronizado privadamente; sem conta, permanece no navegador. Não são salvas respostas, reflexões escritas nem informações clínicas. Em aparelhos compartilhados, use a sua conta e saia ao terminar.</p>
         </details>
         <p>PADH — Poesia Aplicada ao Desenvolvimento Humano · PCH — Poesia Cognitiva Hipnótica. Experiência educativa e reflexiva; não oferece diagnóstico, não promete cura e não substitui acompanhamento profissional.</p>
       </footer>
