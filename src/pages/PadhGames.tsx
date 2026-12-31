@@ -1,3 +1,4 @@
+import {createDoutorRig} from "../games/avatar/doutorRig";
 import {createArtifact,createPortalSurround,type ArtId} from "../games/visual/artFactory";
 import {compactScene,fitArtRenderer,installWorldArt,disposeArtScene,markArtFrame,artStatsEnabled} from "../games/visual/worldArt";
 import GameJarvisControls from "../components/jarvis/GameJarvisControls";
@@ -146,6 +147,8 @@ export default function PadhGames() {
     catch { return []; }
   });
   const [dimensao, setDimensao] = useState("atencao");
+  const etapaRef=useRef(etapa),dimensaoRef=useRef(dimensao);
+  etapaRef.current=etapa;dimensaoRef.current=dimensao;
   const [retorno, setRetorno] = useState("");
   const [erro, setErro] = useState("");
 
@@ -249,10 +252,13 @@ export default function PadhGames() {
     const quadros = [1, 2, 3, 4].map((n) =>
       new THREE.TextureLoader().load(`/imagens/doutor-andando-${n}.png`)
     );
-    const doutor = new THREE.Sprite(new THREE.SpriteMaterial({ map: quadros[1], transparent: true }));
-    doutor.scale.set(1.5, 2.1, 1);
-    doutor.position.set(0, 1.05, 5.5);
-    scene.add(doutor);
+    // Root remains the existing movement/collision/camera coordinate. The
+    // official art is shown unchanged if GLB fails or ?avatar=2d is requested.
+    const doutor=new THREE.Group();doutor.position.set(0,0,5.5);scene.add(doutor);
+    const spriteDoutor=new THREE.Sprite(new THREE.SpriteMaterial({map:quadros[1],transparent:true,depthWrite:false}));
+    spriteDoutor.scale.set(1.5,2.1,1);spriteDoutor.position.y=1.05;doutor.add(spriteDoutor);
+    const rig=createDoutorRig(doutor,mount,"laboratorio"),rigTarget=new THREE.Vector3();
+    const reduceQuery=window.matchMedia("(prefers-reduced-motion: reduce)");
     const sombra = new THREE.Mesh(
       new THREE.CircleGeometry(0.55, 32),
       new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.4 })
@@ -304,13 +310,13 @@ export default function PadhGames() {
         if (tempoQuadro > 0.16) {
           tempoQuadro = 0;
           quadroAtual = (quadroAtual + 1) % 4;
-          (doutor.material as THREE.SpriteMaterial).map = quadros[quadroAtual];
+          spriteDoutor.material.map = quadros[quadroAtual];
         }
-        doutor.scale.x = mx < -0.1 ? -1.5 : 1.5;
+        spriteDoutor.scale.x = mx < -0.1 ? -1.5 : 1.5;
       } else {
-        (doutor.material as THREE.SpriteMaterial).map = quadros[1];
+        spriteDoutor.material.map = quadros[1];
       }
-      doutor.position.y = 1.05 + Math.sin(t * 2) * 0.03;
+      spriteDoutor.position.y = 1.05 + (reduceQuery.matches?0:Math.sin(t * 2) * 0.03);
       sombra.position.x = doutor.position.x;
       sombra.position.z = doutor.position.z;
 
@@ -334,6 +340,9 @@ export default function PadhGames() {
         if (d < 3.2) novoPerto = p.id;
       }
       if (novoPerto !== pertoAtual) { pertoAtual = novoPerto; setPerto(novoPerto); }
+      const phase=etapaRef.current,focus=portais.find(p=>p.id===(phase==="explorar"?novoPerto:dimensaoRef.current));
+      rig.frame({dt,x:mx,z:mz,moving:andando,paused:false,reducedMotion:reduceQuery.matches,phase,target:focus?focus.grupo.getWorldPosition(rigTarget):null,camera:camera.position});
+      spriteDoutor.visible=!rig.isReady();
 
       renderer.render(scene, camera);markArtFrame(renderer,mount,stats);
     };
@@ -344,7 +353,7 @@ export default function PadhGames() {
       window.removeEventListener("keydown", kd);
       window.removeEventListener("keyup", ku);
       window.removeEventListener("resize", resize);
-      releaseArt();disposeArtScene(scene);quadros.forEach(t=>t.dispose());
+      rig.dispose();releaseArt();disposeArtScene(scene);quadros.forEach(t=>t.dispose());
       renderer.dispose();
       renderer.domElement.remove();
     };

@@ -1,3 +1,4 @@
+import {createDoutorRig} from "../avatar/doutorRig";
 import {createArtifact,createPortalSurround} from "../visual/artFactory";
 import {compactScene,fitArtRenderer,installWorldArt,markArtFrame,artStatsEnabled} from "../visual/worldArt";
 import * as THREE from "three";
@@ -61,6 +62,7 @@ export function createWorld(host:HTMLElement,opts:Options):WorldController{
   });
   // Reuso dos assets da Parte 1; o GLB rigado terá um adaptador na Parte 4.
   const avatar=new THREE.Group();avatar.position.set(0,0,4.55);scene.add(avatar);
+  const rig=createDoutorRig(avatar,host,"batalha-interior"),rigTarget=new THREE.Vector3();
   const shadow=new THREE.Mesh(new THREE.CircleGeometry(.48,24),new THREE.MeshBasicMaterial({color:0x0d0716,transparent:true,opacity:.62}));shadow.rotation.x=-Math.PI/2;shadow.position.y=.035;avatar.add(shadow);
   const fallback=new THREE.Group();avatar.add(fallback);
   const body=new THREE.Mesh(new THREE.CapsuleGeometry(.30,.66,4,10),new THREE.MeshStandardMaterial({color:0x6e4d95}));body.position.y=.78;fallback.add(body);
@@ -146,13 +148,20 @@ export function createWorld(host:HTMLElement,opts:Options):WorldController{
       station.marker.visible=active&&s.phase==="cross";station.markerLabel.visible=station.marker.visible;
       station.marker.rotation.y=time*.55;
     }
-    report(move?nearest(s):null);renderer.render(scene,camera);markArtFrame(renderer,host,stats);
+    report(move?nearest(s):null);
+    const focus=stations.find(p=>p.id===(s.active??nearby?.id));
+    const voiceIndex=nearby?.kind==="voice"?nearby.index:null;
+    const voice=voiceIndex!==null?focus?.lamps.find(l=>l.index===voiceIndex):undefined;
+    const target=voice?voice.lantern.object.getWorldPosition(rigTarget):focus?(s.phase==="cross"?focus.marker:focus.g).getWorldPosition(rigTarget):null;
+    rig.frame({dt,x,z,moving,paused:s.paused,reducedMotion:s.reducedMotion,phase:s.phase,target,camera:camera.position});
+    if(rig.isReady()){sprite.visible=false;fallback.visible=false;}
+    renderer.render(scene,camera);markArtFrame(renderer,host,stats);
   }
   camera.position.set(0,6.6,12.2);camera.lookAt(0,1.4,3.65);raf=requestAnimationFrame(tick);
   return {
     travelTo(id){if(disposed)return;const p=stations.find(x=>x.id===id);if(p){avatar.position.copy(p.entry);reset();camera.position.set(avatar.position.x*.88,6.6,avatar.position.z*.88+8);}},
     dispose(){
-      if(disposed)return;disposed=true;releaseArt();cancelAnimationFrame(raf);observer.disconnect();reset();
+      if(disposed)return;disposed=true;rig.dispose();releaseArt();cancelAnimationFrame(raf);observer.disconnect();reset();
       window.removeEventListener("keydown",down);window.removeEventListener("keyup",up);window.removeEventListener("blur",reset);document.removeEventListener("visibilitychange",visibility);renderer.domElement.removeEventListener("webglcontextlost",lost);
       const geometries=new Set<THREE.BufferGeometry>(),materials=new Set<THREE.Material>(),textures=new Set<THREE.Texture>(pending);
       scene.traverse(obj=>{if(obj instanceof THREE.Mesh||obj instanceof THREE.Points||obj instanceof THREE.Sprite){if("geometry" in obj)geometries.add(obj.geometry);const ms=Array.isArray(obj.material)?obj.material:[obj.material];for(const mat of ms){materials.add(mat);const texture=(mat as THREE.MeshBasicMaterial).map;if(texture)textures.add(texture);}}});

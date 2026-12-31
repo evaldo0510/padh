@@ -42,3 +42,19 @@ for (const sub of ["textures", "covers"]) {
     console.log(`arte gerada: public/padh-games/art/${sub}/${nome}`);
   }
 }
+
+// Avatar 3D do Doutor Poesia (Parte 4, GPT): mesmo mecanismo .b64.
+{
+  const origemAvatar = join(process.cwd(), "assets", "padh-games-avatar");
+  const destinoAvatar = join(process.cwd(), "public", "padh-games", "avatar");
+  if (existsSync(origemAvatar)) {
+    mkdirSync(destinoAvatar, { recursive: true });
+    for (const arquivo of readdirSync(origemAvatar)) {
+      if (!arquivo.endsWith(".b64")) continue;
+      const nome = arquivo.replace(/\.b64$/, "");
+      const conteudo = readFileSync(join(origemAvatar, arquivo), "utf8").trim();
+      writeFileSync(join(destinoAvatar, nome), Buffer.from(conteudo, "base64"));
+      console.log(`avatar gerado: public/padh-games/avatar/${nome}`);
+    }
+  }
+}
