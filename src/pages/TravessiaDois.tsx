@@ -27,6 +27,9 @@ function initial(): RecordJourney | undefined {
   try { const raw = localStorage.getItem(KEY); return raw ? JSON.parse(raw) as RecordJourney : undefined; } catch { return undefined; }
 }
 
+const CENAS=["porta","silencio","espelho","pedra","batalha","poema","viver"];
+CENAS.forEach(c=>{const i=new Image();i.src=`/imagens/travessia-${c}.webp`;});
+
 export default function TravessiaDois() {
   const navigate = useNavigate();
   return <Travessia speak={speak} save={save} initial={initial()} onExit={() => navigate("/padh-games")}
