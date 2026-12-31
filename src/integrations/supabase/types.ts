@@ -14,6 +14,33 @@ export type Database = {
   }
   public: {
     Tables: {
+      jarvis_access: {
+        Row: {
+          id: string
+          email: string
+          name: string | null
+          whatsapp: string | null
+          active: boolean
+          created_at: string
+        }
+        Insert: {
+          id?: string
+          email: string
+          name?: string | null
+          whatsapp?: string | null
+          active?: boolean
+          created_at?: string
+        }
+        Update: {
+          id?: string
+          email?: string
+          name?: string | null
+          whatsapp?: string | null
+          active?: boolean
+          created_at?: string
+        }
+        Relationships: []
+      }
       padh_livro_curso_progress: {
         Row: {
           chapter_id: string
