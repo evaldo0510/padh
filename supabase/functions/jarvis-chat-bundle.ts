@@ -899,7 +899,7 @@ Deno.serve(async (req) => {
     if (searchKey) {
       try {
         const searchResponse = await fetch(
-          "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
+          "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
           {
             method: "POST",
             headers: { "x-goog-api-key": searchKey, "Content-Type": "application/json" },
@@ -963,7 +963,7 @@ Deno.serve(async (req) => {
   const modelKey = Deno.env.get("JARVIS_MODEL_API_KEY");
   // Padrão gratuito decidido por Evaldo (17/12/2026): Gemini free tier, sem
   // faturamento; secrets JARVIS_MODEL_NAME/BASE_URL trocam sem mexer no código.
-  const modelName = Deno.env.get("JARVIS_MODEL_NAME") ?? "gemini-2.5-flash";
+  const modelName = Deno.env.get("JARVIS_MODEL_NAME") ?? "gemini-3.5-flash-lite";
   const modelBaseUrl = (
     Deno.env.get("JARVIS_MODEL_BASE_URL") ??
     "https://generativelanguage.googleapis.com/v1beta/openai"
