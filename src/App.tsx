@@ -10,6 +10,7 @@ import PageTransition from "./components/layout/PageTransition";
 import { PageSkeleton, SessionSkeleton } from "./components/ui/page-skeleton";
 import PWAPrompt from "./components/layout/PWAPrompt";
 import JarvisFloatingButton from "./components/jarvis/JarvisFloatingButton";
+import { GameGuideBoundary } from "./components/game-guide/GameGuideProvider";
 import PWAUpdatePrompt from "./components/layout/PWAUpdatePrompt";
 import SupabaseErrorBoundary from "./components/layout/SupabaseErrorBoundary";
 import ProtectedRoute from "./components/auth/ProtectedRoute";
@@ -650,6 +651,11 @@ const AnimatedRoutes = () => {
   );
 };
 
+const SiteGuide = () => {
+  const { pathname } = useLocation();
+  return pathname === "/padh-games" || pathname.startsWith("/padh-games/") ? null : <JarvisFloatingButton />;
+};
+
 const App = () => {
   const [isInitialLoading, setIsInitialLoading] = useState(true);
   const { loading: authLoading } = useAuth();
@@ -677,9 +683,9 @@ const App = () => {
             <ProfileProvider>
               <PCHWelcomeGate />
               <SupabaseErrorBoundary>
-                <AnimatedRoutes />
+                <GameGuideBoundary><AnimatedRoutes /></GameGuideBoundary>
               </SupabaseErrorBoundary>
-              <JarvisFloatingButton />
+              <SiteGuide />
             </ProfileProvider>
           </BrowserRouter>
         </TooltipProvider>
