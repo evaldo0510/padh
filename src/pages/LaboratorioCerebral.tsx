@@ -13,7 +13,7 @@ const FLORES = [
 
 const LaboratorioCerebral: React.FC = () => {
   const [x, setX] = useState(4);
-  const [dir, setDir] = useState(0);
+  const [dir, setDir] = useState(1);
   const [quadro, setQuadro] = useState(2);
   const [plantadas, setPlantadas] = useState<string[]>([]);
   const [escolhendo, setEscolhendo] = useState<number | null>(null);
@@ -67,7 +67,7 @@ const LaboratorioCerebral: React.FC = () => {
               <p className="text-center font-heading text-lg text-amber-100">{FLORES[escolhendo].dura}<br />O que você experimenta aqui?</p>
               {FLORES[escolhendo].opcoes.map(([rotulo, verso]) => (
                 <Button key={rotulo} variant="secondary" className="w-full h-auto py-3 whitespace-normal"
-                  onClick={() => { setPlantadas([...plantadas, verso]); setEscolhendo(null); }}>{rotulo}</Button>
+                  onClick={() => { setPlantadas([...plantadas, verso]); setEscolhendo(null); setDir(1); }}>{rotulo}</Button>
               ))}
             </div>
           )}
@@ -78,10 +78,7 @@ const LaboratorioCerebral: React.FC = () => {
           </div>
         )}
         {!fim ? (
-          <div className="grid grid-cols-2 gap-3">
-            <Button className="h-16 text-lg touch-none" onPointerDown={() => setDir(-1)} onPointerUp={() => setDir(0)} onPointerLeave={() => setDir(0)}>← Voltar</Button>
-            <Button className="h-16 text-lg touch-none" onPointerDown={() => setDir(1)} onPointerUp={() => setDir(0)} onPointerLeave={() => setDir(0)}>Andar →</Button>
-          </div>
+          <Button className="w-full h-14 text-lg" variant="outline" onClick={() => setDir(dir ? 0 : 1)}>{dir ? "Pausar" : "Continuar andando"}</Button>
         ) : (
           <div className="space-y-4 text-center rounded-3xl border border-primary/30 bg-card/60 p-8">
             <p className="text-xs uppercase tracking-[0.3em] text-primary/80 font-bold">Mapa da Minha Jornada</p>
