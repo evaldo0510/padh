@@ -17,11 +17,104 @@ const PORTAIS = [
 
 type Etapa = "explorar" | "dialogo" | "desafio" | "reflexao" | "pratica" | "fim";
 
-const RODADAS = [
-  { foco: "respira", ruido: ["pressa", "ontem", "e se", "barulho", "depois", "medo"] },
-  { foco: "agora", ruido: ["amanhã", "culpa", "talvez", "eco", "tarde", "sombra"] },
-  { foco: "escuta", ruido: ["ruído", "antes", "quem", "vento", "nunca", "cinza"] },
-];
+
+type Rodada = { pergunta: string; opcoes: { texto: string; certa?: boolean; retorno: string }[] };
+type Conteudo = { frase: string; dialogo: string; rodadas: Rodada[]; reflexao: string; pratica: string };
+
+const CONTEUDO: Record<string, Conteudo> = {
+  atencao: {
+    frase: "A atenção é uma lanterna. Ela não cria tudo o que existe, mas decide o que ganha presença.",
+    dialogo: "Nesta sala, muitos estímulos chamam ao mesmo tempo. Encontre a palavra que acalma e sustente o olhar nela.",
+    rodadas: [
+      { pergunta: "Entre o ruído, toque na palavra-foco.", opcoes: ["pressa","ontem","respira","e se","barulho","depois"].map(t=>({texto:t,certa:t==="respira",retorno:t==="respira"?"Isso. O foco acende.":"Ruído. Volte a lanterna."})) },
+      { pergunta: "O ambiente mudou. Encontre o foco de novo.", opcoes: ["amanhã","agora","culpa","talvez","eco","tarde"].map(t=>({texto:t,certa:t==="agora",retorno:t==="agora"?"Presença.":"Isso puxa para fora. Volte."})) },
+      { pergunta: "Última vez: sustente a atenção.", opcoes: ["ruído","antes","quem","escuta","vento","nunca"].map(t=>({texto:t,certa:t==="escuta",retorno:t==="escuta"?"Você sustentou.":"Quase. Respire e olhe de novo."})) },
+    ],
+    reflexao: "Onde sua atenção tem morado nos últimos dias?",
+    pratica: "Hoje, escolha uma atividade e fique nela por cinco minutos, sem trocar de estímulo.",
+  },
+  emocao: {
+    frase: "Nem toda emoção pede uma reação imediata. Algumas pedem primeiro escuta.",
+    dialogo: "Aqui o cenário respira com você. Antes de explicar, perceba: o corpo sempre fala primeiro.",
+    rodadas: [
+      { pergunta: "Uma mensagem difícil chega. O peito aperta. Qual é o primeiro passo?", opcoes: [
+        {texto:"Responder na hora, do jeito que vier", retorno:"A reação manda. Respire antes."},
+        {texto:"Perceber o aperto e respirar", certa:true, retorno:"Isso: escuta antes da resposta."},
+        {texto:"Ignorar e fingir que não sentiu", retorno:"O corpo continua falando. Escute."}]},
+      { pergunta: "O coração acelera antes de uma conversa importante. O que isso é?", opcoes: [
+        {texto:"Um defeito meu", retorno:"Não é defeito. É informação."},
+        {texto:"Informação do corpo pedindo preparo", certa:true, retorno:"Emoção é energia e movimento."},
+        {texto:"Sinal para desistir", retorno:"Nem sempre. Primeiro escute."}]},
+      { pergunta: "A raiva sobe. Como atravessar sem se machucar nem machucar?", opcoes: [
+        {texto:"Nomear: estou com raiva, e pausar", certa:true, retorno:"Nomear já muda a intensidade."},
+        {texto:"Descontar em quem estiver perto", retorno:"A emoção passa, o estrago fica."},
+        {texto:"Engolir e sorrir forçado", retorno:"Guardado, volta maior. Nomeie."}]},
+    ],
+    reflexao: "O que seu corpo tem tentado te dizer ultimamente?",
+    pratica: "Antes de responder a algo difícil hoje, faça uma pausa de respiração e nomeie o que o corpo sente.",
+  },
+  memoria: {
+    frase: "A memória não guarda apenas acontecimentos. Ela guarda significados.",
+    dialogo: "Este é o arquivo vivo. Cada porta guarda uma cena — e cada cena, um significado que pode ser revisto.",
+    rodadas: [
+      { pergunta: "Uma crítica pequena dói demais. O que pode estar acontecendo?", opcoes: [
+        {texto:"A pessoa é má e pronto", retorno:"Talvez. Mas olhe o eco."},
+        {texto:"O presente despertou uma lembrança antiga", certa:true, retorno:"Não reagimos só ao que acontece."},
+        {texto:"Sou fraco, é isso", retorno:"Não é fraqueza. É associação."}]},
+      { pergunta: "Fato, lembrança ou interpretação: 'Ele não respondeu minha mensagem.'", opcoes: [
+        {texto:"Fato", certa:true, retorno:"Fato é o que aconteceu. O resto é leitura."},
+        {texto:"Interpretação", retorno:"A frase só diz o que houve. Interpretação vem depois."},
+        {texto:"Lembrança", retorno:"Isso é presente. A lembrança entra no significado."}]},
+      { pergunta: "E a frase 'ele não se importa comigo'?", opcoes: [
+        {texto:"Fato", retorno:"Isso é uma leitura, não um fato."},
+        {texto:"Interpretação", certa:true, retorno:"Separar fato de interpretação liberta."},
+        {texto:"Prova", retorno:"Sentimento não é prova. É sinal."}]},
+    ],
+    reflexao: "Que lembrança antiga ainda colore o seu presente?",
+    pratica: "Diante de uma reação intensa hoje, pergunte: isso pertence somente ao presente?",
+  },
+  imaginacao: {
+    frase: "Imaginar não é prever. É ensaiar possibilidades.",
+    dialogo: "Neste espaço, o pensamento muda a paisagem. A mesma ponte pode ser medo — ou caminho.",
+    rodadas: [
+      { pergunta: "Você imagina que tudo vai dar errado amanhã. Isso é:", opcoes: [
+        {texto:"Uma previsão certa", retorno:"Imaginação não é profecia."},
+        {texto:"Um ensaio de um futuro possível", certa:true, retorno:"Um entre vários. Ensaiar outros também."},
+        {texto:"Um sinal para não tentar", retorno:"Medo ensaiado não é destino."}]},
+      { pergunta: "Diante de uma preocupação, o que amplia o caminho?", opcoes: [
+        {texto:"Imaginar três desfechos possíveis", certa:true, retorno:"Possibilidade separada de certeza."},
+        {texto:"Repetir o pior cenário", retorno:"Isso estreita. Amplie."},
+        {texto:"Não pensar em nada", retorno:"Evitar não constrói ponte."}]},
+      { pergunta: "A ponte à frente parece quebrada. Como atravessar?", opcoes: [
+        {texto:"Imaginar a ponte inteira e dar o primeiro passo", certa:true, retorno:"A imagem nova sustenta o passo."},
+        {texto:"Esperar a ponte se consertar sozinha", retorno:"A paisagem muda com você."},
+        {texto:"Voltar e desistir do outro lado", retorno:"O outro lado continua chamando."}]},
+    ],
+    reflexao: "Que futuro sua imaginação tem construído — e qual você quer construir?",
+    pratica: "Diante de uma preocupação hoje, imagine pelo menos três desfechos possíveis antes de decidir.",
+  },
+  escolha: {
+    frase: "Você nem sempre escolhe o que acontece. Mas pode participar da escolha do significado e da resposta.",
+    dialogo: "Chegamos à encruzilhada. A mesma cena, vários ângulos. Entre o acontecimento e a resposta, mora a sua liberdade.",
+    rodadas: [
+      { pergunta: "Um amigo cancela o encontro. Primeira leitura: 'não sou importante'. Segunda leitura possível?", opcoes: [
+        {texto:"Ele está sobrecarregado hoje", certa:true, retorno:"Segunda interpretação, mesma cena."},
+        {texto:"Ninguém gosta de mim", retorno:"Isso amplia a dor, não a leitura."},
+        {texto:"Vou cancelar tudo também", retorno:"Reação, não escolha."}]},
+      { pergunta: "Onde nasce parte da liberdade?", opcoes: [
+        {texto:"Em controlar os outros", retorno:"Isso nunca esteve na sua mão."},
+        {texto:"Na interpretação entre fato e resposta", certa:true, retorno:"É aí que você participa."},
+        {texto:"Em nunca sentir nada", retorno:"Sentir faz parte. Escolher, também."}]},
+      { pergunta: "Antes de concluir sobre alguém, o passo sábio é:", opcoes: [
+        {texto:"Formular uma segunda interpretação", certa:true, retorno:"E escolher a resposta coerente com seus valores."},
+        {texto:"Concluir rápido para não sofrer", retorno:"Pressa fecha a encruzilhada."},
+        {texto:"Perguntar para todo mundo menos para a pessoa", retorno:"A cena tem outro ângulo: o dela."}]},
+    ],
+    reflexao: "Que significado você tem dado ao que aconteceu — e qual quer dar daqui em diante?",
+    pratica: "Antes de concluir algo hoje, formule uma segunda interpretação possível.",
+  },
+};
+
 
 function rotulo(texto: string, cor: string) {
   const c = document.createElement("canvas");
@@ -45,7 +138,12 @@ export default function PadhGames() {
   const [perto, setPerto] = useState<string | null>(null);
   const [rodada, setRodada] = useState(0);
   const [reflexao, setReflexao] = useState("");
-  const [concluiu, setConcluiu] = useState(() => localStorage.getItem("padh-games-atencao") === "1");
+  const [concluidas, setConcluidas] = useState<string[]>(() => {
+    try { return JSON.parse(localStorage.getItem("padh-games-concluidas") || (localStorage.getItem("padh-games-atencao") === "1" ? '["atencao"]' : "[]")); }
+    catch { return []; }
+  });
+  const [dimensao, setDimensao] = useState("atencao");
+  const [retorno, setRetorno] = useState("");
   const [erro, setErro] = useState("");
 
   useEffect(() => {
@@ -102,7 +200,7 @@ export default function PadhGames() {
     // Mapa Cerebral central (esfera de luz que acende)
     const mapa = new THREE.Mesh(
       new THREE.IcosahedronGeometry(1.15, 2),
-      new THREE.MeshBasicMaterial({ color: concluiu ? 0xf2c14e : 0x6b4fae, wireframe: true, transparent: true, opacity: 0.9 })
+      new THREE.MeshBasicMaterial({ color: concluidas.length >= 5 ? 0xf2c14e : concluidas.length > 0 ? 0xb98a3e : 0x6b4fae, wireframe: true, transparent: true, opacity: 0.9 })
     );
     mapa.position.y = 2.6;
     scene.add(mapa);
@@ -120,7 +218,7 @@ export default function PadhGames() {
       const grupo = new THREE.Group();
       grupo.position.set(Math.cos(ang) * 10, 0, Math.sin(ang) * 10);
       grupo.lookAt(0, 0, 0);
-      const aceso = p.id === "atencao" && concluiu;
+      const aceso = concluidas.includes(p.id);
       const anel = new THREE.Mesh(
         new THREE.TorusGeometry(1.55, 0.13, 20, 64),
         new THREE.MeshStandardMaterial({ color: p.cor, emissive: p.cor, emissiveIntensity: aceso ? 1.6 : 0.55, roughness: 0.3 })
@@ -243,20 +341,27 @@ export default function PadhGames() {
       mount.removeChild(renderer.domElement);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [concluiu]);
+  }, [concluidas]);
 
   const portalPerto = PORTAIS.find((p) => p.id === perto);
 
-  const tocarPalavra = (palavra: string) => {
-    if (palavra !== RODADAS[rodada].foco) return;
-    if (rodada < RODADAS.length - 1) setRodada(rodada + 1);
-    else setEtapa("reflexao");
+  const conteudo = CONTEUDO[dimensao];
+  const portalAtual = PORTAIS.find((p) => p.id === dimensao)!;
+  const tocarOpcao = (opcao: { texto: string; certa?: boolean; retorno: string }) => {
+    setRetorno(opcao.retorno);
+    if (!opcao.certa) return;
+    setTimeout(() => {
+      setRetorno("");
+      if (rodada < conteudo.rodadas.length - 1) setRodada(rodada + 1);
+      else setEtapa("reflexao");
+    }, 900);
   };
 
   const concluir = () => {
-    localStorage.setItem("padh-games-atencao", "1");
-    if (reflexao.trim()) localStorage.setItem("padh-games-reflexao-atencao", reflexao.trim());
-    setConcluiu(true);
+    const novas = Array.from(new Set([...concluidas, dimensao]));
+    localStorage.setItem("padh-games-concluidas", JSON.stringify(novas));
+    if (reflexao.trim()) localStorage.setItem(`padh-games-reflexao-${dimensao}`, reflexao.trim());
+    setConcluidas(novas);
     setEtapa("fim");
   };
 
@@ -275,9 +380,7 @@ export default function PadhGames() {
   };
   const joyFim = () => { joyRef.current = { x: 0, y: 0, ativo: false }; };
 
-  const palavras = [...RODADAS[rodada].ruido, RODADAS[rodada].foco].sort(
-    (a, b) => (a.charCodeAt(0) * (rodada + 3)) % 7 - (b.charCodeAt(0) * (rodada + 3)) % 7
-  );
+
 
   return (
     <main className="min-h-screen bg-[#120826] text-[#f5efe0]">
@@ -288,7 +391,7 @@ export default function PadhGames() {
           Ande com o Doutor Poesia pelo laboratório. No computador, use as setas ou W A S D.
           No celular, use o círculo de movimento. Aproxime-se de um portal para entrar.
         </p>
-        {concluiu && <p className="mt-2 text-sm text-[#f2c14e]">Dimensão da Atenção acesa no seu Mapa Cerebral. ✦</p>}
+        <p className="mt-2 text-sm text-[#f2c14e]">Mapa Cerebral: {concluidas.length} de 5 dimensões acesas {concluidas.length > 0 && "✦".repeat(concluidas.length)}</p>
         {erro && <p className="mt-3 rounded-lg bg-red-900/40 p-3 text-sm">{erro}</p>}
 
         <div className="relative mt-4 overflow-hidden rounded-2xl border border-[#6b4fae]/50">
@@ -298,13 +401,9 @@ export default function PadhGames() {
             <div className="absolute inset-x-3 bottom-3 rounded-xl bg-[#1d0f3d]/92 p-4 backdrop-blur">
               <p className="font-serif text-lg text-[#f2c14e]">{portalPerto.nome}</p>
               <p className="text-sm text-[#e8e0f5]">“{portalPerto.pergunta}”</p>
-              {portalPerto.id === "atencao" ? (
-                <button onClick={() => setEtapa("dialogo")} className="mt-3 rounded-full bg-[#f2c14e] px-5 py-2 font-semibold text-[#241243]">
-                  Entrar no portal
-                </button>
-              ) : (
-                <p className="mt-2 text-xs text-[#b7a8dd]">Esta dimensão abre na próxima etapa. Comece pela Atenção, o portal dourado.</p>
-              )}
+              <button onClick={() => { setDimensao(portalPerto.id); setReflexao(""); setEtapa("dialogo"); }} className="mt-3 rounded-full bg-[#f2c14e] px-5 py-2 font-semibold text-[#241243]">
+                {concluidas.includes(portalPerto.id) ? "Revisitar o portal" : "Entrar no portal"}
+              </button>
             </div>
           )}
 
@@ -322,11 +421,9 @@ export default function PadhGames() {
         {etapa === "dialogo" && (
           <section className="mt-4 rounded-2xl bg-[#1d0f3d] p-5">
             <p className="text-xs uppercase tracking-widest text-[#f2c14e]">Doutor Poesia</p>
-            <p className="mt-2 font-serif text-xl">Para onde sua atenção está indo agora?</p>
-            <p className="mt-2 text-sm text-[#cfc4e8]">
-              Nesta sala, muitos estímulos chamam ao mesmo tempo. Encontre a palavra que acalma
-              e sustente o olhar nela. A atenção é uma lanterna: ela decide o que ganha presença.
-            </p>
+            <p className="mt-2 font-serif text-xl">{portalAtual.pergunta}</p>
+            <p className="mt-2 text-sm text-[#cfc4e8]">{conteudo.dialogo}</p>
+            <p className="mt-2 font-serif italic text-[#f2c14e]">“{conteudo.frase}”</p>
             <button onClick={() => { setRodada(0); setEtapa("desafio"); }} className="mt-4 rounded-full bg-[#f2c14e] px-5 py-2 font-semibold text-[#241243]">
               Começar
             </button>
@@ -335,26 +432,27 @@ export default function PadhGames() {
 
         {etapa === "desafio" && (
           <section className="mt-4 rounded-2xl bg-[#1d0f3d] p-5">
-            <p className="text-xs uppercase tracking-widest text-[#f2c14e]">Atenção · {rodada + 1} de {RODADAS.length}</p>
-            <p className="mt-2 text-sm text-[#cfc4e8]">Entre o ruído, toque na palavra-foco.</p>
+            <p className="text-xs uppercase tracking-widest text-[#f2c14e]">{portalAtual.nome} · {rodada + 1} de {conteudo.rodadas.length}</p>
+            <p className="mt-2 text-sm text-[#cfc4e8]">{conteudo.rodadas[rodada].pergunta}</p>
             <div className="mt-4 flex flex-wrap gap-2">
-              {palavras.map((palavra) => (
+              {conteudo.rodadas[rodada].opcoes.map((opcao) => (
                 <button
-                  key={palavra}
-                  onClick={() => tocarPalavra(palavra)}
-                  className="rounded-full border border-[#6b4fae] px-4 py-2 text-sm transition hover:border-[#f2c14e] hover:text-[#f2c14e]"
+                  key={opcao.texto}
+                  onClick={() => tocarOpcao(opcao)}
+                  className="rounded-full border border-[#6b4fae] px-4 py-2 text-left text-sm transition hover:border-[#f2c14e] hover:text-[#f2c14e]"
                 >
-                  {palavra}
+                  {opcao.texto}
                 </button>
               ))}
             </div>
+            {retorno && <p className="mt-3 font-serif italic text-[#f2c14e]">{retorno}</p>}
           </section>
         )}
 
         {etapa === "reflexao" && (
           <section className="mt-4 rounded-2xl bg-[#1d0f3d] p-5">
             <p className="text-xs uppercase tracking-widest text-[#f2c14e]">Doutor Poesia</p>
-            <p className="mt-2 font-serif text-xl">Onde sua atenção tem morado nos últimos dias?</p>
+            <p className="mt-2 font-serif text-xl">{conteudo.reflexao}</p>
             <textarea
               value={reflexao}
               onChange={(e) => setReflexao(e.target.value)}
@@ -371,20 +469,21 @@ export default function PadhGames() {
         {etapa === "pratica" && (
           <section className="mt-4 rounded-2xl bg-[#1d0f3d] p-5">
             <p className="text-xs uppercase tracking-widest text-[#f2c14e]">Prática para o cotidiano</p>
-            <p className="mt-2 font-serif text-xl">Hoje, escolha uma atividade e fique nela por cinco minutos, sem trocar de estímulo.</p>
-            <p className="mt-2 text-sm text-[#cfc4e8]">Quando a mente fugir, volte como quem volta a lanterna: sem briga, só direção.</p>
+            <p className="mt-2 font-serif text-xl">{conteudo.pratica}</p>
+            <p className="mt-2 font-serif italic text-[#f2c14e]">“{conteudo.frase}”</p>
             <button onClick={concluir} className="mt-4 rounded-full bg-[#f2c14e] px-5 py-2 font-semibold text-[#241243]">
-              Acender a Atenção no Mapa
+              Acender {portalAtual.nome} no Mapa
             </button>
           </section>
         )}
 
         {etapa === "fim" && (
           <section className="mt-4 rounded-2xl bg-[#1d0f3d] p-5 text-center">
-            <p className="font-serif text-2xl text-[#f2c14e]">✦ Atenção acesa</p>
+            <p className="font-serif text-2xl text-[#f2c14e]">✦ {portalAtual.nome} acesa</p>
             <p className="mx-auto mt-2 max-w-md text-sm text-[#cfc4e8]">
-              Você atravessou a primeira dimensão do Mapa Cerebral do Leitor Poético.
-              As próximas — Emoção e Corpo, Memória, Imaginação e Escolha — abrem em seguida.
+              {concluidas.length >= 5
+                ? "Mapa Cerebral completo: atenção, emoção, memória, imaginação e escolha acesas. Você não apenas aprendeu sobre a consciência — praticou maneiras de perceber, sentir, lembrar, imaginar e escolher."
+                : `Você acendeu ${concluidas.length} de 5 dimensões do Mapa Cerebral do Leitor Poético. Volte ao laboratório e atravesse o próximo portal.`}
             </p>
             <div className="mt-4 flex flex-wrap justify-center gap-3">
               <button onClick={() => setEtapa("explorar")} className="rounded-full border border-[#f2c14e] px-5 py-2 text-[#f2c14e]">
@@ -396,6 +495,29 @@ export default function PadhGames() {
             </div>
           </section>
         )}
+
+        <section className="mt-6 grid gap-3 sm:grid-cols-2">
+          <div className="rounded-2xl bg-[#1d0f3d] p-5">
+            <p className="font-serif text-lg text-[#f2c14e]">Prisão Interior — A Jornada da Liberdade</p>
+            <p className="mt-1 text-sm text-[#cfc4e8]">As sete prisões do livro como experiências de reconhecimento e saída consciente. Próxima sala do universo PADH Games.</p>
+          </div>
+          <div className="rounded-2xl bg-[#1d0f3d] p-5">
+            <p className="font-serif text-lg text-[#f2c14e]">Batalha Interior — O Conflito das Escolhas</p>
+            <p className="mt-1 text-sm text-[#cfc4e8]">Pensamentos, desejos e receios em tensão: observar, compreender e escolher — sem derrotar partes de si.</p>
+          </div>
+        </section>
+        <section className="mt-3 rounded-2xl bg-[#1d0f3d] p-5">
+          <p className="font-serif text-lg text-[#f2c14e]">O conteúdo do PADH, dentro do jogo</p>
+          <p className="mt-1 text-sm text-[#cfc4e8]">Cada dimensão conecta com o conteúdo que já existe na plataforma:</p>
+          <div className="mt-3 flex flex-wrap gap-2 text-sm">
+            <Link to="/jornada" className="rounded-full border border-[#6b4fae] px-4 py-2 hover:border-[#f2c14e]">Jornada Viver</Link>
+            <Link to="/ferramentas" className="rounded-full border border-[#6b4fae] px-4 py-2 hover:border-[#f2c14e]">8 Ferramentas</Link>
+            <Link to="/mapa-cerebral" className="rounded-full border border-[#6b4fae] px-4 py-2 hover:border-[#f2c14e]">Mapa Cerebral</Link>
+            <Link to="/ciencia" className="rounded-full border border-[#6b4fae] px-4 py-2 hover:border-[#f2c14e]">Ciência</Link>
+            <Link to="/formacao" className="rounded-full border border-[#6b4fae] px-4 py-2 hover:border-[#f2c14e]">Formação</Link>
+            <Link to="/livro-curso" className="rounded-full border border-[#6b4fae] px-4 py-2 hover:border-[#f2c14e]">Livro-Curso</Link>
+          </div>
+        </section>
 
         <p className="mt-6 text-xs text-[#8f7fc0]">
           Experiência de reflexão e aprendizagem da PCH — Poesia Cognitiva Hipnótica.
