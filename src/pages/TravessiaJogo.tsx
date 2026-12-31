@@ -52,6 +52,10 @@ const TravessiaJogo: React.FC = () => {
             <div className="h-full bg-amber-300 transition-all" style={{ width: `${x}%` }} />
           </div>
           <p className="absolute top-6 left-0 right-0 text-center text-white font-heading text-lg drop-shadow">{coletados.length} de 5 versos</p>
+          <div className="absolute top-14 left-1/2 -translate-x-1/2 w-[86%] max-w-md rounded-2xl bg-white/95 text-purple-950 px-4 py-3 text-center shadow-xl">
+            <p className="text-xs uppercase tracking-widest font-bold text-purple-700">Doutor Poesia</p>
+            <p className="font-heading">{["Vem comigo. A porta já está entreaberta.","Olha no espelho sem medo. Eu estou aqui.","Solta a pedra. Você não precisa carregar tudo.","Um degrau de cada vez. Eu conto com você.","Chegamos ao silêncio. Respira. Você atravessou."][cenario]}</p>
+          </div>
         </div>
         {coletados.length > 0 && (
           <div className="rounded-3xl border border-primary/20 bg-card/60 p-5 space-y-1 text-center font-heading text-lg">
