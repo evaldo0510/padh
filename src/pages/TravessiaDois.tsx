@@ -30,5 +30,5 @@ function initial(): RecordJourney | undefined {
 export default function TravessiaDois() {
   const navigate = useNavigate();
   return <Travessia speak={speak} save={save} initial={initial()} onExit={() => navigate("/padh-games")}
-    assets={{ entrada: "/imagens/travessia-porta.webp", porta: "/imagens/travessia-porta.webp", silencio: "/imagens/travessia-silencio.webp", espelho: "/imagens/travessia-espelho.webp", pedra: "/imagens/travessia-pedra.webp", batalha: "/imagens/encenacao-poetica.webp", poema: "/imagens/jornada-expansao.webp", viver: "/imagens/jornada-reprogramacao.webp" }} />
+    assets={{ entrada: "/imagens/travessia-porta.webp", porta: "/imagens/travessia-porta.webp", silencio: "/imagens/travessia-silencio.webp", espelho: "/imagens/travessia-espelho.webp", pedra: "/imagens/travessia-pedra.webp", batalha: "/imagens/travessia-batalha.webp", poema: "/imagens/travessia-poema.webp", viver: "/imagens/travessia-viver.webp" }} />
 }
