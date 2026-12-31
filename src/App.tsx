@@ -645,6 +645,11 @@ const AnimatedRoutes = () => {
   );
 };
 
+const SiteGuide = () => {
+  const { pathname } = useLocation();
+  return pathname.startsWith("/padh-games") ? null : <JarvisFloatingButton />;
+};
+
 const App = () => {
   const [isInitialLoading, setIsInitialLoading] = useState(true);
   const { loading: authLoading } = useAuth();
@@ -674,7 +679,7 @@ const App = () => {
               <SupabaseErrorBoundary>
                 <AnimatedRoutes />
               </SupabaseErrorBoundary>
-              <JarvisFloatingButton />
+              <SiteGuide />
             </ProfileProvider>
           </BrowserRouter>
         </TooltipProvider>
