@@ -1,3 +1,4 @@
+import GameGuide, { type GameGuideContext } from "@/components/game-guide/GameGuide";
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import { Link } from "react-router-dom";
 import { PRISONS, DIMENSIONS, PRISON_SOURCE, getPrison, type PrisonId } from "../games/prisao-interior/content";
@@ -136,6 +137,15 @@ export default function PrisaoInteriorGame(){
   const classButton="pi-button";
   const nearbyPrison=nearby?getPrison(nearby.id):null;
   const currentRound=current?.rounds[round];
+  const guideContext:GameGuideContext={world:"prisao-interior",room:active??"sala",phase,round,clues:collected.length,completed:progress.completed};
+  const guideText = !current||phase==="explore" ? "Bem-vindo ao salão das sete prisões. Cada câmara é uma situação simbólica. Explore no seu ritmo e escolha um portal."
+    : phase==="dialogue" ? [current.title,current.objective,current.scene,current.verse].join(". ")
+    : phase==="clues" ? ["Reúna os dois fragmentos antes de decidir. Aproxime-se ou toque nos botões para revelar cada pista.",...collected.map(i=>current.clues[i])].join(". ")
+    : phase==="challenge" ? (answered!==null ? [currentRound?.options[answered]?.feedback,"Você pode experimentar outra escolha ou seguir quando estiver pronto."].filter(Boolean).join(". ") : [currentRound?.prompt,...(currentRound?.options.map(o=>o.text)??[])].filter(Boolean).join(". "))
+    : phase==="reflect" ? current.reflection+" Você pode refletir sem escrever."
+    : phase==="practice" ? current.practice
+    : "Você concluiu esta atividade e recebeu "+current.key+". Pode voltar ao salão ou explorar outra câmara.";
+
   return <main className="pi-game">
     <div className="pi-container">
       <nav className="pi-top" aria-label="Navegação da sala">
@@ -242,6 +252,7 @@ export default function PrisaoInteriorGame(){
           </fieldset>
         </>}
       </section>
+      <GameGuide context={guideContext} narration={guideText} sceneKey={`${active}:${phase}:${round}:${answered}:${collected.join(",")}`} paused={paused}/>
       <footer className="pi-footer">
         <details><summary>Origem dos conteúdos e privacidade</summary>
           <p>{PRISON_SOURCE} Nomes, personagens e símbolos foram mantidos. Diálogos, atividades e versos são adaptações propostas para o jogo, não transcrições nem citações atribuídas ao autor.</p>

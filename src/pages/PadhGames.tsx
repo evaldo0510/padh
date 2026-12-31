@@ -1,3 +1,4 @@
+import GameGuide, { type GameGuideContext } from "@/components/game-guide/GameGuide";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import * as THREE from "three";
@@ -144,6 +145,7 @@ export default function PadhGames() {
   });
   const [dimensao, setDimensao] = useState("atencao");
   const [retorno, setRetorno] = useState("");
+  const [acertou, setAcertou] = useState(false);
   const [erro, setErro] = useState("");
 
   useEffect(() => {
@@ -254,7 +256,7 @@ export default function PadhGames() {
     scene.add(sombra);
 
     const teclas = new Set<string>();
-    const kd = (e: KeyboardEvent) => teclas.add(e.key.toLowerCase());
+    const kd = (e: KeyboardEvent) => { if (e.target instanceof HTMLElement && e.target.closest("input,textarea,button,[contenteditable]")) return; teclas.add(e.key.toLowerCase()); };
     const ku = (e: KeyboardEvent) => teclas.delete(e.key.toLowerCase());
     window.addEventListener("keydown", kd);
     window.addEventListener("keyup", ku);
@@ -347,20 +349,32 @@ export default function PadhGames() {
 
   const conteudo = CONTEUDO[dimensao];
   const portalAtual = PORTAIS.find((p) => p.id === dimensao)!;
+  const guidePhase: Record<Etapa,GameGuideContext["phase"]> = { explorar:"explore",dialogo:"dialogue",desafio:"challenge",reflexao:"reflect",pratica:"practice",fim:"finish" };
+  const guideContext:GameGuideContext = {world:"laboratorio",room:etapa==="explorar"?"sala":dimensao,phase:guidePhase[etapa],round:rodada,completed:concluidas};
+  const guideText = etapa==="explorar" ? "Bem-vindo ao Laboratório Cerebral. Explore as cinco dimensões no seu ritmo. Aproxime-se de um portal para entrar."
+    : etapa==="dialogo" ? [portalAtual.nome,conteudo.dialogo,conteudo.frase].join(". ")
+    : etapa==="desafio" ? (retorno ? retorno+(acertou?" Quando estiver pronto, avance.":" Se quiser, observe as alternativas novamente.") : [conteudo.rodadas[rodada].pergunta,...conteudo.rodadas[rodada].opcoes.map(o=>o.texto)].join(". "))
+    : etapa==="reflexao" ? conteudo.reflexao+" Você pode refletir em silêncio ou seguir sem registrar."
+    : etapa==="pratica" ? conteudo.pratica
+    : "Você concluiu esta atividade. Volte ao laboratório ou prossiga para outra dimensão.";
+
   const tocarOpcao = (opcao: { texto: string; certa?: boolean; retorno: string }) => {
+    if (acertou) return;
     setRetorno(opcao.retorno);
-    if (!opcao.certa) return;
-    setTimeout(() => {
-      setRetorno("");
-      if (rodada < conteudo.rodadas.length - 1) setRodada(rodada + 1);
-      else setEtapa("reflexao");
-    }, 900);
+    setAcertou(Boolean(opcao.certa));
+  };
+  const avancarRodada = () => {
+    if (!acertou) return;
+    setAcertou(false);
+    setRetorno("");
+    if (rodada < conteudo.rodadas.length - 1) setRodada(rodada + 1);
+    else setEtapa("reflexao");
   };
 
   const concluir = () => {
     const novas = Array.from(new Set([...concluidas, dimensao]));
     localStorage.setItem("padh-games-concluidas", JSON.stringify(novas));
-    if (reflexao.trim()) localStorage.setItem(`padh-games-reflexao-${dimensao}`, reflexao.trim());
+    setReflexao(""); // Reflexão não é persistida nem enviada ao guia.
     setConcluidas(novas);
     setEtapa("fim");
   };
@@ -401,7 +415,7 @@ export default function PadhGames() {
             <div className="absolute inset-x-3 bottom-3 rounded-xl bg-[#1d0f3d]/92 p-4 backdrop-blur">
               <p className="font-serif text-lg text-[#f2c14e]">{portalPerto.nome}</p>
               <p className="text-sm text-[#e8e0f5]">“{portalPerto.pergunta}”</p>
-              <button onClick={() => { setDimensao(portalPerto.id); setReflexao(""); setEtapa("dialogo"); }} className="mt-3 rounded-full bg-[#f2c14e] px-5 py-2 font-semibold text-[#241243]">
+              <button onClick={() => { setDimensao(portalPerto.id); setReflexao(""); setRetorno(""); setAcertou(false); setEtapa("dialogo"); }} className="mt-3 rounded-full bg-[#f2c14e] px-5 py-2 font-semibold text-[#241243]">
                 {concluidas.includes(portalPerto.id) ? "Revisitar o portal" : "Entrar no portal"}
               </button>
             </div>
@@ -439,6 +453,7 @@ export default function PadhGames() {
                 <button
                   key={opcao.texto}
                   onClick={() => tocarOpcao(opcao)}
+                  disabled={acertou}
                   className="rounded-full border border-[#6b4fae] px-4 py-2 text-left text-sm transition hover:border-[#f2c14e] hover:text-[#f2c14e]"
                 >
                   {opcao.texto}
@@ -446,6 +461,7 @@ export default function PadhGames() {
               ))}
             </div>
             {retorno && <p className="mt-3 font-serif italic text-[#f2c14e]">{retorno}</p>}
+            {acertou && <button onClick={avancarRodada} className="mt-3 rounded-full bg-[#f2c14e] px-5 py-2 font-semibold text-[#241243]">Avançar quando estiver pronto</button>}
           </section>
         )}
 
@@ -457,11 +473,11 @@ export default function PadhGames() {
               value={reflexao}
               onChange={(e) => setReflexao(e.target.value)}
               rows={3}
-              placeholder="Escreva sem pressa. Fica guardado neste aparelho."
+              placeholder="Reflexão opcional e temporária, não salva nem enviada."
               className="mt-3 w-full rounded-xl border border-[#6b4fae]/60 bg-[#120826] p-3 text-sm outline-none focus:border-[#f2c14e]"
             />
             <button onClick={() => setEtapa("pratica")} className="mt-4 rounded-full bg-[#f2c14e] px-5 py-2 font-semibold text-[#241243]">
-              Guardar e seguir
+              Seguir sem registrar
             </button>
           </section>
         )}
@@ -495,6 +511,8 @@ export default function PadhGames() {
             </div>
           </section>
         )}
+
+        <GameGuide context={guideContext} narration={guideText} sceneKey={`${dimensao}:${etapa}:${rodada}:${retorno}`} />
 
         <section className="mt-6 grid gap-3 sm:grid-cols-2">
           <div className="rounded-2xl bg-[#1d0f3d] p-5">

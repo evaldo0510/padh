@@ -28,6 +28,7 @@ import { selectMazza } from "./knowledge-mazza.ts";
 import { selectNeuroPch } from "./knowledge-neurociencia-pch.ts";
 import { selectLeitorPoetico } from "./knowledge-leitor-poetico.ts";
 import { KNOWLEDGE_AUTO } from "./knowledge-auto.ts";
+import { runGameChat } from "./game-guide.ts";
 
 const COMMANDS = new Set([
   "livre",
@@ -105,6 +106,29 @@ Deno.serve(async (req) => {
   }
   const anonId = "anon:" + (req.headers.get("x-forwarded-for") ?? "sem-ip").split(",")[0].trim();
 
+  if (rateLimited(user?.id ?? anonId)) return json(429, { error: "rate_limited" });
+
+  let body: unknown;
+  try {
+    body = await req.json();
+  } catch {
+    return json(400, { error: "invalid_json" });
+  }
+  const input = (body ?? {}) as Record<string, unknown>;
+  // Mode reserved for the game. This returns before the general chat reads or
+  // writes administrative memory, generates audit hashes, or uses web search.
+  if (input.action === "game_capabilities") {
+    return json(200, { game_chat: true, version: 1, memory: "session_only" });
+  }
+  if (input.action === "game_chat") {
+    const result = await runGameChat(input, {
+      key: Deno.env.get("JARVIS_MODEL_API_KEY"),
+      baseUrl: Deno.env.get("JARVIS_MODEL_BASE_URL") ?? "https://generativelanguage.googleapis.com/v1beta/openai",
+      model: Deno.env.get("JARVIS_MODEL_NAME") ?? "gemini-2.5-flash",
+    });
+    return json(result.status, result.body);
+  }
+
   // Acesso: admin (Evaldo) OU e-mail liberado por ele em jarvis_access.
   // PADH_ADMIN_EMAIL, se configurado, continua valendo para o admin.
   const userEmail = (user?.email ?? "").trim().toLowerCase();
@@ -125,15 +149,6 @@ Deno.serve(async (req) => {
       .maybeSingle();
     isReleased = Boolean(accessRow);
   }
-  if (rateLimited(user?.id ?? anonId)) return json(429, { error: "rate_limited" });
-
-  let body: unknown;
-  try {
-    body = await req.json();
-  } catch {
-    return json(400, { error: "invalid_json" });
-  }
-  const input = (body ?? {}) as Record<string, unknown>;
   // Conversa com o Jarvis segue fechada (admin/liberado). A leitura em voz
   // natural (tts) vale para qualquer pessoa logada: é o botão Ouvir do PADH.
   // Conversa livre; memória pessoal só para quem está logado.
