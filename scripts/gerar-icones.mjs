@@ -27,3 +27,18 @@ if (existsSync(origemImagens)) {
     console.log(`imagem gerada: public/imagens/${nome}`);
   }
 }
+
+// Arte do PADH Games (Parte 3, GPT): mesmo mecanismo .b64.
+for (const sub of ["textures", "covers"]) {
+  const origemArte = join(process.cwd(), "assets", "padh-games-art", sub);
+  const destinoArte = join(process.cwd(), "public", "padh-games", "art", sub);
+  if (!existsSync(origemArte)) continue;
+  mkdirSync(destinoArte, { recursive: true });
+  for (const arquivo of readdirSync(origemArte)) {
+    if (!arquivo.endsWith(".b64")) continue;
+    const nome = arquivo.replace(/\.b64$/, "");
+    const conteudo = readFileSync(join(origemArte, arquivo), "utf8").trim();
+    writeFileSync(join(destinoArte, nome), Buffer.from(conteudo, "base64"));
+    console.log(`arte gerada: public/padh-games/art/${sub}/${nome}`);
+  }
+}
