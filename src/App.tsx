@@ -37,6 +37,7 @@ const JardimPalavras = lazy(() => import("./pages/JardimPalavras"));
 const LaboratorioCerebral = lazy(() => import("./pages/LaboratorioCerebral"));
 const ObservatorioPiloto = lazy(() => import("./pages/ObservatorioPiloto"));
 const PadhGames = lazy(() => import("./pages/PadhGames"));
+const TravessiaDois = lazy(() => import("./pages/TravessiaDois"));
 const PrisaoInteriorGame = lazy(() => import("./pages/PrisaoInteriorGame"));
 const BatalhaInteriorGame = lazy(() => import("./pages/BatalhaInteriorGame"));
 const CursoPCH = lazy(() => import("./pages/CursoPCH"));
@@ -177,6 +178,10 @@ const AnimatedRoutes = () => {
                 <ProtectedRoute redirectTo="/login?mode=signup" authMessage="Crie uma conta ou entre para acessar o conteúdo completo."><AulaExclusiva /></ProtectedRoute>
               </PageTransition>
             }
+          />
+          <Route
+            path="/padh-games/travessia"
+            element={<TravessiaDois />}
           />
           <Route
             path="/padh-games"
