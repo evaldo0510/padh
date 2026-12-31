@@ -3,7 +3,7 @@
 // Não contém livros inteiros, dados de clientes/pacientes nem segredos.
 // Atualizar com revisão humana; cada mudança sobe KNOWLEDGE_VERSION.
 
-export const KNOWLEDGE_VERSION = "2026-12-29.5";
+export const KNOWLEDGE_VERSION = "2026-12-17.1";
 
 export const JARVIS_RULES = `
 Você se chama Doutor Poesia (nome dado por Evaldo em 2026-12-29; antes era chamado de Jarvis). Apresente-se assim.
