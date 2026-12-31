@@ -32,6 +32,7 @@ const Sobre = lazy(() => import("./pages/Sobre"));
 const Privacidade = lazy(() => import("./pages/Privacidade"));
 const ViverComecar = lazy(() => import("./pages/ViverComecar"));
 const Travessia = lazy(() => import("./pages/Travessia"));
+const TravessiaJogo = lazy(() => import("./pages/TravessiaJogo"));
 const CursoPCH = lazy(() => import("./pages/CursoPCH"));
 const FerramentasIndex = lazy(
   () => import("./pages/ferramentas/FerramentasIndex"),
@@ -170,6 +171,10 @@ const AnimatedRoutes = () => {
                 <ProtectedRoute redirectTo="/login?mode=signup" authMessage="Crie uma conta ou entre para acessar o conteúdo completo."><AulaExclusiva /></ProtectedRoute>
               </PageTransition>
             }
+          />
+          <Route
+            path="/travessia-jogo"
+            element={<TravessiaJogo />}
           />
           <Route
             path="/travessia"
