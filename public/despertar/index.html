@@ -1,0 +1,170 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A Batalha Invisível — O despertar</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#fff4da;background:radial-gradient(ellipse at 25% 40%,#50284b,transparent 62%),#120d1e;font:17px/1.5 system-ui}main{max-width:1150px;margin:auto;padding:3vh 5vw}header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}header{margin-bottom:3vh}header strong{font:normal 24px Georgia}small,label{color:#efc983;font:bold 11px system-ui;letter-spacing:.18em;text-transform:uppercase}article{display:grid;grid-template-columns:44% 1fr;align-items:center;gap:7%}img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:contain;border-radius:48% 48% 8px 8px / 0 0 8px 8px;box-shadow:0 20px 55px #08051199;outline:1px solid #dbb77970;outline-offset:5px}h1{font:normal clamp(36px,4vw,61px)/1.06 Georgia;margin:14px 0}p{color:#e6dbe6;margin:15px 0}blockquote{border-left:2px solid #ddac69;margin:25px 0;padding-left:20px;font:italic 23px/1.35 Georgia}label{display:block;margin-bottom:8px}button{cursor:pointer;color:inherit;border:1px solid #ac8d6585;background:#38233c;padding:14px;border-radius:8px;font:inherit;text-align:left;min-height:44px}button:hover,button:focus-visible{outline:2px solid #ffdb94;background:#553552}#choices{display:grid;gap:10px}#choices button:after{content:'→';float:right;color:#f3c674;margin-left:5px}footer{margin-top:4vh}header button,footer button{background:transparent;border:0;color:#eed2a0;font-size:14px}button:disabled{opacity:.4;cursor:default}#stones{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}#stones button{text-align:center;font:bold 19px Georgia;border-radius:25px 15px}#stones button.on{background:#f7d294;color:#26122f;opacity:1}#hint{color:#ffda96;font-size:15px}h1:focus{outline:none}
+@media(max-width:690px){main{padding:12px 20px}header{margin-bottom:15px}header strong{font-size:19px}article{display:block}img{max-height:34svh;max-width:25.5svh;margin:0 auto 22px}blockquote{margin:15px 0;font-size:20px}h1{font-size:34px;margin:7px 0}p{font-size:16px;margin:8px 0}footer{margin-top:10px}button{padding:11px}small,label{font-size:10px}}
+summary{cursor:pointer;color:#efc983;font-weight:600}details{margin-bottom:18px}#guide{margin:5px 0;font-size:16px}#stones:empty{display:none}#hint:not(:empty){margin:10px 0}</style>
+<main><header><strong>A Batalha Invisível</strong><button id="reset">Recomeçar</button></header>
+<article><img id="portrait" alt=""><section><small>Episódio 1 &nbsp; / &nbsp; O despertar</small><h1 tabindex="-1"></h1><p id="story"></p><blockquote><label></label><span></span></blockquote><details open><summary>Doutor Poesia</summary><p id="guide"></p></details><p id="letter"></p><div id="stones"></div><div id="hint" role="status"></div><div id="choices"></div></section></article>
+<footer><button id="back">← Voltar</button><small>PADH Games</small></footer></main>
+<script>
+const assets={};
+const people={'medo':'Medo','coragem':'Coragem','esperanca':'Esperança','critico-interior':'Crítico Interior','ansiedade':'Ansiedade','doutor-poesia':'Doutor Poesia'};
+const scenes={
+  "start": [
+    "medo",
+    "A voz na serra",
+    "O sino da vila toca uma vez. Hoje você abre o sarau com um poema guardado há anos. A neblina engole a trilha. Seus dedos apertam o papel. O Medo estende a mão.",
+    "Espera. Eu conheço esse aperto. Da última vez que a gente correu aqui, quase caiu. Me dá um instante pra olhar o chão?",
+    "Onde está o primeiro sinal de perigo? E o que você ainda consegue ver daqui?",
+    [
+      "Procurar marcas no chão",
+      "light"
+    ],
+    [
+      "Chamar alguém na neblina",
+      "call"
+    ]
+  ],
+  "light": [
+    "esperanca",
+    "Luz rente ao chão",
+    "Uma senhora se agacha. Na lanterna que ela carrega, uma muda cresce entre duas pedras. Do lado de fora do vidro, você reconhece a mesma folha.",
+    "Meu pai plantava até em lata rachada. Dizia que uma fresta já dava passagem à raiz. Veja onde essas meninas pegaram.",
+    "Uma folha trouxe uma lembrança à Esperança. Alguma imagem veio a você? Tudo bem se não veio.",
+    [
+      "Baixar a lanterna",
+      "trail"
+    ]
+  ],
+  "call": [
+    "coragem",
+    "Uma voz responde",
+    "“Tem alguém aí?” Sua voz volta do paredão. Depois vem outra, mais perto. Uma viajante segura um cajado. A mão dela também treme.",
+    "É minha primeira vez nessa serra. Que bom que você chamou. Eu testo as pedras e você me mostra por onde ir. Combinado?",
+    "O que você percebeu na mão dela? Isso muda o que a palavra coragem significa nesta cena?",
+    [
+      "Combinar um sinal",
+      "echo"
+    ]
+  ],
+  "trail": [
+    "esperanca",
+    "Passos na névoa",
+    "A luz revela três pedras com brotos. Toque primeiro na pedra com uma folha, depois na de duas e por último na de três.",
+    "A luz só alcança um passo. Quando você der esse, eu chego mais perto.",
+    "Repare no que muda quando você procura apenas a próxima folha."
+  ],
+  "echo": [
+    "coragem",
+    "O eco das pedras",
+    "A viajante marca a duração de cada eco com um risco. Toque nos três riscos, do mais comprido ao mais curto.",
+    "Eu escuto daqui. Você enxerga daí. Depois de cada passo, espero o seu sinal.",
+    "Já pensou que pedir companhia também pode ser uma forma de guiar alguém?"
+  ],
+  "time": [
+    "ansiedade",
+    "O sino toca outra vez",
+    "O segundo toque alcança você na entrada da vila. As portas do salão estão fechadas. A Ansiedade chega correndo, com o relógio desmontado nas mãos.",
+    "E se já chamaram seu nome? E se acharam que você desistiu? Eu ensaiei tanta coisa pelo caminho que nem ouvi o primeiro sino.",
+    "Se você contasse a cena a quem ficou na serra, qual parte poderia confirmar?",
+    [
+      "Ouvi o sino duas vezes",
+      "mirror"
+    ],
+    [
+      "Acho que perdi a minha vez",
+      "window"
+    ]
+  ],
+  "window": [
+    "ansiedade",
+    "Através da janela",
+    "Pela fresta, você vê uma menina alinhando cadeiras. No palco, um homem afina o violão. A menina aponta para o cartaz. Ao lado do seu nome está escrito “abertura”.",
+    "Olha só… Eu já tinha imaginado até o aplauso do fim. Ainda estão abrindo as portas.",
+    "Que detalhe da janela mudou a sua leitura do silêncio?",
+    [
+      "Entrar pela porta que se abriu",
+      "mirror"
+    ]
+  ],
+  "mirror": [
+    "critico-interior",
+    "Uma linha riscada",
+    "No camarim, um caco de espelho reflete só uma linha do seu poema. Você reconhece a rasura da noite passada. O Crítico aproxima o vidro.",
+    "Foi aí que você tropeçou no ensaio. Eu fiquei de vigia nessa palavra. E se você esquecer o resto do verso?",
+    "O espelho mostra uma linha. O que ficou fora da moldura?",
+    [
+      "Virar o papel contra a luz",
+      "verse"
+    ],
+    [
+      "Convidar a Coragem para ler comigo",
+      "duet"
+    ]
+  ],
+  "verse": [
+    "doutor-poesia",
+    "A primeira palavra",
+    "A luz atravessa a folha. No verso aparece um desenho antigo. Uma estrada de barro vai dar numa casa de porta azul. Você se lembra de alguém varrendo o terreiro.",
+    "Passe o dedo pela estrada. Agora volte até a porta. Onde você quer que a primeira pessoa da plateia se imagine quando ouvir sua voz?",
+    "Experimente dizer cada palavra devagar. Qual delas abre a cena que você quer contar?",
+    [
+      "Caminho",
+      "road"
+    ],
+    [
+      "Casa",
+      "home"
+    ]
+  ],
+  "duet": [
+    "coragem",
+    "Duas vozes",
+    "A Coragem se aproxima do microfone. Vocês combinam dividir o primeiro verso. O violão se cala. Ela espera seu olhar antes de começar.",
+    "Eu digo “Do alto da serra eu vejo…” e deixo o fim da frase com você. O que você vê?",
+    "Há espaço para uma pausa entre as duas vozes. Escolha a imagem que vai ocupar esse espaço.",
+    [
+      "Vejo um caminho",
+      "road"
+    ],
+    [
+      "Vejo uma casa",
+      "home"
+    ]
+  ],
+  "road": [
+    "doutor-poesia",
+    "Caminho",
+    "",
+    "Na curva da serra, o medo\nme pediu pra ir devagar.\nFoi ele quem viu a pedra\nonde eu podia pisar.",
+    "Que aviso do Medo você levaria consigo? Se quiser, pense numa situação em que valha a pena olhar o chão antes de seguir."
+  ],
+  "home": [
+    "doutor-poesia",
+    "Casa",
+    "",
+    "Minha casa tinha um terreiro,\numa porta azul, um portão.\nHoje coube a casa inteira\nna palma da minha mão.",
+    "Se você pudesse guardar um lugar numa palavra, qual escolheria? Pode guardar a resposta só para você."
+  ]
+};
+const $=s=>document.querySelector(s);let path=['start'],step=0;
+try{const a=JSON.parse(localStorage.getItem('padh.despertar.v1'));if(Array.isArray(a)&&a[0]==='start'&&a.every(k=>Object.hasOwn(scenes,k)))path=a}catch{}
+function go(k){path.push(k);show()}
+function show(){
+const k=path.at(-1),[who,title,story,line,mentor,...options]=scenes[k],end=['road','home'].includes(k),puzzle=['trail','echo'].includes(k);
+step=0;try{localStorage.setItem('padh.despertar.v1',JSON.stringify(path))}catch{}
+$('#portrait').src=assets[who]||who+'.png';$('#portrait').alt=people[who];$('h1').textContent=title;
+$('#story').textContent=end?(path.includes('trail')?'A lanterna da Esperança brilha na primeira fila. ':'A Coragem marca o ritmo com o cajado. ')+(path.includes('duet')?'Vocês dividem o primeiro verso.':'Você respira e começa a ler.')+' ':story;
+$('label').textContent=end?'Seu poema no sarau':k==='verse'?'Doutor Poesia':people[who];$('blockquote span').innerText=line;
+$('#guide').textContent=mentor;$('#letter').textContent=end?'Ao sair do sarau, você encontra uma carta sem assinatura. A letra é sua. “Amanhã, leve o espelho.”':'';$('#back').disabled=path.length===1;$('#hint').textContent='';$('#stones').replaceChildren();$('#choices').replaceChildren();
+if(puzzle){
+const trail=k==='trail',arr=trail?[0,3,0,2,0,0,0,1,0]:[0,0,3,0,2,0,1,0,0];
+arr.forEach((n,i)=>{const b=document.createElement('button');b.textContent=n?(trail?'❧'.repeat(n):'━'.repeat(4-n)):'·';b.setAttribute('aria-label',n?(trail?n+' folhas':'barra de tamanho '+(4-n)):'pedra sem marca');b.onclick=()=>{if(n!==step+1){$('#hint').textContent='Esta pedra oscila. Procure a próxima marca da sequência. Você continua em segurança.';return}b.className='on';b.disabled=true;$('#hint').textContent=++step+' de 3 pedras firmes';if(step===3){$('#hint').textContent=trail?'A lanterna alcança o outro lado. O Medo solta sua mão.':'O último eco se apaga. A viajante oferece o braço na subida.';add('Chegar à vila','time')}sync()};$('#stones').append(b)})}
+function add(t,next){const b=document.createElement('button');b.textContent=t;b.onclick=()=>next==='reset'?restart():go(next);$('#choices').append(b)}
+options.forEach(([t,n])=>add(t,n));if(end)add('Experimentar outro percurso','reset');
+$('h1').focus({preventScroll:true});window.scrollTo(0,0);
+function sync(){if(parent!==window)parent.postMessage({type:'padh-despertar',stage:k,title,text:[title,$('#story').textContent,$('label').textContent,line,'Doutor Poesia',mentor,$('#hint').textContent,$('#letter').textContent,...options.map(o=>o[0])].filter(Boolean).join('\n')},location.origin)} sync(); window.onmessage=e=>{if(e.source===parent&&e.origin===location.origin&&e.data==='padh-sync')sync()}
+}
+function restart(){path=['start'];show()}
+$('#reset').onclick=restart;$('#back').onclick=()=>{if(path.length>1){path.pop();show()}};show();
+</script></html>
