@@ -52,7 +52,7 @@ export function createDoutorRig(parent:THREE.Object3D,host:HTMLElement,game:Game
   const pivot=new THREE.Group();pivot.name="PADH-DoutorPoesia-3D";pivot.visible=false;parent.add(pivot);
   const playerWorld=new THREE.Vector3();
   let disposed=false,ready=false,model:THREE.Object3D|null=null,mixer:THREE.AnimationMixer|null=null;
-  let actions=new Map<DoutorMotion,THREE.AnimationAction>(),active:DoutorMotion|null=null;
+  const actions=new Map<DoutorMotion,THREE.AnimationAction>();\n  let active:DoutorMotion|null=null;
   let phaseBefore="",celebrationPending=false,celebrationPlaying=false,celebrationSeen=false,wasReduced=false;
   let yaw=0,firstFrame=true;
   host.dataset.padhAvatar="loading";
