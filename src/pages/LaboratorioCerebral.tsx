@@ -44,6 +44,7 @@ const LaboratorioCerebral: React.FC = () => {
         <div className="text-center space-y-2">
           <h1 className="text-4xl font-heading font-bold">Laboratório Cerebral</h1>
           <p className="text-muted-foreground">Cinco dimensões. Um universo dentro de você.</p>
+          <Button asChild className="mt-2"><Link to="/padh-games">Entrar na Jornada da Consciência 3D</Link></Button>
         </div>
         <div className="relative h-[58vh] rounded-3xl overflow-hidden border border-primary/25 select-none bg-gradient-to-b from-purple-950 via-purple-900 to-emerald-950">
           <div className="absolute bottom-0 inset-x-0 h-[22%] bg-emerald-900/70" />
