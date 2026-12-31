@@ -1,17 +1,21 @@
+import {JourneyScope,JourneyStatus} from "../games/journey/JourneyStatus";
+import {useJourney} from "../games/journey/useJourney";
 import GameJarvisControls from "../components/jarvis/GameJarvisControls";
 import {useEffect,useRef,useState,type CSSProperties,type PointerEvent as ReactPointerEvent} from "react";
 import {Link} from "react-router-dom";
 import {ENCOUNTERS,SCALE,encounter,type EncounterId,type Category} from "../games/batalha-interior/content";
 import {createWorld,type Phase,type Nearby,type WorldController,type WorldState,type Vector} from "../games/batalha-interior/scene";
-import {complete,persist,readProgress} from "../games/batalha-interior/progress";
 import "../games/batalha-interior/batalha-interior.css";
 
 type VoiceIndex=0|1;
 const PHASE:Record<Phase,string>={explore:"Explorar",intro:"Observar",listen:"Escutar",sort:"Compreender",choose:"Escolher",cross:"Experimentar",reflect:"Refletir",practice:"Aplicar",done:"Concluído"};
 const ORDERS:Record<EncounterId,readonly number[]>={mensagem:[1,0,2],limites:[2,1,0],feedback:[0,2,1],possibilidades:[1,2,0],decisao:[2,0,1]};
 const initialMotion=()=>typeof window!=="undefined"&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-export default function BatalhaInteriorGame(){
-  const [progress,setProgress]=useState(readProgress);
+export default function BatalhaInteriorGame(){return <JourneyScope Room={BatalhaRoom}/>;}
+function BatalhaRoom({userId}:{userId:string|null}){
+  const journey=useJourney("batalha-interior",userId);
+  const progress={completed:journey.completed};
+  const proximo=ENCOUNTERS.find(e=>!progress.completed.includes(e.id));
   const [phase,setPhase]=useState<Phase>("explore");
   const [active,setActive]=useState<EncounterId|null>(null);
   const [heard,setHeard]=useState<VoiceIndex[]>([]);
@@ -22,7 +26,6 @@ export default function BatalhaInteriorGame(){
   const [reducedMotion,setReducedMotion]=useState(initialMotion);
   const [nearby,setNearby]=useState<Nearby>(null);
   const [error,setError]=useState("");
-  const [saveStatus,setSaveStatus]=useState("");
   const [writing,setWriting]=useState("");
   const [showWriting,setShowWriting]=useState(false);
   const [joy,setJoy]=useState<Vector>({x:0,y:0});
@@ -30,7 +33,7 @@ export default function BatalhaInteriorGame(){
   const controller=useRef<WorldController|null>(null),input=useRef<Vector>({x:0,y:0}),pointer=useRef<number|null>(null);
   const state=useRef<WorldState>({phase,active,heard,classified,choice,completed:progress.completed,paused,reducedMotion});
   const dispatch=useRef<(n:NonNullable<Nearby>)=>void>(()=>{});
-  const progressRef=useRef(progress),categoryRef=useRef<Category|null>(null),choiceRef=useRef<number|null>(null);
+  const categoryRef=useRef<Category|null>(null),choiceRef=useRef<number|null>(null);
   const current=active?encounter(active):null;
   const card=current&&classified<3?current.cards[ORDERS[current.id][classified]]:null;
   const canMove=!paused&&["explore","listen","cross"].includes(phase);
@@ -38,7 +41,7 @@ export default function BatalhaInteriorGame(){
   function go(next:Phase){resetInput();state.current={...state.current,phase:next};setPhase(next);setNearby(null)}
   function clearEncounter(){
     setHeard([]);setClassified(0);setCategory(null);categoryRef.current=null;setChoice(null);choiceRef.current=null;
-    setWriting("");setShowWriting(false);setSaveStatus("");
+    setWriting("");setShowWriting(false);
     state.current={...state.current,heard:[],classified:0,choice:null};
   }
   function enter(id:EncounterId,teleport=false){
@@ -77,9 +80,8 @@ export default function BatalhaInteriorGame(){
   }
   function finish(){
     const s=state.current;if(s.phase!=="practice"||s.paused||!s.active)return;
-    const next=complete(progressRef.current,s.active);progressRef.current=next;setProgress(next);
-    state.current={...s,completed:next.completed};
-    const saved=persist(next);setSaveStatus(saved?"Progresso salvo neste navegador.":"Progresso mantido na sessão; o navegador não permitiu salvar.");
+    const next=journey.complete(s.active);
+    state.current={...s,completed:next};
     setWriting("");setShowWriting(false);go("done");
   }
   useEffect(()=>{state.current={phase,active,heard,classified,choice,completed:progress.completed,paused,reducedMotion}},[phase,active,heard,classified,choice,progress.completed,paused,reducedMotion]);
@@ -120,6 +122,8 @@ export default function BatalhaInteriorGame(){
         <div className="bi-progress" aria-label="Encontros concluídos"><strong>{progress.completed.length}<span> / 5</span></strong><span>encontros concluídos</span>
           <div className="bi-segments">{ENCOUNTERS.map(e=><i title={e.title} key={e.id} style={{background:progress.completed.includes(e.id)?e.color:undefined}}/>)}</div></div>
       </header>
+      <JourneyStatus {...journey}/>
+      {phase==="explore"&&!paused&&proximo&&<button type="button" className="bi-button" onClick={()=>enter(proximo.id,true)}>Continuar: {proximo.title}</button>}
       <div className="bi-main-grid">
         <section className="bi-world" aria-label="Cenário tridimensional da Batalha Interior">
           <div className="bi-world-top"><span>✦ {PHASE[phase]}</span><span>{current?.title??"Salão das perspectivas"}</span></div>
@@ -187,12 +191,12 @@ export default function BatalhaInteriorGame(){
               <button className="bi-button" type="button" onClick={()=>{setWriting("");setShowWriting(false);go("practice")}}>Seguir sem registrar</button>
             </>}
             {phase==="practice"&&<><p className="bi-poetic-question">{current.practice}</p><p>Convite voluntário. Você pode concluir sem realizar a prática e retomá-la depois.</p><button className="bi-button" type="button" onClick={finish}>Concluir encontro</button></>}
-            {phase==="done"&&<><p>Você ouviu duas perspectivas, organizou informações e explorou uma escolha. O símbolo {current.token.toLowerCase()} marca a atividade concluída, não um nível de saúde mental.</p><p className="bi-save" role="status">{saveStatus}</p><div className="bi-actions"><button className="bi-button" type="button" onClick={hall}>Explorar outro encontro</button><Link className="bi-small" to="/padh-games">Retornar ao laboratório</Link></div></>}
+            {phase==="done"&&<><p>Você ouviu duas perspectivas, organizou informações e explorou uma escolha. O símbolo {current.token.toLowerCase()} marca a atividade concluída, não um nível de saúde mental.</p><p className="bi-save" role="status">{journey.status==="local"?"Progresso salvo neste navegador.":journey.status==="synced"?"Atividade registrada na conta.":journey.status==="memory"?"Atividade concluída nesta sessão.":"Atividade concluída. Consulte o estado de sincronização acima."}</p><div className="bi-actions"><button className="bi-button" type="button" onClick={hall}>Explorar outro encontro</button><Link className="bi-small" to="/padh-games">Retornar ao laboratório</Link></div></>}
           </fieldset>
         </>}
       </section>
       <footer className="bi-footer">
-        <details><summary>Sobre conteúdo e privacidade</summary><p>Encontros fictícios e versos novos propostos para a adaptação lúdica da Batalha Interior. Não são citações de Evaldo nem uma estrutura oficial de livro. As cinco dimensões correspondem ao Mapa Cerebral.</p><p>O navegador salva somente os identificadores dos encontros concluídos. Classificações, escolhas e reflexões não são enviadas nem armazenadas. Em aparelhos compartilhados, o progresso fica disponível a quem usa o mesmo navegador.</p></details>
+        <details><summary>Sobre conteúdo e privacidade</summary><p>Encontros fictícios e versos novos propostos para a adaptação lúdica da Batalha Interior. Não são citações de Evaldo nem uma estrutura oficial de livro. As cinco dimensões correspondem ao Mapa Cerebral.</p><p>Somente os identificadores dos encontros concluídos são salvos. Com conta, o progresso é sincronizado privadamente; sem conta, permanece no navegador. Classificações, escolhas e reflexões não são enviadas nem armazenadas.</p></details>
         <p>PADH — Poesia Aplicada ao Desenvolvimento Humano · PCH — Poesia Cognitiva Hipnótica. Experiência educativa e reflexiva. Não oferece diagnóstico, não promete cura e não substitui acompanhamento profissional.</p>
       </footer>
     </div>
