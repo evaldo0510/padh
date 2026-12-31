@@ -5,7 +5,7 @@ import "./games-home.css";
 
 const stories = [
   { name:"A Batalha", accent:"Invisível", art:"medo", path:"batalha-invisivel", chapter:"Episódio 1  ·  O despertar",
-    intro:"O sino da vila já tocou. Você prometeu abrir o sarau, mas o Medo bloqueia a trilha. Como atravessar a serra com um poema nas mãos?",
+    intro:"Uma risada interrompeu o verso de um menino. Anos depois, você leva a mesma folha ao sarau. O que vai fazer quando o Medo fechar a passagem?",
     action:"Jogar episódio" },
   { name:"Prisão", accent:"Interior", art:"critico-interior", path:"prisao-interior", chapter:"As sete câmaras",
     intro:"Um espelho mostra só parte da história. Explore as sete prisões, investigue as pistas e escolha o que levar de cada encontro.",
@@ -25,9 +25,12 @@ const cast = [
 const scenes = ["start","light","call","trail","echo","time","window","mirror","verse","duet","road","home"];
 function resume() {
   try {
+    const pro=JSON.parse(localStorage.getItem("padh.cicatriz.v1") || "null");
+    if (pro?.done===false && pro.stack?.length>1) return "Continuar prólogo";
     const path: unknown = JSON.parse(localStorage.getItem("padh.despertar.v1") || "null");
     if (Array.isArray(path) && path.length > 1 && path[0] === "start" && path.every(id=>scenes.includes(id)))
       return ["road","home"].includes(path[path.length-1]) ? "Rever meu poema" : "Continuar episódio";
+      if(pro?.done) return "Continuar episódio";
   } catch { return null; }
   return null;
 }
@@ -83,10 +86,11 @@ export default function GamesHome(){
       </>:<>
         <h2 id="pc-title">Como jogar</h2>
         <h3>Escolha uma jornada</h3><p>Selecione um título na capa e use o botão dourado para entrar.</p>
-        <h3>Em O despertar</h3><p>Leia a cena e escolha como agir. Na serra, toque nas pedras na ordem indicada pelas pistas. Use Voltar para testar outra escolha.</p>
+        <h3>Em O despertar</h3><p>No prólogo, recue para descobrir o que as grades escondem. Você também pode pular ou rever essa cena. Na serra, toque nas pedras na ordem indicada pelas pistas. Use Voltar para testar outra escolha.</p>
         <p>O episódio salva a cena neste navegador. Recomeçar apaga esse percurso. Ao terminar, você pode rever o poema ou explorar outro caminho.</p>
         <h3>Doutor Poesia</h3><p>No episódio, abra “Ouvir ou conversar” para pedir ao Jarvis uma leitura ou uma explicação. O microfone é opcional.</p>
       </>}
     </dialog>
   </main>;
 }
+
