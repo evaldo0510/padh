@@ -1,3 +1,5 @@
+import {createArtifact,createPortalSurround,type ArtId} from "../games/visual/artFactory";
+import {compactScene,fitArtRenderer,installWorldArt,disposeArtScene,markArtFrame,artStatsEnabled} from "../games/visual/worldArt";
 import GameJarvisControls from "../components/jarvis/GameJarvisControls";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
@@ -152,13 +154,14 @@ export default function PadhGames() {
     if (!mount) return;
     let renderer: THREE.WebGLRenderer;
     try {
-      renderer = new THREE.WebGLRenderer({ antialias: true });
+      renderer = new THREE.WebGLRenderer({ antialias: !compactScene(mount), powerPreference: "high-performance" });
     } catch {
       setErro("Este aparelho não abriu o ambiente 3D. Tente em outro navegador.");
       return;
     }
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    renderer.setSize(mount.clientWidth, mount.clientHeight);
+    fitArtRenderer(renderer,mount);
+    const stats=artStatsEnabled();
+    renderer.domElement.style.width="100%";renderer.domElement.style.height="100%";renderer.domElement.style.display="block";
     mount.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
@@ -166,8 +169,9 @@ export default function PadhGames() {
     scene.fog = new THREE.Fog(0x120826, 18, 46);
     const camera = new THREE.PerspectiveCamera(55, mount.clientWidth / mount.clientHeight, 0.1, 100);
 
-    scene.add(new THREE.AmbientLight(0x8a7bd8, 1.1));
-    const luz = new THREE.PointLight(0xf2c14e, 60, 30);
+    scene.add(new THREE.HemisphereLight(0xf2e7ff,0x5d427e,1.7));
+    const fill=new THREE.DirectionalLight(0xffeedc,1.3);fill.position.set(4,8,5);scene.add(fill);
+    const luz = new THREE.PointLight(0xf2c14e, 38, 30);
     luz.position.set(0, 6, 0);
     scene.add(luz);
 
@@ -178,6 +182,7 @@ export default function PadhGames() {
     );
     chao.rotation.x = -Math.PI / 2;
     scene.add(chao);
+    const releaseArt=installWorldArt(scene,"laboratorio",chao);
     [4.5, 8, 12.4].forEach((r, i) => {
       const anel = new THREE.Mesh(
         new THREE.RingGeometry(r - 0.06, r + 0.06, 96),
@@ -221,17 +226,18 @@ export default function PadhGames() {
       grupo.lookAt(0, 0, 0);
       const aceso = concluidas.includes(p.id);
       const anel = new THREE.Mesh(
-        new THREE.TorusGeometry(1.55, 0.13, 20, 64),
+        new THREE.TorusGeometry(1.55, 0.13, 10, 48),
         new THREE.MeshStandardMaterial({ color: p.cor, emissive: p.cor, emissiveIntensity: aceso ? 1.6 : 0.55, roughness: 0.3 })
       );
       anel.position.y = 2;
-      grupo.add(anel);
+      grupo.add(anel);grupo.add(createPortalSurround("laboratorio"));
       const vela = new THREE.Mesh(
         new THREE.CircleGeometry(1.45, 48),
-        new THREE.MeshBasicMaterial({ color: p.cor, transparent: true, opacity: aceso ? 0.34 : 0.14, side: THREE.DoubleSide })
+        new THREE.MeshBasicMaterial({ color: p.cor, transparent: true, opacity: aceso ? 0.18 : 0.065, side: THREE.DoubleSide })
       );
       vela.position.y = 2;
       grupo.add(vela);
+      const artifact=createArtifact(p.id as ArtId);artifact.position.set(0,2,.13);grupo.add(artifact);
       const nome = rotulo(p.nome, "#" + p.cor.toString(16).padStart(6, "0"));
       nome.position.y = 4.1;
       grupo.add(nome);
@@ -263,7 +269,7 @@ export default function PadhGames() {
     const resize = () => {
       camera.aspect = mount.clientWidth / mount.clientHeight;
       camera.updateProjectionMatrix();
-      renderer.setSize(mount.clientWidth, mount.clientHeight);
+      fitArtRenderer(renderer,mount);
     };
     window.addEventListener("resize", resize);
 
@@ -329,7 +335,7 @@ export default function PadhGames() {
       }
       if (novoPerto !== pertoAtual) { pertoAtual = novoPerto; setPerto(novoPerto); }
 
-      renderer.render(scene, camera);
+      renderer.render(scene, camera);markArtFrame(renderer,mount,stats);
     };
     raf = requestAnimationFrame(animar);
 
@@ -338,8 +344,9 @@ export default function PadhGames() {
       window.removeEventListener("keydown", kd);
       window.removeEventListener("keyup", ku);
       window.removeEventListener("resize", resize);
+      releaseArt();disposeArtScene(scene);quadros.forEach(t=>t.dispose());
       renderer.dispose();
-      mount.removeChild(renderer.domElement);
+      renderer.domElement.remove();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [concluidas]);
@@ -506,6 +513,7 @@ export default function PadhGames() {
 
         <section className="mt-6 grid gap-3 sm:grid-cols-2">
           <div className="rounded-2xl bg-[#1d0f3d] p-5">
+            <img src="/padh-games/art/covers/prisao-interior.webp" alt="Símbolos originais: espelho, máscara e relógio" width={960} height={540} loading="lazy" decoding="async" className="mb-3 aspect-video w-full rounded-xl object-cover" />
             <p className="font-serif text-lg text-[#f2c14e]">Prisão Interior — A Jornada da Liberdade</p>
             <p className="mt-1 text-sm text-[#cfc4e8]">Sete experiências simbólicas para explorar situações, interpretações e escolhas.</p>
             <Link to="/padh-games/prisao-interior" className="mt-3 inline-flex rounded-full bg-[#f2c14e] px-5 py-2 font-semibold text-[#241243]">
@@ -513,6 +521,7 @@ export default function PadhGames() {
             </Link>
           </div>
           <div className="rounded-2xl bg-[#1d0f3d] p-5">
+            <img src="/padh-games/art/covers/batalha-interior.webp" alt="Dois objetos de encontro e duas formas que se unem, em galeria roxa e dourada" width={960} height={540} loading="lazy" decoding="async" className="mb-3 aspect-video w-full rounded-xl object-cover" />
             <p className="font-serif text-lg text-[#f2c14e]">Batalha Interior — O Conflito das Escolhas</p>
             <p className="mt-1 text-sm text-[#cfc4e8]">Pensamentos, desejos e receios em tensão: observar, compreender e escolher — sem derrotar partes de si.</p>
             <Link to="/padh-games/batalha-interior" className="mt-3 inline-flex rounded-full bg-[#f2c14e] px-5 py-2 font-semibold text-[#241243]">

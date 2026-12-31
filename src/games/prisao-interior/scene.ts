@@ -1,3 +1,5 @@
+import {createPortalSurround} from "../visual/artFactory";
+import {compactScene,fitArtRenderer,installWorldArt,markArtFrame,artStatsEnabled} from "../visual/worldArt";
 import * as THREE from "three";
 import { PRISONS, type PrisonId } from "./content";
 import { createSymbol } from "./models";
@@ -20,26 +22,27 @@ type WorldOptions = {
   onError:(message:string)=>void;
 };
 function label(text:string, color:string){
-  const c=document.createElement("canvas");c.width=768;c.height=160;
+  const c=document.createElement("canvas");c.width=512;c.height=128;
   const ctx=c.getContext("2d");
   if (!ctx) return new THREE.Group();
-  ctx.fillStyle="#160d2ae8";ctx.fillRect(0,15,768,130);
-  ctx.font="bold 55px system-ui";ctx.textAlign="center";ctx.textBaseline="middle";
-  ctx.fillStyle=color;ctx.fillText(text,384,80,704);
+  ctx.fillStyle="#160d2ae8";ctx.fillRect(0,10,512,108);
+  ctx.font="bold 38px system-ui";ctx.textAlign="center";ctx.textBaseline="middle";
+  ctx.fillStyle=color;ctx.fillText(text,256,64,480);
   const tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;
   const s=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,depthWrite:false}));s.scale.set(3.65,.76,1);return s;
 }
 const clamp=(v:number,a:number,b:number)=>Math.max(a,Math.min(b,v));
 export function createWorld(host:HTMLElement, opts:WorldOptions):WorldController {
-  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,powerPreference:"high-performance"});
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio,1.6));renderer.outputColorSpace=THREE.SRGBColorSpace;
+  const renderer=new THREE.WebGLRenderer({antialias:!compactScene(host),alpha:false,powerPreference:"high-performance"});
+  renderer.outputColorSpace=THREE.SRGBColorSpace;
   renderer.setClearColor(0x11091e);renderer.domElement.setAttribute("aria-hidden","true");
-  host.appendChild(renderer.domElement);
+  host.appendChild(renderer.domElement);const stats=artStatsEnabled();
   const scene=new THREE.Scene();scene.background=new THREE.Color(0x11091e);scene.fog=new THREE.Fog(0x11091e,24,48);
   const camera=new THREE.PerspectiveCamera(53,1,.1,80);
-  scene.add(new THREE.HemisphereLight(0xffe9cc,0x594078,2.1));
-  const light=new THREE.DirectionalLight(0xffe6c4,2.4);light.position.set(4,10,6);scene.add(light);
+  scene.add(new THREE.HemisphereLight(0xf4e7ff,0x594078,1.85));
+  const light=new THREE.DirectionalLight(0xffefd9,2.0);light.position.set(4,10,6);scene.add(light);
   const floor=new THREE.Mesh(new THREE.CircleGeometry(14,80),new THREE.MeshStandardMaterial({color:0x271b43,roughness:.85}));floor.rotation.x=-Math.PI/2;scene.add(floor);
+  const releaseArt=installWorldArt(scene,"prisao-interior",floor);
   for(const r of [3.1,6.7,10.2,13.8]){
     const ring=new THREE.Mesh(new THREE.RingGeometry(r-.025,r+.025,96),new THREE.MeshBasicMaterial({color:r===10.2?0xd5ad66:0x6f5298,side:THREE.DoubleSide}));ring.rotation.x=-Math.PI/2;ring.position.y=.025;scene.add(ring);
   }
@@ -62,12 +65,12 @@ export function createWorld(host:HTMLElement, opts:WorldOptions):WorldController
     group.rotation.y=angle+Math.PI; scene.add(group);
     const mat=new THREE.MeshStandardMaterial({color:p.color,emissive:p.color,emissiveIntensity:.23,metalness:.4,roughness:.4});
     const portal=new THREE.Mesh(new THREE.TorusGeometry(1.65,.12,10,48),mat);portal.position.y=1.85;group.add(portal);
-    const plinth=new THREE.Mesh(new THREE.CylinderGeometry(1.72,1.86,.18,28),new THREE.MeshStandardMaterial({color:0x3d2c53,roughness:.75}));plinth.position.y=.09;group.add(plinth);
+    const plinth=new THREE.Mesh(new THREE.CylinderGeometry(1.72,1.86,.18,28),new THREE.MeshStandardMaterial({color:0x3d2c53,roughness:.75}));plinth.position.y=.09;group.add(plinth);group.add(createPortalSurround("prisao-interior"));
     const bars:THREE.Mesh[]=[];
     for(const x of [-.8,-.4,0,.4,.8]){
       const bar=new THREE.Mesh(new THREE.BoxGeometry(.10,2.35,.12),mat);bar.position.set(x,1.55,0);group.add(bar);bars.push(bar);
     }
-    const turn=new THREE.Group();const artifact=createSymbol(p.model,p.color);artifact.scale.setScalar(.71);turn.add(artifact);turn.position.set(0,1.85,.40);group.add(turn);
+    const turn=new THREE.Group();const artifact=createSymbol(p.model,p.color);artifact.scale.multiplyScalar(.78);turn.add(artifact);turn.position.set(0,1.85,.40);group.add(turn);
     const sign=label(p.title,p.color);sign.position.set(0,3.95,0);group.add(sign);
     const clueObjects=([0,1] as const).map(index=>{
       const crystal=new THREE.Mesh(new THREE.OctahedronGeometry(.32),new THREE.MeshStandardMaterial({color:p.color,emissive:p.color,emissiveIntensity:.6,roughness:.23,metalness:.35}));
@@ -112,7 +115,7 @@ export function createWorld(host:HTMLElement, opts:WorldOptions):WorldController
   const visibility=()=>{if(document.hidden)reset();};
   window.addEventListener("keydown",keydown);window.addEventListener("keyup",keyup);window.addEventListener("blur",reset);
   document.addEventListener("visibilitychange",visibility);renderer.domElement.addEventListener("webglcontextlost",lost);
-  const resize=()=>{const w=Math.max(1,host.clientWidth),h=Math.max(1,host.clientHeight);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()};
+  const resize=()=>{const w=Math.max(1,host.clientWidth),h=Math.max(1,host.clientHeight);fitArtRenderer(renderer,host);camera.aspect=w/h;camera.updateProjectionMatrix()};
   const ro=new ResizeObserver(resize);ro.observe(host);resize();
   const tmp=new THREE.Vector3(),camGoal=new THREE.Vector3(),look=new THREE.Vector3(),cameraToAvatar=new THREE.Vector3(),occluder=new THREE.Vector3();
   let last=performance.now(),elapsed=0,raf=0,nearby:Nearby=null,facing=1;
@@ -192,10 +195,10 @@ export function createWorld(host:HTMLElement, opts:WorldOptions):WorldController
         p.bars[i].position.y=state.reducedMotion?y:THREE.MathUtils.lerp(p.bars[i].position.y,y,clamp(dt*5,0,1));
         p.bars[i].scale.y=done ? .24 : 1;
       }
-      p.turn.rotation.y=Math.sin(t*.7)*.28;
+      p.turn.rotation.y=p.id===state.active?Math.atan2(camera.position.x-p.group.position.x,camera.position.z-p.group.position.z)-p.group.rotation.y:Math.sin(t*.7)*.28;
       p.clueObjects.forEach(c=>{const visible=state.phase==="clues"&&state.active===p.id&&!state.collected.includes(c.index);c.crystal.visible=visible;c.text.visible=visible;c.crystal.rotation.y=t*.85;c.crystal.position.y=.75+(state.reducedMotion?0:.10*Math.sin(t*2+c.index));});
     }
-    report(canMove?nearest(state):null); renderer.render(scene,camera);
+    report(canMove?nearest(state):null); renderer.render(scene,camera);markArtFrame(renderer,host,stats);
   }
   camera.position.set(0,6.6,12.2);camera.lookAt(0,1.4,3.9);
   raf=requestAnimationFrame(animate);
@@ -206,7 +209,7 @@ export function createWorld(host:HTMLElement, opts:WorldOptions):WorldController
       camGoal.set(avatar.position.x*.88,6.6,avatar.position.z*.88+8.0);camera.position.copy(camGoal);
     },
     dispose(){
-      if(disposed)return;disposed=true;cancelAnimationFrame(raf);ro.disconnect();reset();
+      if(disposed)return;disposed=true;releaseArt();cancelAnimationFrame(raf);ro.disconnect();reset();
       window.removeEventListener("keydown",keydown);window.removeEventListener("keyup",keyup);window.removeEventListener("blur",reset);
       document.removeEventListener("visibilitychange",visibility);renderer.domElement.removeEventListener("webglcontextlost",lost);
       const geometries=new Set<THREE.BufferGeometry>(),materials=new Set<THREE.Material>(),textures=new Set<THREE.Texture>(pending);
