@@ -145,13 +145,13 @@ const Index = () => {
       />
       <Header />
       <main>
-      <Link to="/padh-games/travessia" className="relative block overflow-hidden" aria-label="Entrar no jogo A Travessia">
-        <img src="/imagens/travessia-porta.webp" alt="" className="h-[46vh] w-full object-cover" />
+      <Link to="/padh-games/batalha-invisivel" className="relative block overflow-hidden" aria-label="Entrar no jogo A Batalha Invisível">
+        <img src="/despertar/doutor-poesia.png" alt="" className="h-[46vh] w-full object-cover" />
         <span className="absolute inset-0 bg-gradient-to-t from-[#100b1d] via-transparent to-transparent" />
         <span className="absolute inset-x-0 bottom-0 p-5 text-center">
           <span className="block text-xs tracking-[0.25em] text-amber-300">PADH GAMES</span>
-          <span className="block font-serif text-3xl text-[#f2e8d5]">A Travessia</span>
-          <span className="mt-3 inline-block animate-pulse rounded-full bg-[#c9a35d] px-6 py-3 font-bold text-[#170d28]">▶ Toque para jogar</span>
+          <span className="block font-serif text-3xl text-[#f2e8d5]">A Batalha Invisível</span>
+          <span className="mt-3 inline-block animate-pulse rounded-full bg-[#c9a35d] px-6 py-3 font-bold text-[#170d28]">▶ Jogar O Despertar</span>
         </span>
       </Link>
       
