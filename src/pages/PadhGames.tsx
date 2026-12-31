@@ -132,7 +132,7 @@ function LaboratorioRoom({userId}:{userId:string|null}) {
   const journey=useJourney("laboratorio",userId);
   const concluidas:string[]=journey.completed;
   const [idx,setIdx]=useState(()=>{const i=PORTAIS.findIndex(p=>!concluidas.includes(p.id));return i<0?0:i;});
-  const [etapa,setEtapa]=useState<Etapa>("dialogo");
+  const [etapa,setEtapa]=useState<Etapa>("inicio" as Etapa);
   const [rodada,setRodada]=useState(0);
   const [retorno,setRetorno]=useState("");
   const [reflexao,setReflexao]=useState("");
@@ -153,6 +153,14 @@ function LaboratorioRoom({userId}:{userId:string|null}) {
         <div className="mt-4 flex gap-1">{PORTAIS.map((p,i)=><span key={p.id} className={`h-1.5 flex-1 rounded-full ${concluidas.includes(p.id)?"bg-amber-300":i===idx?"bg-white":"bg-white/25"}`}/>)}</div>
         <div className="mt-auto">
           <p className="text-xs uppercase tracking-[0.3em] text-amber-300">{portal.nome} · {idx+1} de 5</p>
+          {etapa===("inicio" as Etapa)&&<><h1 className="mt-2 font-serif text-3xl leading-tight">Laboratório da Consciência</h1>
+          <p className="mt-3 text-base text-[#e8e0f5]">Aqui você encontra seus pensamentos, emoções e sentimentos. O Doutor Poesia caminha com você — e está sempre à disposição quando precisar de um conselho.</p>
+          <div className="mt-5 flex flex-col gap-3">
+            <button onClick={()=>setEtapa("dialogo")} className="min-h-[58px] w-full animate-pulse rounded-full bg-[#c9a35d] text-lg font-bold text-[#170d28]">▶ Aventura guiada com o Doutor</button>
+            <Link to="/padh-games/batalha-interior" className="flex min-h-[58px] w-full items-center justify-center rounded-2xl border border-amber-200/50 bg-black/45 text-lg">⚔ Batalha Invisível</Link>
+            <Link to="/padh-games/prisao-autoimagem" className="flex min-h-[58px] w-full items-center justify-center rounded-2xl border border-amber-200/50 bg-black/45 text-lg">🪞 Explorar: Prisão da Autoimagem</Link>
+            <Link to="/padh-games/travessia" className="flex min-h-[58px] w-full items-center justify-center rounded-2xl border border-amber-200/50 bg-black/45 text-lg">🚪 A Travessia</Link>
+          </div></>}
           {etapa==="dialogo"&&<><h1 className="mt-2 font-serif text-3xl leading-tight">{portal.pergunta}</h1><p className="mt-3 text-base text-[#e8e0f5]">{conteudo.dialogo}</p><p className="mt-3 font-serif text-lg italic text-amber-200">“{conteudo.frase}”</p>
           <button onClick={()=>{setRodada(0);setEtapa("desafio");}} className="mt-6 min-h-[58px] w-full animate-pulse rounded-full bg-[#c9a35d] text-lg font-bold text-[#170d28]">▶ Entrar nesta sala</button></>}
           {etapa==="desafio"&&<><p className="text-sm text-amber-200">Toque {rodada+1} de {conteudo.rodadas.length}</p><h1 className="mt-2 font-serif text-2xl leading-tight">{conteudo.rodadas[rodada].pergunta}</h1>
