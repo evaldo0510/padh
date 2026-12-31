@@ -2,7 +2,22 @@
 <style>
 *{box-sizing:border-box}body{margin:0;color:#fff4da;background:radial-gradient(ellipse at 25% 40%,#50284b,transparent 62%),#120d1e;font:17px/1.5 system-ui}main{max-width:1150px;margin:auto;padding:3vh 5vw}header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}header{margin-bottom:3vh}header strong{font:normal 24px Georgia}small,label{color:#efc983;font:bold 11px system-ui;letter-spacing:.18em;text-transform:uppercase}article{display:grid;grid-template-columns:44% 1fr;align-items:center;gap:7%}img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:contain;border-radius:48% 48% 8px 8px / 0 0 8px 8px;box-shadow:0 20px 55px #08051199;outline:1px solid #dbb77970;outline-offset:5px}h1{font:normal clamp(36px,4vw,61px)/1.06 Georgia;margin:14px 0}p{color:#e6dbe6;margin:15px 0}blockquote{border-left:2px solid #ddac69;margin:25px 0;padding-left:20px;font:italic 23px/1.35 Georgia}label{display:block;margin-bottom:8px}button{cursor:pointer;color:inherit;border:1px solid #ac8d6585;background:#38233c;padding:14px;border-radius:8px;font:inherit;text-align:left;min-height:44px}button:hover,button:focus-visible{outline:2px solid #ffdb94;background:#553552}#choices{display:grid;gap:10px}#choices button:after{content:'→';float:right;color:#f3c674;margin-left:5px}footer{margin-top:4vh}header button,footer button{background:transparent;border:0;color:#eed2a0;font-size:14px}button:disabled{opacity:.4;cursor:default}#stones{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}#stones button{text-align:center;font:bold 19px Georgia;border-radius:25px 15px}#stones button.on{background:#f7d294;color:#26122f;opacity:1}#hint{color:#ffda96;font-size:15px}h1:focus{outline:none}
 @media(max-width:690px){main{padding:12px 20px}header{margin-bottom:15px}header strong{font-size:19px}article{display:block}img{max-height:34svh;max-width:25.5svh;margin:0 auto 22px}blockquote{margin:15px 0;font-size:20px}h1{font-size:34px;margin:7px 0}p{font-size:16px;margin:8px 0}footer{margin-top:10px}button{padding:11px}small,label{font-size:10px}}
-summary{cursor:pointer;color:#efc983;font-weight:600}details{margin-bottom:18px}#guide{margin:5px 0;font-size:16px}#stones:empty{display:none}#hint:not(:empty){margin:10px 0}</style>
+summary{cursor:pointer;color:#efc983;font-weight:600}details{margin-bottom:18px}#guide{margin:5px 0;font-size:16px}#stones:empty{display:none}#hint:not(:empty){margin:10px 0}
+@keyframes flutuar{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes pulsar{0%,100%{box-shadow:0 0 0 0 #f3c67400}50%{box-shadow:0 0 22px 4px #f3c67488}}
+@keyframes nevoa{0%{background-position:0% 40%}100%{background-position:120% 60%}}
+@keyframes entrar{from{opacity:0;transform:translateY(26px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes tremer{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+body{background-size:180% 180%;animation:nevoa 14s ease-in-out infinite alternate}
+article{animation:entrar .7s ease both}
+img{animation:flutuar 4.5s ease-in-out infinite}
+#choices button{animation:pulsar 2.2s ease-in-out infinite;min-height:58px;font-size:18px}
+#choices button:active{transform:scale(.97)}
+#stones button{min-height:64px;animation:flutuar 3.4s ease-in-out infinite}
+#stones button:nth-child(2n){animation-delay:.6s}#stones button:nth-child(3n){animation-delay:1.1s}
+#stones button.on{animation:pulsar 1.2s ease-in-out infinite}
+.treme{animation:tremer .35s ease 2}
+</style>
 <main><header><strong>A Batalha Invisível</strong><button id="reset">Recomeçar</button></header>
 <article><img id="portrait" alt=""><section><small>Episódio 1 &nbsp; / &nbsp; O despertar</small><h1 tabindex="-1"></h1><p id="story"></p><blockquote><label></label><span></span></blockquote><details open><summary>Doutor Poesia</summary><p id="guide"></p></details><p id="letter"></p><div id="stones"></div><div id="hint" role="status"></div><div id="choices"></div></section></article>
 <footer><button id="back">← Voltar</button><small>PADH Games</small></footer></main>
@@ -159,7 +174,7 @@ $('label').textContent=end?'Seu poema no sarau':k==='verse'?'Doutor Poesia':peop
 $('#guide').textContent=mentor;$('#letter').textContent=end?'Ao sair do sarau, você encontra uma carta sem assinatura. A letra é sua. “Amanhã, leve o espelho.”':'';$('#back').disabled=path.length===1;$('#hint').textContent='';$('#stones').replaceChildren();$('#choices').replaceChildren();
 if(puzzle){
 const trail=k==='trail',arr=trail?[0,3,0,2,0,0,0,1,0]:[0,0,3,0,2,0,1,0,0];
-arr.forEach((n,i)=>{const b=document.createElement('button');b.textContent=n?(trail?('🌱'.repeat(n)+' '+n+(n===1?' folha':' folhas')):'━'.repeat(4-n)):'pedra';b.setAttribute('aria-label',n?(trail?n+' folhas':'barra de tamanho '+(4-n)):'pedra sem marca');b.onclick=()=>{if(n!==step+1){$('#hint').textContent='Esta pedra oscila. Procure a próxima marca da sequência. Você continua em segurança.';return}b.className='on';b.disabled=true;$('#hint').textContent=++step+' de 3 pedras firmes';if(step===3){$('#hint').textContent=trail?'A lanterna alcança o outro lado. O Medo solta sua mão.':'O último eco se apaga. A viajante oferece o braço na subida.';add('Chegar à vila','time')}sync()};$('#stones').append(b)})}
+arr.forEach((n,i)=>{const b=document.createElement('button');b.textContent=n?(trail?('🌱'.repeat(n)+' '+n+(n===1?' folha':' folhas')):'━'.repeat(4-n)):'pedra';b.setAttribute('aria-label',n?(trail?n+' folhas':'barra de tamanho '+(4-n)):'pedra sem marca');b.onclick=()=>{if(n!==step+1){b.classList.add('treme');setTimeout(()=>b.classList.remove('treme'),750);$('#hint').textContent='Esta pedra oscila. Procure a próxima marca da sequência. Você continua em segurança.';return}b.className='on';b.disabled=true;$('#hint').textContent=++step+' de 3 pedras firmes';if(step===3){$('#hint').textContent=trail?'A lanterna alcança o outro lado. O Medo solta sua mão.':'O último eco se apaga. A viajante oferece o braço na subida.';add('Chegar à vila','time')}sync()};$('#stones').append(b)})}
 function add(t,next){const b=document.createElement('button');b.textContent=t;b.onclick=()=>next==='reset'?restart():go(next);$('#choices').append(b)}
 options.forEach(([t,n])=>add(t,n));if(end)add('Experimentar outro percurso','reset');
 $('h1').focus({preventScroll:true});window.scrollTo(0,0);
