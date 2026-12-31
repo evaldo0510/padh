@@ -1,3 +1,4 @@
+import {createDoutorRig} from "../avatar/doutorRig";
 import {createPortalSurround} from "../visual/artFactory";
 import {compactScene,fitArtRenderer,installWorldArt,markArtFrame,artStatsEnabled} from "../visual/worldArt";
 import * as THREE from "three";
@@ -85,6 +86,7 @@ export function createWorld(host:HTMLElement, opts:WorldOptions):WorldController
   });
   // Mantém a identidade existente do Doutor Poesia (sprite animado no espaço 3D).
   const avatar=new THREE.Group();avatar.position.set(0,0,4.8);scene.add(avatar);
+  const rig=createDoutorRig(avatar,host,"prisao-interior"),rigTarget=new THREE.Vector3();
   const shadow=new THREE.Mesh(new THREE.CircleGeometry(.52,24),new THREE.MeshBasicMaterial({color:0x080510,transparent:true,opacity:.6}));shadow.rotation.x=-Math.PI/2;shadow.position.y=.04;avatar.add(shadow);
   const fallback=new THREE.Group();avatar.add(fallback);
   const coat=new THREE.Mesh(new THREE.CapsuleGeometry(.31,.68,4,10),new THREE.MeshStandardMaterial({color:0xeacfa1}));coat.position.y=.78;fallback.add(coat);
@@ -198,7 +200,14 @@ export function createWorld(host:HTMLElement, opts:WorldOptions):WorldController
       p.turn.rotation.y=p.id===state.active?Math.atan2(camera.position.x-p.group.position.x,camera.position.z-p.group.position.z)-p.group.rotation.y:Math.sin(t*.7)*.28;
       p.clueObjects.forEach(c=>{const visible=state.phase==="clues"&&state.active===p.id&&!state.collected.includes(c.index);c.crystal.visible=visible;c.text.visible=visible;c.crystal.rotation.y=t*.85;c.crystal.position.y=.75+(state.reducedMotion?0:.10*Math.sin(t*2+c.index));});
     }
-    report(canMove?nearest(state):null); renderer.render(scene,camera);markArtFrame(renderer,host,stats);
+    report(canMove?nearest(state):null);
+    const focus=portals.find(p=>p.id===(state.active??nearby?.id));
+    const clueIndex=nearby?.kind==="clue"?nearby.index:null;
+    const clue=clueIndex!==null?focus?.clueObjects.find(c=>c.index===clueIndex):undefined;
+    const target=clue?clue.crystal.getWorldPosition(rigTarget):focus?focus.group.getWorldPosition(rigTarget):null;
+    rig.frame({dt,x,z,moving,paused:state.paused,reducedMotion:state.reducedMotion,phase:state.phase,target,camera:camera.position});
+    if(rig.isReady()){sprite.visible=false;fallback.visible=false;}
+    renderer.render(scene,camera);markArtFrame(renderer,host,stats);
   }
   camera.position.set(0,6.6,12.2);camera.lookAt(0,1.4,3.9);
   raf=requestAnimationFrame(animate);
@@ -209,7 +218,7 @@ export function createWorld(host:HTMLElement, opts:WorldOptions):WorldController
       camGoal.set(avatar.position.x*.88,6.6,avatar.position.z*.88+8.0);camera.position.copy(camGoal);
     },
     dispose(){
-      if(disposed)return;disposed=true;releaseArt();cancelAnimationFrame(raf);ro.disconnect();reset();
+      if(disposed)return;disposed=true;rig.dispose();releaseArt();cancelAnimationFrame(raf);ro.disconnect();reset();
       window.removeEventListener("keydown",keydown);window.removeEventListener("keyup",keyup);window.removeEventListener("blur",reset);
       document.removeEventListener("visibilitychange",visibility);renderer.domElement.removeEventListener("webglcontextlost",lost);
       const geometries=new Set<THREE.BufferGeometry>(),materials=new Set<THREE.Material>(),textures=new Set<THREE.Texture>(pending);
