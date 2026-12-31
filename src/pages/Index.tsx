@@ -37,6 +37,11 @@ const flickerLog = (label: string, extra?: Record<string, unknown>) => {
 };
 
 const Index = () => {
+  const ouvirDoutor = async (e: React.MouseEvent) => {
+    e.preventDefault(); e.stopPropagation();
+    const { data } = await supabase.functions.invoke("jarvis-chat", { body: { action: "tts", text: "Olá, eu sou o Doutor Poesia. Bem-vindo à Batalha Invisível. Aqui, seus pensamentos, emoções e sentimentos ganham voz — e eu caminho com você. Toque em Jogar O Despertar e venha comigo." } });
+    if (data?.audio) { const a = new Audio(`data:audio/wav;base64,${data.audio}`); a.play().catch(()=>{}); }
+  };
   const [session, setSession] = useState<Session | null>(null);
   const [checkingSession, setCheckingSession] = useState(true);
   const [showParticles, setShowParticles] = useState(false);
@@ -151,7 +156,7 @@ const Index = () => {
         <span className="absolute inset-x-0 bottom-0 p-5 text-center">
           <span className="block text-xs tracking-[0.25em] text-amber-300">PADH GAMES</span>
           <span className="block font-serif text-3xl text-[#f2e8d5]">A Batalha Invisível</span>
-          <span className="mt-3 inline-block animate-pulse rounded-full bg-[#c9a35d] px-6 py-3 font-bold text-[#170d28]">▶ Jogar O Despertar</span>
+          <span className="mt-3 inline-block animate-pulse rounded-full bg-[#c9a35d] px-6 py-3 font-bold text-[#170d28]">▶ Jogar O Despertar</span><button type="button" onClick={ouvirDoutor} className="mt-3 block mx-auto rounded-full border border-amber-200/70 bg-black/50 px-5 py-2 text-sm text-amber-100">🔊 Ouvir o Doutor Poesia</button>
         </span>
       </Link>
       
