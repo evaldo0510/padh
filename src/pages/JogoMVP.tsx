@@ -10,6 +10,7 @@ const CENAS = [
   { quem: "Crítico Interior", img: "/despertar/critico-interior.png", fala: "Você sempre desiste no meio. Para que começar de novo?", escolhas: ["Responder com calma", "Deixar ele falar e seguir"] },
   { quem: "Coragem", img: "/despertar/coragem.png", fala: "Coragem não é não sentir medo. É caminhar com ele ao lado.", escolhas: ["Caminhar com o Medo ao lado", "Segurar a mão da Esperança"] },
   { quem: "Ansiedade", img: "/despertar/ansiedade.png", fala: "E se der tudo errado amanhã? E depois? E depois?", escolhas: ["Voltar para o agora", "Respirar e olhar a pedra de hoje"] },
+  { quem: "Doutor Poesia", img: "/despertar/doutor-poesia.png", fala: "Às vezes carregamos uma cicatriz e nem percebemos — a da falta de perdão, a do medo, a da ansiedade. Mas quando você entende o processo dela, ela não é mais ferida: vira remédio para outra pessoa.", escolhas: ["Minha cicatriz pode virar remédio", "Quero sair dessa prisão"] },
   { quem: "Doutor Poesia", img: "/despertar/doutor-poesia.png", fala: "Você atravessou a névoa um passo de cada vez. Agora, o poema é seu.", escolhas: ["Revelar meu poema"] },
 ];
 
