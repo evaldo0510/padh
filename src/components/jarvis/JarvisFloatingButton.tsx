@@ -247,6 +247,7 @@ const JarvisFloatingButton: React.FC = () => {
   },[]);
   useEffect(()=>{tail.current?.scrollIntoView({block:"nearest"});},[messages,open]);
   const blocked=Boolean(ctx&&bridge.paused);
+  if(location.pathname==='/'||location.pathname.startsWith('/jogo')||location.pathname.startsWith('/padh-games')) return null; // Doutor Poesia faz parte do jogo, sem ícone separado
   return <>
     {open&&<div data-jarvis-panel className="fixed bottom-40 right-4 z-[90] flex max-h-[70vh] w-[min(92vw,380px)] flex-col overflow-hidden rounded-2xl border border-primary/25 bg-background/95 text-foreground shadow-2xl backdrop-blur" role="dialog" aria-label="Conversa com o Doutor Poesia" onKeyDown={e=>{if(e.key==="Escape"){e.preventDefault();close();}e.stopPropagation();}}>
       <div className="flex items-center justify-between border-b border-primary/15 bg-primary/5 px-4 py-3">
