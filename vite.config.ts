@@ -33,9 +33,9 @@ export default defineConfig(() => ({
       includeAssets: ['favicon.png', 'robots.txt', 'apple-touch-icon.png', 'logo-pwa.svg', 'pwa-192x192.png', 'pwa-512x512.png', 'maskable-icon-512x512.png', 'og-image.png', 'og-image.svg', 'pch-logo-180.png', 'pch-logo-192.png', 'pch-logo-32.png', 'pch-logo-48.png', 'pch-logo-512.png', 'pch-logo-96.png', 'pch-logo.svg', 'placeholder.svg'],
       manifest: {
         id: '/',
-        name: 'PADH — Poesia Aplicada ao Desenvolvimento Humano',
-        short_name: 'PADH',
-        description: 'A palavra como instrumento de consciência, expressão e transformação.',
+        name: 'PADH Games',
+        short_name: 'PADH Games',
+        description: 'Jogue A Batalha Invisível, Prisão Interior e A Travessia com o Doutor Poesia.',
         lang: 'pt-BR',
         theme_color: '#170D2B',
         background_color: '#170D2B',
