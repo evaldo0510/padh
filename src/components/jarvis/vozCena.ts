@@ -58,8 +58,10 @@ export function lerAparelho(text:string,done:(ok:boolean)=>void){
   const score=(v:SpeechSynthesisVoice)=>Number(/^pt[-_]BR/i.test(v.lang))*10+
     Number(v.localService)*2+Number(/premium|enhanced|natural|aprimorada|neural/i.test(v.name))*4;
   const voices=synth.getVoices();
-  const voice=voices.filter(v=>/^pt([-_]|$)/i.test(v.lang)).sort((a,b)=>score(b)-score(a))[0];
-  if(voices.length&&!voice){done(false);return}
+  let selected='';
+  try {selected=localStorage.getItem('padh.voz.pt.v1')||''}catch { /* Automatic voice */ }
+  const voice=voices.find(v=>/^pt([-_]|$)/i.test(v.lang)&&v.voiceURI===selected)||voices.filter(v=>/^pt([-_]|$)/i.test(v.lang)).sort((a,b)=>score(b)-score(a))[0];
+
   interrupted=()=>done(true);
   function next(){
     const part=parts.shift();
