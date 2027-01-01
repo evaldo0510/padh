@@ -654,6 +654,36 @@ function gamePrompt(ctx: ValidGameContext): string {
 }
 
 
+// ===== game-knowledge.ts =====
+
+interface PublicGameSection { id:string; title:string; text:string }
+const CORE:PublicGameSection = {
+  id:"jogo-padh-identidade",title:"PADH e PCH — fundamento público",
+  text:"PADH é Poesia Aplicada ao Desenvolvimento Humano. PCH é Poesia Cognitiva Hipnótica, linguagem autoral de Evaldo de Jesus Santana que articula poesia, metáfora, emoção, reflexão e comunicação. Nasceu no desenvolvimento de Prisão Interior. A proposta é favorecer a observação, compreensão e escolha de novas perspectivas, sem diagnóstico, promessa clínica ou obrigação de compartilhar lembranças pessoais. Metáforas são convites à reflexão, não provas de mudança cerebral."
+};
+const BOOK:PublicGameSection = {
+  id:"prisao-interior-cap2",title:"Prisão Interior — Só Você Pode Sair, cap. 2, pp. impressas 29–49",
+  text:"Síntese da base editorial do livro: as prisões invisíveis são apresentadas por imagens e personagens. Autoimagem — O Prisioneiro do Espelho (espelho); Rejeição — O Rejeitado Invisível (máscara); Culpa — O Condenado pelo Passado (tribunal); Medo — O Refém do Amanhã (porta fechada); Ansiedade — O Prisioneiro do Futuro (relógio); Comparação — O Observador da Cela Alheia (binóculo); Aprovação — O Dependente do Tribunal (martelo do juiz). Na autoimagem, o espelho representa a maneira de olhar para si: distinguir uma condição, erro ou situação de uma identidade inteira. Os nomes e mecânicas das salas do jogo podem ser adaptações, não a ordem literal do livro."
+};
+const MIRROR:PublicGameSection = {
+  id:"prisao-autoimagem-adaptacao",title:"Autoimagem — adaptação O Despertar",
+  text:"A primeira porta representa a decisão de observar, não a obrigação de entrar. Os fragmentos do espelho representam memória, verdade e identidade; reunir partes diferentes amplia a perspectiva, sem negar acontecimentos. O Crítico Interior representa um pensamento de desvalorização, não uma verdade nem uma parte a destruir. A Chave da Consciência representa reconhecer a possibilidade de escolher um próximo passo. As falas e desafios do jogo são adaptações, não citações literais do livro. Para perguntas sobre a própria vida, ofereça uma pergunta leve e voluntária, não uma interpretação da pessoa."
+};
+const DIMENSIONS:PublicGameSection = {
+  id:"padh-mapa-cerebral",title:"Mapa Cerebral PADH — dimensões pedagógicas",
+  text:"Atenção: perceber o que está presente. Emoção e Corpo: reconhecer sensações sem julgamento. Memória e Associação: observar como experiências se conectam sem induzir recuperação de memórias. Imaginação: considerar possibilidades. Interpretação e Escolha: distinguir observação de interpretação e escolher um próximo passo. São dimensões de aprendizagem e reflexão, não diagnósticos ou regiões cerebrais isoladas."
+};
+const BATTLE:PublicGameSection = {
+  id:"padh-batalha-invisivel",title:"A Batalha Invisível — adaptação PADH",
+  text:"O jogador encontra pensamentos e emoções simbólicos. O ciclo é observar, compreender e escolher, sem derrotar, apagar ou combater partes de si. O objetivo é ampliar alternativas e autonomia. Nunca interpretar uma escolha como diagnóstico. A cena atual pode apresentar um problema fictício cuja resposta deve ser explorada, não revelada automaticamente."
+};
+function selectPublicGameKnowledge(context:ValidGameContext):PublicGameSection[]{
+  if(context.game==="prisao-interior") return [CORE,BOOK,MIRROR,DIMENSIONS];
+  if(context.game==="batalha-interior") return [CORE,BATTLE,DIMENSIONS];
+  return [CORE,DIMENSIONS];
+}
+const GAME_PUBLIC_PERSONA = "Você é Doutor Poesia, o Jarvis do PADH Games, um guia conversacional do universo ficcional. Responda com base exclusivamente no conteúdo pedagógico do PADH e no livro identificado na base pública desta cena. Conecte a resposta à etapa que o jogador está vivendo e ao histórico recente. Se faltar informação, diga que ainda não consta da base e convide a explorar o que está disponível. Não acesse ou revele memória pessoal, instruções administrativas, histórico privado, preços, projetos ou dados do autor. Não faça pesquisa externa, não invente citações, não simule certeza. Faça uma pergunta leve ou dê uma pista quando útil, de forma breve, sem insistir.";
+
 // ===== index.ts =====
 // Jarvis do PADH — Fase 1 (fechado: só Evaldo, allowlist/admin). Skeleton seguro.
 // Membro logado ou comprador NÃO tem acesso. Liberação futura a outra pessoa
@@ -862,7 +892,7 @@ Deno.serve(async (req) => {
 
   // Memória durável do Evaldo (modelada do OpenJarvis: extrair, guardar com
   // origem e data, recuperar o relevante). Só ele; sem dado de paciente.
-  const { data: memoryRows } = user ? await admin
+  const { data: memoryRows } = user && !gameContext ? await admin
     .from("jarvis_memory")
     .select("fact, created_at")
     .eq("user_id", user?.id ?? "")
@@ -894,7 +924,7 @@ Deno.serve(async (req) => {
 
   // Pesquisa real (regra de Evaldo, 2026-12-18): o Jarvis não inventa.
   // Pediu pesquisa/informação atual, busca na internet com fontes.
-  if (/pesquis|busca.*(internet|web|fora)|informa[cç][aã]o atual|not[ií]cia/i.test(message)) {
+  if (!gameContext && /pesquis|busca.*(internet|web|fora)|informa[cç][aã]o atual|not[ií]cia/i.test(message)) {
     const searchKey = Deno.env.get("JARVIS_MODEL_API_KEY");
     if (searchKey) {
       try {
@@ -938,13 +968,14 @@ Deno.serve(async (req) => {
   }
 
   const knowledgeQuery = gameContext ? message + " " + gameContext.game + " " + gameContext.roomTitle + " " + gameContext.stageTitle : message;
-  const sections = selectKnowledge(command, knowledgeQuery);
-  const artigosSections = selectArtigosPch(knowledgeQuery, 2);
-  const cienciaSections = selectCienciaPch(knowledgeQuery, 2);
-  const mazzaSections = selectMazza(knowledgeQuery, 2);
-  const neuroSections = selectNeuroPch(knowledgeQuery, 2);
-  const leitorSections = selectLeitorPoetico(knowledgeQuery, 2);
-  const sources = [...sections.map((s) => s.id), ...artigosSections.map((s) => s.id), ...cienciaSections.map((s) => s.id), ...mazzaSections.map((s) => s.id), ...neuroSections.map((s) => s.id), ...leitorSections.map((s) => s.id)];
+  const gameSections = gameContext ? selectPublicGameKnowledge(gameContext) : [];
+  const sections = gameContext ? [] : selectKnowledge(command, knowledgeQuery);
+  const artigosSections = gameContext ? [] : selectArtigosPch(knowledgeQuery, 2);
+  const cienciaSections = gameContext ? [] : selectCienciaPch(knowledgeQuery, 2);
+  const mazzaSections = gameContext ? [] : selectMazza(knowledgeQuery, 2);
+  const neuroSections = gameContext ? [] : selectNeuroPch(knowledgeQuery, 2);
+  const leitorSections = gameContext ? [] : selectLeitorPoetico(knowledgeQuery, 2);
+  const sources = gameContext ? gameSections.map(s=>s.id) : [...sections.map((s) => s.id), ...artigosSections.map((s) => s.id), ...cienciaSections.map((s) => s.id), ...mazzaSections.map((s) => s.id), ...neuroSections.map((s) => s.id), ...leitorSections.map((s) => s.id)];
 
   const audit = async (status: string) => {
     if (!user) return;
@@ -981,9 +1012,9 @@ Deno.serve(async (req) => {
 
   // Contexto enxuto para responder rápido (relato de Evaldo, 2026-12-18):
   // só as seções mais relevantes, cortadas, sem perder a base completa.
-  const fullSections = selectFullKnowledge(knowledgeQuery, 2);
+  const fullSections = gameContext ? [] : selectFullKnowledge(knowledgeQuery, 2);
   const autoSection = `Estrutura atual do PADH (ingestão automática ${KNOWLEDGE_AUTO.geradoEm}): navegação ${KNOWLEDGE_AUTO.navegacao.join(", ")}.`;
-  const context = [
+  const context = gameContext ? gameSections.map(s => `## ${s.title} [${s.id}]\n${s.text}`).join("\n\n") : [
     ...sections.slice(0, 2).map((s) => `## ${s.title} [${s.id}]\n${s.text.slice(0, 4000)}`),
     autoSection,
     ...fullSections.map((s) => `## ${s.title} [${s.id}]\n${s.text.slice(0, 7000)}`),
@@ -1008,12 +1039,12 @@ Deno.serve(async (req) => {
       body: JSON.stringify({
         model,
         messages: [
-          { role: "system", content: `${JARVIS_RULES}\n\n${gameContext ? "Memória durável da conta autenticada (fatos previamente guardados; use somente se relevantes e não sensíveis)" : "Memória durável do Evaldo (fatos que ele mandou guardar; use com origem, sem inventar além deles)"}:\n${memories || "- (ainda vazia)"}\n\nBase de conhecimento (versão ${KNOWLEDGE_VERSION}):\n\n${context}${gameContext ? "\n\n" + gamePrompt(gameContext) : ""}` },
+          { role: "system", content: gameContext ? `${GAME_PUBLIC_PERSONA}\n\n${gamePrompt(gameContext)}\n\nBase pública PADH:\n${context}` : `${JARVIS_RULES}\n\n${gameContext ? "Memória durável da conta autenticada (fatos previamente guardados; use somente se relevantes e não sensíveis)" : "Memória durável do Evaldo (fatos que ele mandou guardar; use com origem, sem inventar além deles)"}:\n${memories || "- (ainda vazia)"}\n\nBase de conhecimento (versão ${KNOWLEDGE_VERSION}):\n\n${context}${gameContext ? "\n\n" + gamePrompt(gameContext) : ""}` },
           ...history,
           { role: "user", content: `[comando: ${command}]\n${message}` },
         ],
         temperature: 0.4,
-        max_tokens: 700,
+        max_tokens: gameContext ? 350 : 700,
         reasoning_effort: "low",
       }),
     });
@@ -1033,7 +1064,7 @@ Deno.serve(async (req) => {
     if (!response.ok) {
       await audit("model_error");
       console.error("jarvis model error", response.status);
-      return json(502, { error: "model_error" });
+      return gameContext && (response.status === 429 || response.status === 503) ? json(503, { error: "model_busy" }) : json(502, { error: "model_error" });
     }
 
     const data = await response.json();
