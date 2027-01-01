@@ -40,7 +40,7 @@ export default function JogoMVP() {
     void a.play().catch((err:unknown)=>{
       if(audioRef.current!==a)return;
       if(err instanceof DOMException && err.name==='NotAllowedError')setEstado('retry');
-      else {setAviso('Falha ao tocar o áudio. Tente a voz do aparelho.');setEstado('error')}
+      else {setAviso('Falha ao tocar o áudio. Toque de novo.');setEstado('error')}
     });
   }
   async function falar(texto:string, aparelho=prefereAparelho()){
@@ -60,10 +60,10 @@ export default function JogoMVP() {
       if(ctrl.signal.aborted)return;
       const a=new Audio(src);audioRef.current=a;
       a.onended=()=>setEstado('idle');
-      a.onerror=()=>{setAviso('Não foi possível tocar o áudio. Tente a voz do aparelho.');setEstado('error')};
+      a.onerror=()=>{setAviso('Não foi possível tocar o áudio. Toque de novo.');setEstado('error')};
       reproduzir(a);
     }catch{
-      if(!ctrl.signal.aborted){setEstado('error');setAviso('Jarvis indisponível agora. Toque em “Ouvir pelo aparelho”.')}
+      if(!ctrl.signal.aborted){setEstado('error');setAviso('Preparando a voz do Doutor… toque de novo.')}
     }
   }
   const comecar = () => { setComecou(true); falar(CENAS[0].fala); };
@@ -86,8 +86,7 @@ export default function JogoMVP() {
         if(estado==='loading'||estado==='playing'){interromper();setEstado('idle');return}
         if(estado==='retry'&&audioRef.current)reproduzir(audioRef.current);
         else void falar(texto);
-      }}>{estado==='playing'||estado==='loading'?'Parar':estado==='retry'?'Tocar áudio':voz?'Ouvir pelo aparelho':'Ouvir com Jarvis'}</button>
-      <button type="button" className="min-h-11 rounded-full bg-amber-100 px-4 text-sm font-semibold text-purple-950" onClick={()=>{escolherVoz(!voz);void falar(texto,!voz)}}>{voz?'Ouvir com Jarvis':'Ouvir pelo aparelho'}</button>
+      }}>{estado==='playing'||estado==='loading'?'Parar':estado==='retry'?'Tocar áudio':'Ouvir com Jarvis'}</button>
     </div>
     <button type="button" data-padh-som="" className="min-h-11 text-sm text-amber-100 underline" onClick={()=>{interromper();setEstado("idle")}}>Testar som</button>
     <div role="status" className="mt-1 text-sm text-amber-100">{estado==='loading'?'Preparando a voz…':estado==='retry'?'Toque para liberar o áudio.':aviso}</div>
