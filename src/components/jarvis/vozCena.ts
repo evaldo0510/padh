@@ -81,8 +81,7 @@ export function lerAparelho(text:string,done:(ok:boolean)=>void){
 const pref='padh.narrador.v1';
 let local=false;
 export function prefereAparelho(){
-  try {local=localStorage.getItem(pref)==='local'} catch { /* Only this tab. */ }
-  return local;
+  return false; // Doutor Poesia sempre com a voz do Jarvis, igual ao site. Nunca a voz robótica do aparelho.
 }
 export function escolherVoz(useDevice:boolean){
   local=useDevice;
