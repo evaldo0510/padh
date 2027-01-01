@@ -46,7 +46,7 @@ function Historia({livro}:{livro:boolean}){
   useEffect(()=>{setDevice(prefereAparelho())},[status]);
   const tocando=['speaking','thinking','listening'].includes(status);
   return <main className="fixed inset-0 flex flex-col bg-[#130f20] text-[#fff1d8]">
-    <nav className="flex shrink-0 flex-wrap items-center justify-between gap-x-2 border-b border-amber-200/20 px-3 text-sm" aria-label="Jornada">
+    <nav className="flex shrink-0 flex-wrap items-center justify-between gap-x-2 border-b border-amber-200/20 px-2 text-[13px] sm:text-sm" aria-label="Jornada">
       <Link className="py-3" to="/padh-games">← Jornadas</Link>
       <select aria-label="Voz de leitura" className="min-h-11 max-w-[30vw] bg-[#130f20] text-amber-100" value={device?'local':'jarvis'} onChange={e=>{
         invokeGameAction("stop");
@@ -55,6 +55,7 @@ function Historia({livro}:{livro:boolean}){
       }}><option value="jarvis">Jarvis</option><option value="local">Aparelho</option></select>
       <button type="button" className="min-h-11 text-amber-200" disabled={!cena||cena.paused}
         onClick={()=>invokeGameAction(tocando?'stop':'read')}>{tocando?'Parar':'Ouvir'}</button>
+      <button data-padh-som="" type="button" className="min-h-11 px-1" onClick={()=>invokeGameAction("stop")}>Testar som</button>
       <button type="button" aria-expanded={painel} aria-controls="voz-folha" className="min-h-11" onClick={()=>abrir(!painel)}>
         {painel?'Fechar controles':'Doutor Poesia'}
       </button>

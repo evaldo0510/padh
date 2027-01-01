@@ -88,6 +88,7 @@ export default function JogoMVP() {
       }}>{estado==='playing'||estado==='loading'?'Parar':estado==='retry'?'Tocar áudio':voz?'Ouvir pelo aparelho':'Ouvir com Jarvis'}</button>
       <button type="button" className="min-h-11 rounded-full bg-amber-100 px-4 text-sm font-semibold text-purple-950" onClick={()=>{escolherVoz(!voz);void falar(texto,!voz)}}>{voz?'Ouvir com Jarvis':'Ouvir pelo aparelho'}</button>
     </div>
+    <button type="button" data-padh-som="" className="min-h-11 text-sm text-amber-100 underline" onClick={()=>{interromper();setEstado("idle")}}>Testar som</button>
     <div role="status" className="mt-1 text-sm text-amber-100">{estado==='loading'?'Preparando a voz…':estado==='retry'?'Toque para liberar o áudio.':aviso}</div>
   </div>;
   return (

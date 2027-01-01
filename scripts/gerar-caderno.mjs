@@ -3,7 +3,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 
 const html=readFileSync('src/pages/folha.html','utf8');
 const controls=`<nav style="position:sticky;z-index:5;top:0;background:#170f24;padding:6px 4vw;display:flex;flex-wrap:wrap;align-items:center;gap:10px">
-<a href="/padh-games/e-se" style="color:#ffe0a3">Versão com Jarvis</a>
+<script defer src="/padh-som-v1.js"></script><button data-padh-som onclick="silence()">Testar som</button><a href="/padh-games/e-se" style="color:#ffe0a3">Versão com Jarvis</a>
 <button id="falar" style="margin-left:auto">Ouvir pelo aparelho</button>
 <small role="status" id="audioStatus"></small></nav>`;
 const reader=String.raw`
@@ -22,8 +22,9 @@ btn.onclick=()=>{
  if(!device||!window.SpeechSynthesisUtterance)return unavailable();
  const list=device.getVoices();
  const pt=list.filter(v=>/^pt([-_]|$)/i.test(v.lang));
- const voice=pt.find(v=>/^pt[-_]BR/i.test(v.lang)&&v.localService)||pt.find(v=>/^pt[-_]BR/i.test(v.lang))||pt[0];
- if(list.length&&!voice)return unavailable();
+ let savedVoice='';try{savedVoice=localStorage.getItem('padh.voz.pt.v1')}catch{}
+ const voice=pt.find(v=>v.voiceURI===savedVoice)||pt.find(v=>/^pt[-_]BR/i.test(v.lang)&&v.localService)||pt.find(v=>/^pt[-_]BR/i.test(v.lang))||pt[0];
+
  const parts=current.text.match(/.{1,145}(?:\s|$)|\S+/gu)||[];
  const round=++version;
  btn.textContent='Parar leitura';msg.textContent='';
