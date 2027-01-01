@@ -55,3 +55,27 @@ test('E se mantém os dois percursos e a comparação após recarregar', async (
   await page.goto('/padh-games/e-se');
   await expect(historia.getByText('Na margem de hoje',{exact:true})).toBeVisible();
 });
+
+
+test('o caderno exibe arte e permite trocar a voz quando o Jarvis falha', async ({page})=>{
+  await page.route('**/functions/v1/jarvis-chat',route=>route.fulfill({status:502,json:{error:'tts_error'}}));
+  await page.addInitScript(()=>{
+    Object.defineProperty(window,'speechSynthesis',{configurable:true,value:{
+      getVoices:()=>[],cancel:()=>{},speak:(u:SpeechSynthesisUtterance)=>{
+        document.body.dataset.lastVoice=u.lang;
+        setTimeout(()=>u.onend?.call(u,new Event('end') as SpeechSynthesisEvent),10);
+      }
+    }});
+  });
+  await page.goto('/padh-games/e-se');
+  const story=page.frameLocator('iframe[title="A Cicatriz Invisível — E se?"]');
+  await story.getByText('Abrir o caderno',{exact:true}).click();
+  await expect(story.locator('#art')).toHaveAttribute('src','/cenas/escola.webp');
+  await expect.poll(()=>story.locator('#art').evaluate(img=>(img as HTMLImageElement).naturalWidth)).toBeGreaterThan(500);
+  await page.getByRole('button',{name:'Ouvir',exact:true}).click();
+  await expect(page.getByText(/A voz do Jarvis está indisponível/)).toBeVisible();
+  await page.getByRole('button',{name:'Ouvir pelo aparelho',exact:true}).click();
+  await expect(page.locator('body')).toHaveAttribute('data-last-voice','pt-BR');
+  await page.reload();
+  await expect(page.getByLabel('Voz de leitura')).toHaveValue('local');
+});

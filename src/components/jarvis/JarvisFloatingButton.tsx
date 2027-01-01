@@ -1,3 +1,4 @@
+import { vozJarvis, lerAparelho, pararLeitor, prefereAparelho, escolherVoz, semVoz } from "./vozCena";
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { Mic, Send, Volume2, X, Square, Play } from "lucide-react";
@@ -45,6 +46,8 @@ const JarvisFloatingButton: React.FC = () => {
   const [draft,setDraft] = useState("");
   const [status,setStatus] = useState<VoiceStatus>("idle");
   const [live,setLive] = useState(false);
+  const [local,setLocal]=useState(prefereAparelho);
+  const alvoVoz=useRef('');
   const [retry,setRetry] = useState(false);
   const messagesRef = useRef<Msg[]>([]);
   const statusRef = useRef<VoiceStatus>("idle");
@@ -72,7 +75,7 @@ const JarvisFloatingButton: React.FC = () => {
     try { if(r.abort) r.abort(); else r.stop(); } catch { /* already stopped */ }
   };
   const cancel = () => {
-    ++token.current;
+    ++token.current;pararLeitor();alvoVoz.current="";
     abortRef.current?.abort(); abortRef.current=null;
     stopMic();
     const a=audioRef.current; audioRef.current=null;
@@ -85,19 +88,32 @@ const JarvisFloatingButton: React.FC = () => {
   const fail = (text:string) => { setLiveMode(false); append({role:"system",text}); update("error"); };
   const valid = (id:number) => id===token.current && openRef.current && !isPaused();
 
-  async function speak(text:string,id:number):Promise<boolean> {
+  async function speak(text:string,id:number,roteiro=false):Promise<boolean> {
+    if(!valid(id))return false;
+    alvoVoz.current=text;
+    const dispositivo=prefereAparelho();
+    setLocal(dispositivo);
+    if(dispositivo){
+      update('speaking');
+      const ok=await new Promise<boolean>(resolve=>{
+        resolvePlayback.current=()=>resolve(false);
+        lerAparelho(text,resolve);
+      });
+      if(!valid(id))return false;
+      resolvePlayback.current=null;
+      if(!ok){fail(semVoz);return false}
+      update('idle');return true;
+    }
     for(const part of chunks(text)) {
       if(!valid(id)) return false;
       update("thinking");
       const controller=new AbortController(); abortRef.current=controller;
       let src:string;
       try {
-        const { data,error }=await supabase.functions.invoke<{audio_base64?:string;mime?:string}>("jarvis-chat",{body:{action:"tts",text:part},signal:controller.signal});
-        if(!valid(id)) return false;
-        if(error || !data?.audio_base64 || (data.mime && data.mime!=="audio/wav")) throw new Error("tts");
-        src="data:audio/wav;base64,"+data.audio_base64;
+        src=await vozJarvis(part,controller.signal,roteiro);
+        if(!valid(id))return false;
       } catch {
-        if(valid(id)) fail("A voz natural está indisponível agora. O texto continua disponível; tente ouvir novamente mais tarde.");
+        if(valid(id)) fail("A voz do Jarvis está indisponível agora. Toque em “Ouvir pelo aparelho” para continuar.");
         return false;
       }
       const audio=new Audio(src); audioRef.current=audio;
@@ -196,7 +212,7 @@ const JarvisFloatingButton: React.FC = () => {
     if(!text.trim())return;
     cancel();show(true);const id=token.current;
     append({role:"system",text:game?"Leitura da etapa: "+game.roomTitle+" · "+game.stageTitle:"Lendo o conteúdo selecionado ou principal da página."});
-    await speak(text.slice(0,6000),id);
+    await speak(text.slice(0,6000),id,Boolean(game));
   }
   const actionRef=useRef<(action:"talk"|"read"|"explain"|"stop",c:GameContext)=>void>(()=>{});
   actionRef.current=(action,c)=>{
@@ -212,7 +228,7 @@ const JarvisFloatingButton: React.FC = () => {
   const lastKey=useRef(contextKey+"|"+location.pathname+"|"+bridge.paused);
   useLayoutEffect(()=>{
     const key=contextKey+"|"+location.pathname+"|"+bridge.paused;
-    if(lastKey.current!==key){lastKey.current=key;cancel();setDraft("");}
+    if(lastKey.current!==key){lastKey.current=key;cancel();setDraft("");if(location.pathname==='/padh-games/e-se')show(false);}
   },[contextKey,location.pathname,bridge.paused]);
   const cleanup=useRef(cancel);cleanup.current=cancel;
   useEffect(()=>{
@@ -244,6 +260,13 @@ const JarvisFloatingButton: React.FC = () => {
       </div>
       {!ctx&&<div className="flex flex-wrap gap-2 border-t border-primary/15 px-3 pt-3">{["Quero viver o PADH","Quero estudar a formação","Quero ver a ciência","Tenho uma dúvida"].map(label=><button key={label} type="button" disabled={status==="thinking"} onClick={()=>void send(label)} className="rounded-full border border-amber-400/50 px-3 py-1.5 text-xs">{label}</button>)}</div>}
       <div className="flex flex-wrap items-center gap-2 border-t border-primary/15 px-3 pt-2">
+        {!blocked&&(ctx||alvoVoz.current)&&<button type="button" className="min-h-11 rounded-full bg-amber-200 px-3 py-2 text-sm font-semibold text-purple-950" onClick={()=>{
+          const texto=alvoVoz.current||ctx?.text;
+          if(!texto)return;
+          const novo=!local;
+          cancel();escolherVoz(novo);setLocal(novo);
+          void speak(texto,token.current);
+        }}>{local?'Ouvir com Jarvis':'Ouvir pelo aparelho'}</button>}
         {retry&&<button type="button" className="flex items-center gap-1 rounded border p-2 text-xs" onClick={()=>retryRef.current?.()}><Play size={16}/> Reproduzir voz</button>}
         {(status!=="idle"||live)&&<button type="button" className="flex items-center gap-1 rounded border p-2 text-xs" onClick={cancel}><Square size={14}/> Parar voz e microfone</button>}
         {live&&<small>Conversa ao vivo ativa</small>}
@@ -260,3 +283,4 @@ const JarvisFloatingButton: React.FC = () => {
   </>;
 };
 export default JarvisFloatingButton;
+

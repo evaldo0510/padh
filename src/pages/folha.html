@@ -2,24 +2,26 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#130f20;color:#fff1d8;font:16px/1.55 system-ui}main{max-width:980px;margin:auto;padding:18px 5vw 38px}header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:8px}small,b,summary{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#e9c388}h1,h2,p{margin:0}h1{font:normal clamp(28px,5vw,52px) Georgia;margin:14px 0 20px}h2{font:normal 26px Georgia;margin:14px 0 5px}section{position:relative;overflow:hidden;border-radius:18px;background:#241937;isolation:isolate}svg{display:block;width:100%;height:clamp(144px,29vh,280px);background:linear-gradient(var(--sky),#e69664);transition:background .5s}article{padding:22px clamp(16px,4vw,38px) 28px}p{white-space:pre-line;font:normal clamp(20px,3vw,26px)/1.42 Georgia;margin:10px 0 20px}button,textarea{font:inherit;color:inherit;min-height:44px;border:1px solid #a586655c;background:#ffffff06;border-radius:12px;cursor:pointer;padding:11px 15px}button:hover,button:focus-visible{background:#523954;outline:2px solid #e9c388}button:disabled{opacity:.4}nav button,header button,footer button{font-size:14px;padding:6px 10px}#actions{display:grid;gap:10px}#actions button{text-align:left}#actions button:only-child{background:#edc88e;color:#22172b;font-weight:650;text-align:center}footer{margin:16px 0;color:#d2bdd8;font-size:14px}details{font-size:14px;white-space:pre-line;margin:20px 0;color:#d9cde1}summary{cursor:pointer}textarea{width:100%;cursor:text}#verse{color:#f6d092;font:italic 21px/1.55 Georgia;white-space:pre-line;margin-bottom:14px}#steps{display:flex;gap:6px;margin-bottom:12px}i{height:3px;background:#483859;flex:1}i.on{background:#eac188}#obj{transform-origin:400px 140px}#sun{transition:transform .6s}#pause{padding:22px}#pause button{margin:5px}body.rest section,body.rest footer{display:none}body:not(.rest) #pause{display:none}#caption{color:#cbbad9;font-size:14px;margin-top:12px}#scene:focus{outline:none}@media(min-width:800px){main{padding:30px}section{display:grid;grid-template-columns:42% 58%;min-height:490px}svg{height:100%;position:absolute;width:42%}article{grid-column:2;align-self:center}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 #duas:not(:empty){display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}#duas div{background:#170f24;border-top:3px solid #a497d5;padding:14px;border-radius:10px;white-space:pre-line;line-height:1.55}#duas div+div{background:#f6e6c9;color:#34213d;border-color:#c68c32}#duas b{display:block;margin:6px 0;color:inherit}#duas div+div b{color:#6a4013}main.duplo section{display:block}main.duplo svg{display:none}#actions button:first-child:not(:only-child){border-color:#c59b62}#steps i:nth-child(1){border-radius:4px}@media(max-width:580px){#duas:not(:empty){grid-template-columns:1fr}}#reader{overflow-wrap:anywhere}#actions button{white-space:normal}body.rest.duplo section{display:none}#actions .novo{background:#edc88e;color:#22172b;font-weight:bold}@media(max-width:799px){main{padding:8px 4vw 20px}h1{font-size:28px;margin:3px 0 12px}svg{height:clamp(98px,19vh,162px)}article{padding:14px 16px 19px}p{font-size:19px}h2{font-size:23px;margin:6px 0}#steps{margin-bottom:8px}}
-@media(min-width:800px){section>svg{min-height:100%}}
-@media(prefers-reduced-motion:no-preference){
-#rewind .chair{animation:volta 1.15s ease-out both}
-#rewind .page{transform-origin:397px 142px;animation:folha 1.15s ease-out both}
-#rewind .chalk{transform-origin:450px 90px;animation:giz 1.15s ease-out both}
-@keyframes volta{from{transform:translate(38px,6px) rotate(4deg)}}
-@keyframes folha{from{transform:translate(0,44px) scaleX(.16) rotate(-18deg)}}
-@keyframes giz{from{transform:translate(-7px,90px) rotate(-50deg)}}
-}
+body{background:radial-gradient(ellipse at 14% 15%,#301d35,transparent 63%),#100c19;min-height:100dvh}
+main{max-width:1170px}h1{font-style:italic;letter-spacing:-.03em;color:#fff0cf}
+section{background:linear-gradient(145deg,#291c32,#180f23);border:1px solid #dba86745;box-shadow:0 16px 44px #08041166}
+figure{position:relative;isolation:isolate;margin:0;overflow:hidden;display:grid;place-items:center;background:#1a0e19}
+figure:before{content:"";position:absolute;inset:-30px;background:var(--shot) center/cover;filter:blur(19px) brightness(.45);z-index:-1}
+figure img{display:block;position:absolute;width:100%;height:100%;object-fit:cover;object-position:50% var(--focus,42%);mask-image:linear-gradient(180deg,black 84%,#0009)}
+article{padding:24px 32px 30px}#text{font-size:clamp(20px,1.85vw,25px);line-height:1.44}
+#actions button{background:#fbe9bd08;border:1px solid #efca8866;font-size:16px;min-height:48px}
+#actions button:hover,#actions button:focus-visible{background:#472a40}
+#actions button:only-child,#actions button.novo{color:#291727;background:linear-gradient(112deg,#ffdf9e,#d9a75f)}
+@media(min-width:800px){section{grid-template-columns:48% 52%;min-height:490px}
+figure img{height:auto;max-height:100%;object-fit:contain;mask-image:linear-gradient(transparent,#000 8%,#000 92%,transparent)}}
+@media(max-width:799px){main{padding-top:6px}header{min-height:42px}header button{border:none;color:#ebc587}h1{margin:0 0 10px}
+figure{height:clamp(193px,67vw,340px)}article{padding:16px 18px 22px}#text{font-size:19px}h2{font-size:22px}#actions button{font-size:15px}}
+@media(max-height:690px) and (max-width:799px){figure{height:175px}}
+@media(prefers-reduced-motion:no-preference){figure.rewind img{animation:rewind .9s ease-out} @keyframes rewind{0%{opacity:.1;filter:sepia(1) brightness(1.7)}100%{opacity:1;filter:none}}}
 </style>
 <main><header><small>A Batalha Invisível</small><button id="stop">Pausar</button></header><h1 id="heading">A Cicatriz Invisível</h1><div id="steps"></div>
 <div id="pause"><h2>A história espera por você.</h2><p>Há risadas e uma lembrança de constrangimento na escola. Você pode pular esse trecho ou encerrar quando quiser.</p><button id="resume">Retomar</button><button id="skip">Ir direto ao quintal</button><button id="reset">Recomeçar</button></div>
-<section><svg viewBox="0 0 800 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-<circle id="sun" cx="433" cy="109" r="64" fill="#ffe5ad"/><path fill="#98607a" d="M0 116Q110 64 264 148T531 137T800 102V320H0"/><path fill="#553654" d="M0 203Q202 77 381 185T800 143V320H0"/><path fill="#301f40" d="M0 205L800 185V320H0"/><path fill="#bd7762" d="M409 195Q551 220 431 239T490 320H265Q199 257 382 237T398 195"/>
-<g fill="#160f25"><path d="M221 236L240 120 197 65 246 102 282 19 264 114 317 76 269 142 264 236Z"/><circle cx="206" cy="44" r="77"/><circle cx="290" cy="23" r="60"/><path d="M517 194v-54l55-36 72 41v53Z"/><path d="M493 147l78-53 94 55Z"/></g><path fill="#ffc581" d="M535 153h18v18h-18zm39 7h20v35h-20z"/>
-<g id="obj" stroke="#ffdda0" stroke-width="3" fill="#241835"></g>
-<path fill="#130f20" d="M0 240Q114 203 319 320H0M800 219Q664 189 473 320H800"/>
-</svg><article><small id="counter"></small><h2 id="scene" tabindex="-1"></h2><div id="caption"></div><p id="text"></p><div id="verse"></div><div id="duas"></div><div id="actions"></div></article></section>
+<section><figure id="still"><img id="art" alt="" fetchpriority="high"></figure><article><small id="counter"></small><h2 id="scene" tabindex="-1"></h2><div id="caption"></div><p id="text"></p><div id="verse"></div><div id="duas"></div><div id="actions"></div></article></section>
 <footer><button id="back">← Voltar</button><span id="pocket"></span><button id="quiet">Pular cena</button></footer>
 <details><summary>Sobre esta história</summary>Ficção interativa inspirada na trajetória de Evaldo de Jesus Santana e na Poesia Aplicada ao Desenvolvimento Humano. Diálogos e personagens criados para este ensaio. Nenhuma fala é atribuída à família ou reproduzida do livro. O segundo percurso é ficcional e não prevê como uma pessoa reagiria na vida real. Contém constrangimento escolar. Sem pontuação ou resposta obrigatória.
 
@@ -28,7 +30,6 @@ O percurso fica neste navegador quando disponível. Sua frase livre só fica na 
 <script>
 const $=id=>document.getElementById(id);
 const titles=['A última chamada','O som de casa','A cadeira vazia','A risada','O lado de cá do espelho','Antes que a luz acenda'];
-const art=['<path d="M400 142v66m-27 0h54"/><rect x="381" y="65" width="38" height="80" rx="19"/><path d="M369 109v15a31 31 0 0 0 62 0v-15"/>','<path d="M341 85L396 97 459 85V180L396 193 341 180ZM396 97V193M352 112l33 7m-33 12l33 7m23-20l39-8m-39 28l28-5"/>','<path d="M355 202V83h85v119M355 150h85v19h-85ZM355 99h85v23h-85Z"/>','<path d="M348 86L448 64 470 169 424 181 410 167 403 187 369 194Z"/><path d="M369 112l61-14m-54 36l41-9"/>','<ellipse cx="400" cy="125" rx="52" ry="73"/><path d="M385 105l33-27m-44 64l58-47m-48 100l-16 17h64l-16-17"/>','<path d="M348 80h104v117H348zM358 185l59-12V96l-59-7ZM396 139h6"/>'];
 const G={};function n(id,c,who,line,...options){G[id]={c,who,line,options}}
 n('start',0,'Bastidores · Hoje','No sarau, falta uma pessoa. A sua mão está no bolso. Dentro dele, uma folha dobrada quatro vezes.','Sentir a dobra|paper','Espiar o palco|stage');
 n('paper',0,'O poeta','“Eu trouxe o papel mais velho que tenho. E agora não consigo abrir.”\n\nNa beirada, a letra de uma criança. Só dá para ler uma palavra. Casa.','Ouvir quem chama|call');
@@ -276,6 +277,33 @@ function sync(){if(current)send({...current,paused:document.body.classList.conta
 window.addEventListener('message',event=>{
  if(event.source===parent&&event.origin===window.origin&&event.data==='padh-folha-sync')sync()
 });
+const shots={
+ escola:['O menino e Nina na sala de aula',34],
+ casa:['O menino escreve no quintal, diante do varal',40],
+ professora:['A professora escuta o menino junto à carteira',40],
+ sarau:['O poeta espera atrás da cortina',27],
+ espelho:['O menino encontra o Doutor Poesia no espelho',35],
+ folha:['Mãos abrindo a folha dobrada sobre a carteira',45],
+ leitura:['O poeta e Lia leem o verso juntos no palco',34],
+ livro:['A escola surge das páginas do caderno',50]
+};
+function showArt(id,c,f){
+ let key=['sarau','casa','escola','escola','espelho','sarau'][c];
+ if(['paper','line','pencil','lead','coal','protect','trace','light','read','edge','write','memory','eco_menino','eco_tentativa'].includes(id))key='folha';
+ if(['adult','near','outside','depois','demora','olhando','voltarProf','limiteProf','eco_adulto'].includes(id))key='professora';
+ if(['door','eco_aviso','eco_duas','busca','hint'].includes(id))key='livro';
+ if(['duo','end','menina','poemaDela','eco_final','eco_agora'].includes(id))key='leitura';
+ if(['yard','caminho','saida'].includes(id))key='casa';
+ if(id==='eco_segunda'||id==='eco_reacao')key=f.teste==='prof'?'professora':f.teste==='guardar'?'folha':'escola';
+ if(id==='eco_primeira')key=f.gesto==='guardar'?'folha':'escola';
+ const el=$('art'),src='/cenas/'+key+'.webp';
+ $('still').classList.toggle('rewind',id==='eco_segunda');
+ if(el.getAttribute('src')!==src){
+  el.alt=shots[key][0];el.src=src;
+  $('still').style.setProperty('--shot','url("'+src+'")');
+  $('still').style.setProperty('--focus',shots[key][1]+'%');
+ }
+}
 function draw(){document.body.classList.remove('rest');let {id}=data,{c,who,line,options}=G[id];if(id==='read'&&data.flags.skip){line='{verso}\n\nO menino alisa a folha sobre o joelho.';options=['Abrir o caderno|write'];}const e=ehEco(id);$('heading').textContent=e?'E se…?':'A Cicatriz Invisível';
 if(id==='door'&&(!data.flags.gesto||data.flags.skip))options=options.slice(1);
 if(id==='eco_final'&&direto)options=[...options,'Recomeçar com outro gesto|eco_aviso|modo=curto'];
@@ -289,7 +317,7 @@ $('stop').textContent='Pausar';$('counter').textContent='Cena 0'+(c+1)+' / 06 ·
 const saida=e?ecoTexto(line,data.flags):resolve(line);
 $('text').textContent=saida;
 const paginasLidas=id==='eco_duas'?ecoTexto('Primeira história. {passado} {hoje} Outra possibilidade. {outro} {depois}',data.flags):'';
-current={id,title:who,text:[who,saida,paginasLidas,options.map(x=>x.split('|')[0]).join('. ')].filter(Boolean).join('\n')};
+current={id,title:who,text:[who+'.',saida,paginasLidas,options.map(x=>x.split('|')[0]).join('. ')].filter(Boolean).join('\n')};
 sync();$('steps').innerHTML=titles.map((_,i)=>i<=c?'<i class="on"></i>':'<i></i>').join('');
 if(e){
  const ix=['eco_aviso','eco_escola','eco_primeira','eco_futuro'].includes(id)?0:['eco_convite','eco_menino','eco_adulto','eco_segunda','eco_reacao','eco_tentativa','eco_amanha'].includes(id)?1:['eco_duas','eco_culpa','eco_lado'].includes(id)?2:3;
@@ -297,7 +325,7 @@ if(e){
  $('steps').innerHTML=[0,1,2,3].map(i=>i<=ix?'<i class="on"></i>':'<i></i>').join('');
  $('caption').textContent=ix===1&&id!=='eco_convite'?'Cena imaginada · Uma possibilidade entre muitas.':'';
 }
-$('obj').innerHTML=id==='eco_segunda'?'<g id="rewind"><g class="chair">'+art[2]+'</g><path class="page" d="M362 112l52-9 14 54-55 9Z" fill="#fae5b5"/><path class="chalk" d="M445 96l20-21" stroke="#fff2cf" stroke-width="8"/></g>':art[c];$('obj').style.transform=id==='close'?'scale(1.65)':id==='wide'?'scale(.72)':'scale(1)';$('sun').style.transform='translateY('+[55,30,-25,10,55,25][c]+'px)';document.body.style.setProperty('--sky',['#2b224b','#aa6670','#496480','#4a375f','#78416a','#30244c'][c]);
+showArt(id,c,data.flags);
 $('verse').textContent=note&&['return','end'].includes(id)?'Na margem\n“'+note+'”':'';$('actions').replaceChildren();
 if(id==='write'){let t=document.createElement('textarea');t.id='note';t.value=note;t.placeholder='Só nesta página, sem envio. Até 140 caracteres.';t.maxLength=140;t.setAttribute('aria-label','Frase opcional');$('actions').append(t)}
 options.forEach(x=>{let b=document.createElement('button');b.textContent=x.split('|')[0];if(x.includes('|eco_aviso')||x.includes('|eco_convite|modo=livro'))b.className='novo';b.onclick=()=>go(x);$('actions').append(b)});
