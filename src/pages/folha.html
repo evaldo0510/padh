@@ -1,0 +1,311 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A Cicatriz Invisível • PADH Games</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#130f20;color:#fff1d8;font:16px/1.55 system-ui}main{max-width:980px;margin:auto;padding:18px 5vw 38px}header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:8px}small,b,summary{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#e9c388}h1,h2,p{margin:0}h1{font:normal clamp(28px,5vw,52px) Georgia;margin:14px 0 20px}h2{font:normal 26px Georgia;margin:14px 0 5px}section{position:relative;overflow:hidden;border-radius:18px;background:#241937;isolation:isolate}svg{display:block;width:100%;height:clamp(144px,29vh,280px);background:linear-gradient(var(--sky),#e69664);transition:background .5s}article{padding:22px clamp(16px,4vw,38px) 28px}p{white-space:pre-line;font:normal clamp(20px,3vw,26px)/1.42 Georgia;margin:10px 0 20px}button,textarea{font:inherit;color:inherit;min-height:44px;border:1px solid #a586655c;background:#ffffff06;border-radius:12px;cursor:pointer;padding:11px 15px}button:hover,button:focus-visible{background:#523954;outline:2px solid #e9c388}button:disabled{opacity:.4}nav button,header button,footer button{font-size:14px;padding:6px 10px}#actions{display:grid;gap:10px}#actions button{text-align:left}#actions button:only-child{background:#edc88e;color:#22172b;font-weight:650;text-align:center}footer{margin:16px 0;color:#d2bdd8;font-size:14px}details{font-size:14px;white-space:pre-line;margin:20px 0;color:#d9cde1}summary{cursor:pointer}textarea{width:100%;cursor:text}#verse{color:#f6d092;font:italic 21px/1.55 Georgia;white-space:pre-line;margin-bottom:14px}#steps{display:flex;gap:6px;margin-bottom:12px}i{height:3px;background:#483859;flex:1}i.on{background:#eac188}#obj{transform-origin:400px 140px}#sun{transition:transform .6s}#pause{padding:22px}#pause button{margin:5px}body.rest section,body.rest footer{display:none}body:not(.rest) #pause{display:none}#caption{color:#cbbad9;font-size:14px;margin-top:12px}#scene:focus{outline:none}@media(min-width:800px){main{padding:30px}section{display:grid;grid-template-columns:42% 58%;min-height:490px}svg{height:100%;position:absolute;width:42%}article{grid-column:2;align-self:center}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#duas:not(:empty){display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}#duas div{background:#170f24;border-top:3px solid #a497d5;padding:14px;border-radius:10px;white-space:pre-line;line-height:1.55}#duas div+div{background:#f6e6c9;color:#34213d;border-color:#c68c32}#duas b{display:block;margin:6px 0;color:inherit}#duas div+div b{color:#6a4013}main.duplo section{display:block}main.duplo svg{display:none}#actions button:first-child:not(:only-child){border-color:#c59b62}#steps i:nth-child(1){border-radius:4px}@media(max-width:580px){#duas:not(:empty){grid-template-columns:1fr}}#reader{overflow-wrap:anywhere}#actions button{white-space:normal}body.rest.duplo section{display:none}#actions .novo{background:#edc88e;color:#22172b;font-weight:bold}@media(max-width:799px){main{padding:8px 4vw 20px}h1{font-size:28px;margin:3px 0 12px}svg{height:clamp(98px,19vh,162px)}article{padding:14px 16px 19px}p{font-size:19px}h2{font-size:23px;margin:6px 0}#steps{margin-bottom:8px}}
+@media(min-width:800px){section>svg{min-height:100%}}
+@media(prefers-reduced-motion:no-preference){
+#rewind .chair{animation:volta 1.15s ease-out both}
+#rewind .page{transform-origin:397px 142px;animation:folha 1.15s ease-out both}
+#rewind .chalk{transform-origin:450px 90px;animation:giz 1.15s ease-out both}
+@keyframes volta{from{transform:translate(38px,6px) rotate(4deg)}}
+@keyframes folha{from{transform:translate(0,44px) scaleX(.16) rotate(-18deg)}}
+@keyframes giz{from{transform:translate(-7px,90px) rotate(-50deg)}}
+}
+</style>
+<main><header><small>A Batalha Invisível</small><button id="stop">Pausar</button></header><h1 id="heading">A Cicatriz Invisível</h1><div id="steps"></div>
+<div id="pause"><h2>A história espera por você.</h2><p>Há risadas e uma lembrança de constrangimento na escola. Você pode pular esse trecho ou encerrar quando quiser.</p><button id="resume">Retomar</button><button id="skip">Ir direto ao quintal</button><button id="reset">Recomeçar</button></div>
+<section><svg viewBox="0 0 800 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<circle id="sun" cx="433" cy="109" r="64" fill="#ffe5ad"/><path fill="#98607a" d="M0 116Q110 64 264 148T531 137T800 102V320H0"/><path fill="#553654" d="M0 203Q202 77 381 185T800 143V320H0"/><path fill="#301f40" d="M0 205L800 185V320H0"/><path fill="#bd7762" d="M409 195Q551 220 431 239T490 320H265Q199 257 382 237T398 195"/>
+<g fill="#160f25"><path d="M221 236L240 120 197 65 246 102 282 19 264 114 317 76 269 142 264 236Z"/><circle cx="206" cy="44" r="77"/><circle cx="290" cy="23" r="60"/><path d="M517 194v-54l55-36 72 41v53Z"/><path d="M493 147l78-53 94 55Z"/></g><path fill="#ffc581" d="M535 153h18v18h-18zm39 7h20v35h-20z"/>
+<g id="obj" stroke="#ffdda0" stroke-width="3" fill="#241835"></g>
+<path fill="#130f20" d="M0 240Q114 203 319 320H0M800 219Q664 189 473 320H800"/>
+</svg><article><small id="counter"></small><h2 id="scene" tabindex="-1"></h2><div id="caption"></div><p id="text"></p><div id="verse"></div><div id="duas"></div><div id="actions"></div></article></section>
+<footer><button id="back">← Voltar</button><span id="pocket"></span><button id="quiet">Pular cena</button></footer>
+<details><summary>Sobre esta história</summary>Ficção interativa inspirada na trajetória de Evaldo de Jesus Santana e na Poesia Aplicada ao Desenvolvimento Humano. Diálogos e personagens criados para este ensaio. Nenhuma fala é atribuída à família ou reproduzida do livro. O segundo percurso é ficcional e não prevê como uma pessoa reagiria na vida real. Contém constrangimento escolar. Sem pontuação ou resposta obrigatória.
+
+O percurso fica neste navegador quando disponível. Sua frase livre só fica na memória desta página. Recomeçar apaga o percurso deste prólogo. Os controles de voz são opcionais. Use o botão Doutor Poesia para conversar.</details>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const titles=['A última chamada','O som de casa','A cadeira vazia','A risada','O lado de cá do espelho','Antes que a luz acenda'];
+const art=['<path d="M400 142v66m-27 0h54"/><rect x="381" y="65" width="38" height="80" rx="19"/><path d="M369 109v15a31 31 0 0 0 62 0v-15"/>','<path d="M341 85L396 97 459 85V180L396 193 341 180ZM396 97V193M352 112l33 7m-33 12l33 7m23-20l39-8m-39 28l28-5"/>','<path d="M355 202V83h85v119M355 150h85v19h-85ZM355 99h85v23h-85Z"/>','<path d="M348 86L448 64 470 169 424 181 410 167 403 187 369 194Z"/><path d="M369 112l61-14m-54 36l41-9"/>','<ellipse cx="400" cy="125" rx="52" ry="73"/><path d="M385 105l33-27m-44 64l58-47m-48 100l-16 17h64l-16-17"/>','<path d="M348 80h104v117H348zM358 185l59-12V96l-59-7ZM396 139h6"/>'];
+const G={};function n(id,c,who,line,...options){G[id]={c,who,line,options}}
+n('start',0,'Bastidores · Hoje','No sarau, falta uma pessoa. A sua mão está no bolso. Dentro dele, uma folha dobrada quatro vezes.','Sentir a dobra|paper','Espiar o palco|stage');
+n('paper',0,'O poeta','“Eu trouxe o papel mais velho que tenho. E agora não consigo abrir.”\n\nNa beirada, a letra de uma criança. Só dá para ler uma palavra. Casa.','Ouvir quem chama|call');
+n('stage',0,'O poeta','“Daqui eu vejo a primeira fila. Uma menina puxou a cadeira bem pra perto. Tem um caderno no colo.”','Voltar para a cortina|call');
+n('call',0,'Lia · Organizadora','— Posso chamar seu nome?\n— Me dá um minuto?\n— Dou. Quer que eu fique?','“Fica aqui comigo.”|stay|lia=fica','“Me espera lá na frente.”|alone|lia=frente');
+n('stay',0,'Lia','— Fico. Quando você quiser entrar, encosta no meu braço.\n\nEla vira de costas para o palco e espera.','Abrir a primeira dobra|sound');
+n('alone',0,'Lia','— Vou deixar uma cadeira vazia ao meu lado. Se quiser só ouvir, é sua.','Abrir a primeira dobra|sound');
+n('sound',0,'Uma lembrança','A cadeira raspa no piso. O som começa aqui, no sarau, e termina muitos anos antes, no chão de uma escola.','Seguir o som|home');
+n('home',1,'Alto do Capim · Quixabeira, Bahia','É cedo. A professora pediu um verso sobre casa. No caderno do menino só cabe mais uma linha.\n\n— Casa tem que rimar com asa? — ele pergunta.','Escutar pela janela|listen','Procurar uma palavra na cozinha|kitchen');
+n('listen',1,'No terreiro','Uma rajada passa pela roupa no varal. A manga de uma camisa acena sozinha.\n\n— Parece que a casa tá dando tchau.','Anotar a imagem|pencil|imagem=vento','Ouvir a cozinha|kitchen');
+n('kitchen',1,'Junto ao fogão','Uma colher bate três vezes na borda de uma xícara. O menino fecha os olhos. Ainda saberia onde está.\n\n— Eu conheço esse barulhinho.','Anotar o som|pencil|imagem=cafe','Olhar o terreiro|listen');
+n('pencil',1,'O menino','O lápis quebra bem no meio da palavra. Já é hora de sair. Há uma ponta de carvão no fogão e um lápis curto no fundo da bolsa.','Escrever com carvão|coal|marca=carvao','Usar o lápis curtinho|lead|marca=lapis');
+n('coal',1,'O menino','“Se eu passar a mão, borra.” Ele dobra a folha com a escrita para dentro. No polegar fica uma lua preta.','Ler o verso baixinho|line');
+n('lead',1,'O menino','“Só mais um pedacinho.” Ele aperta tanto a ponta que a letra deixa um caminho em relevo no outro lado do papel.','Ler o verso baixinho|line');
+n('line',1,'Primeiro verso','{verso}\n\nO menino lê de novo. Dessa vez acompanha o ritmo batendo a ponta do pé.','Levar o verso à escola|school');
+n('school',2,'Na sala de aula','A professora escreve no quadro “Sons de casa”. Na roda há uma cadeira vazia. Nina, uma colega, aponta para ela.\n\n— Guardei pra você. Trouxe o seu?','Mostrar o papel|show|nina=leu','Guardar a surpresa|hide|nina=ritmo');
+n('show',2,'Nina','— Posso ler?\n— Só pra você.\n\nEla lê em silêncio.\n— Engraçado. Agora eu também ouvi a sua casa.','Combinar um sinal|sign');
+n('hide',2,'Nina','— Então me ensina só a batida. A palavra fica com você.\n\nEla põe dois dedos sobre a carteira.','Ensinar o ritmo|sign');
+n('sign',2,'O menino','— Se eu parar no meio, bate assim, ó. Duas curtinhas e uma comprida.\n— E se você quiser que eu pare?\n— Eu fecho a mão.','Ensaiar com Nina|beat');
+n('beat',2,'Ensaio · Toque o ritmo','Duas batidas curtas. Uma longa. Você pode tentar quantas vezes quiser ou acompanhar Nina.','Curta|beat2','Longa|retry','Acompanhar Nina|teacher');
+n('beat2',2,'Nina','— Uma. Agora vem qual?','Curta|beat3','Longa|retry','Acompanhar Nina|teacher');
+n('beat3',2,'Nina','— Tac, tac…','Longa|together','Curta|retry','Acompanhar Nina|teacher');
+n('retry',2,'Nina','— Ficou outra música! Escuta a nossa de novo. Tac, tac, taaaac.','Tentar outra vez|beat','Deixar Nina conduzir|teacher');
+n('together',2,'O menino','Os dois acertam juntos. A professora para de escrever e acompanha a última batida com o giz.','Olhar para a roda|teacher');
+n('teacher',2,'Professora','— Quem quiser pode ler sentado. Quem preferir pode me entregar no fim.\n\nO menino desdobra o papel.','Ficar na cadeira|seat|local=sentado','Ir até o quadro|board|local=quadro','Pular a cena de constrangimento|yard');
+n('seat',3,'Na roda','De perto dá para ouvir Nina respirando. O menino apoia a folha nos joelhos.\n\n— Minha casa…','Continuar|laugh');
+n('board',3,'Na frente da turma','O quadro ainda tem pó de giz. O menino firma a mão na madeira.\n\n— Minha casa…','Continuar|laugh');
+n('laugh',3,'No fundo da sala','Uma risada corta a leitura. Alguém imita o jeito do menino começar.\n\nEle perde a linha. A voz que chega agora parece a dele.\n\n“Todo mundo tá rindo de mim.”','Olhar para Nina|friend','Pedir que parem|limit','Dobrar o papel|protect');
+n('friend',3,'Nina','Tac, tac, taaaac.\n\n{nina}\n\n— Quer que eu continue batendo?','Assentir|adult|gesto=ritmo','Fechar a mão para pedir silêncio|quiet|gesto=pausa');
+n('limit',3,'O menino','— Para de me imitar. Eu ainda nem terminei.\n\nA folha treme. Ele segura as duas pontas. A professora se levanta.','Esperar a professora|adult|gesto=limite');
+n('protect',3,'O menino','Ele dobra a folha. A ponta rasga. Nina recolhe o pedacinho que caiu.\n\n— É seu. Posso pôr dentro do caderno?','Aceitar o pedaço|quiet|gesto=guardar');
+n('quiet',3,'Nina','Nina tira as mãos da carteira. Fica ali, ao lado dele, sem continuar o verso.','Ouvir a professora|adult');
+n('adult',3,'Professora','— Parem. Imitar alguém para provocar riso machuca. Eu vou cuidar disso.\n\nEla se abaixa perto dele.\n— Você quer um tempo ou quer ficar aqui comigo?','“Quero sair um pouquinho.”|outside|apoio=tempo','“Fica aqui até o sinal?”|near|apoio=perto');
+n('outside',3,'Na varanda','A professora acompanha o menino até a porta.\n\n— Vou ficar aqui, onde você consegue me ver.\n\nEle escolhe um banco na sombra.','Voltar para casa ao fim da aula|yard');
+n('near',3,'Ao lado da mesa','A professora aproxima uma cadeira. Não pede outra leitura. No fim da aula, escreve no quadro o combinado da turma. Uma voz de cada vez.','Voltar para casa|yard');
+n('yard',4,'Quintal · Fim da tarde','Em casa, o menino põe a folha diante de um espelho. A dobra esconde metade da linha.\n\n— Se eu arrancar a página, será que esqueço?','Chegar perto do espelho|close','Olhar o verso do papel|trace');
+n('close',4,'O menino','De tão perto, ele só vê um pedaço do rosto.\n\n— Daqui não dá pra ver mais nada.','Dar um passo para trás|wide');
+n('wide',4,'No reflexo','Agora cabem o menino, o caderno e a janela. Pela janela, um pedaço do terreiro. Lá fora, a tarde continua.','Virar a folha|trace');
+n('trace',4,'Uma pista','{pista}\n\nComo recuperar a palavra escondida?','Inclinar o papel contra a luz|light','Abrir a dobra pelas beiradas|edge','Pedir uma pista|hint');
+n('hint',4,'Doutor Poesia · Voz no presente','{dica}','Voltar à folha|trace');
+n('light',4,'Na janela','{luz}','Examinar a dobra|edge','Ler o que ficou|read');
+n('edge',4,'Entre os dedos','{borda}','Procurar a luz da janela|light','Ler o que ficou|read');
+n('read',4,'O menino','{verso}\n\n— Ué. Antes de ir pra escola eu gostava desse verso. Quem foi que mudou ele?','Ouvir o Doutor Poesia|fact');
+n('fact',4,'Doutor Poesia','— Você ouviu uma risada. Depois veio outra frase, bem maior. Qual das duas você consegue localizar na sala?','“Ouvi alguém me imitar.”|heard','“Ninguém quer me ouvir.”|guess','“Não quero voltar à sala.”|leave');
+n('heard',4,'O menino','— Veio do fundo. E eu também ouvi outra coisa.\n\n{lembranca}','Abrir o caderno|write');
+n('guess',4,'Doutor Poesia','— Essa frase pesa. Será que dá pra saber o que cada pessoa naquela roda pensou?\n\nO menino demora um pouco.\n— Da Nina eu posso perguntar.','Abrir o caderno|write');
+n('leave',4,'Doutor Poesia','— Tudo bem. A gente pode ficar no quintal. A folha está aqui com você.','Abrir o caderno|write');
+n('write',4,'Seu espaço · Opcional','Se pudesse deixar uma frase na margem desse caderno, o que escreveria? Pode falar em voz alta para si, escrever aqui ou seguir em silêncio.','Dobrar a folha|return','Seguir sem escrever|return');
+n('return',5,'Bastidores · Hoje','A dobra se abre. A mão que segura a folha agora é adulta.\n\n{lia}\n\nO minuto ainda não terminou.','Sentir o papel|memory');
+n('memory',5,'O poeta','{gesto}\n\nLá fora alguém arrasta uma cadeira. Desta vez, ele consegue distinguir o som de uma cadeira e o de uma risada.','Ouvir a própria vontade|decision');
+n('decision',5,'Lia','— O que você quer que eu faça quando a luz acender?','“Chama meu nome. Vou ler daqui.”|solo','“Você faz uma batida comigo?”|duo','“Hoje eu quero ouvir.”|keep');
+n('solo',5,'Da lateral do palco','Lia anuncia o nome. A luz procura o centro. Ele fica na lateral.\n\n— Daqui tá bom. Vocês me ouvem?\n\nA menina da primeira fila responde.\n— Ouço.','Ler o verso|end|fim=solo');
+n('duo',5,'Duas mãos na madeira','Ele ensina a batida a Lia. Na primeira vez ela erra. Os dois recomeçam.\n\nTac, tac, taaaac.\n\n— Agora — ele diz.','Entrar com o verso|end|fim=duo');
+n('keep',5,'Na primeira fila','Lia abre espaço. A menina com o caderno pergunta baixinho.\n\n— Posso ler uma coisa minha pra você?\n— Pode. Se você parar no meio, eu espero.','Guardar o verso para outro dia|end|fim=ouvir');
+n('end',5,'A folha inteira','{verso}\n{final}\n\n{eco}','Ouvir o que vem do corredor|door');
+n('door',5,'O Despertar · Gancho','Tac, tac, taaaac. A batida vem de trás de uma porta. Lia está com as mãos ocupadas.\n\n— Quem tá aí?\n\nUma voz de menino responde.\n— Você guardou o meu caderno?','Revisitar a decisão do sarau|decision');
+function ligar(a,b,c){G[a].options=G[a].options.map(o=>o.replace('|'+b,'|'+c))}
+for(const id of ['paper','stage'])ligar(id,'call','lista');
+n('lista',0,'Lia · Atrás da cortina','— Você me pediu duas coisas no telefone. Um copo d’água e que eu não lesse o título. A água tá aqui. O título eu risquei.\n\n— Riscou mesmo?\n— Quer conferir?','“Deixa eu ver.”|risco','“É que, se disser o título, eu vou ter que explicar.”|explica','“Hoje eu só quero que você me chame pelo nome.”|call');
+n('risco',0,'O poeta e Lia','Embaixo de uma linha azul ainda dá pra ler “Minha casa”.\n\n— Com essa caneta aí dá pra ver tudo, Lia.\n— Eu sei. Peguei emprestada do rapaz do som. Ele também tá com um problema de volume.\n\nEscapa uma risada dos dois.','“Engraçado. Agora eu consegui rir.”|rir','Virar a lista para baixo|call');
+n('rir',0,'Lia','— E por que não ia conseguir?\n— Eu tô aqui tentando adivinhar de que é que eles vão rir.\n— E de que é que a gente acabou de rir?\n— Da sua caneta ruim.\n— Minha, não. Emprestada.','Pegar o copo d’água|call|bastidor=caneta');
+n('explica',0,'Lia','— Explicar o quê?\n— Como é que um homem da minha idade leva tanto tempo pra ler uma linha que escreveu quando era pequeno.\n\nLia dobra a lista.\n— Eu anunciei um poeta. Se quiser contar o resto, o microfone é seu.','“Guarda a lista pra mim?”|call|bastidor=lista');
+G.call.line='Lia olha pela fresta da cortina.\n\n— Posso chamar seu nome?\n— Me dá um minuto?\n— Dou. Quer que eu fique?';
+G.home.line='Na mesa, um caderno aberto. A professora pediu um verso sobre casa. Só sobrou uma linha na página.\n\n— Casa tem que rimar com asa?\n\nDo outro lado da janela, Nina se estica na ponta dos pés.\n— Depende. A tua voa?';
+G.home.options=['“Se ventar muito, vai o telhado.”|telha','“Você já fez o seu?”|panela','“Me dá um minuto pra escutar.”|busca'];
+n('telha',1,'Nina e o menino','— Então escreve isso!\n— E se a professora perguntar onde minha casa pousou?\n— Diz que foi perto da escola. A gente dormia mais um pouquinho.\n\nEle ri e escreve “A casa voou”. Olha de novo. Risca.','“Tá bonito, mas podia ser a casa de qualquer um.”|busca');
+n('panela',1,'Nina','— Fiz. Minha casa tem uma panela que assobia.\n— Panela de pressão?\n— É. Mas se eu escrever “de pressão” ninguém escuta ela assobiar.\n\nNina experimenta o assobio. Sai só vento.','“Na roda eu assobio pra você.”|promessa|assobio=sim','“Vou procurar o som da minha.”|busca');
+n('promessa',1,'Nina','— Promete?\n— Se você olhar pra mim. Se olhar pro chão, eu vou achar que mudou de ideia.\n— Então olha pra mim também quando for sua vez.','Fechar os olhos e escutar|busca');
+n('busca',1,'O menino','Nina corre pra buscar a bolsa. O menino bate a ponta do lápis no dente.\n\n“Se eu chegasse aqui de olho fechado, como é que ia saber que era a minha casa?”','Escutar pela janela|listen','Procurar uma palavra na cozinha|kitchen');
+ligar('line','school','roda');
+n('roda',2,'A vez de Nina','Na roda, Nina começa.\n\n— Lá em casa, quando o feijão tá quase pronto, a panela faz…\n\nEla olha direto pra ele. {olhar}','Assobiar bem baixinho|apito|ajuda=apito','Erguer as sobrancelhas e esperar|espera|ajuda=espera');
+n('apito',2,'Dois assobios','O assobio do menino sai fino. Nina entra no meio e o dela sai grosso.\n\n— Minha panela tá precisando de conserto — ela diz.\n\nNa volta, puxa uma cadeira pra ele.','Chegar perto|school');
+n('espera',2,'Nina','O menino espera. Nina põe dois dedos nos lábios e, dessa vez, o assobio sai.\n\nQuando volta, ela cochicha.\n— {resposta}\n— Eu fiquei com medo de entrar na hora errada.','“Como é que a gente combina melhor?”|school');
+G.school.line='Nina aponta para o lugar ao lado.\n\n— Senta aqui. A tua casa voou ou ficou?\n— Ficou. Mas coube todinha numa linha.\n— Deixa eu ver?';
+G.show.line='— Só pra você.\n\nEla lê sem som.\n— {comentario}\n— Você gostou mesmo ou tá dizendo isso porque senta do meu lado?';
+G.hide.line='— Agora não, Nina. Se você fizer uma cara esquisita eu desisto.\n— Mas eu faço cara esquisita pra ler qualquer coisa. Olha.\n\nEla aperta os olhos diante do rótulo do lápis. Ele ri.';
+ligar('show','sign','critica');ligar('hide','sign','pacto');
+n('critica',2,'Nina','— Quer saber de verdade? Eu tirava uma palavra.\n— Qual?\n— “Minha”.\n— Mas aí como é que vão saber que é a minha casa?\n\nEla lê outra vez.','“Lê sem essa palavra pra eu ouvir.”|teste','“Essa eu quero deixar.”|minha|palavra=minha');
+n('teste',2,'Um ensaio baixinho','— {semminha}\n\nO menino experimenta as duas versões.\n— Parece que eu tô passando na rua e vi a casa de alguém.\n— É. Bota a palavra de volta.','Escrever “minha” com mais força|pacto|palavra=teste');
+n('minha',2,'Nina','— Então deixa. Você perguntou se eu gostei. Gostei. A parte de tirar eu inventei porque você achou que eu tava mentindo.\n\n— Nina!\n— Ué.','Pedir uma coisa a Nina|pacto');
+n('pacto',2,'O menino e Nina','— E se eu esquecer a linha?\n— {sugestao}\n— Não. Se você terminar por mim, depois vão achar que o verso é seu.\n— Então o que eu faço?','Combinar uma batida|sign','“Se eu desistir, você fica brava?”|muda');
+n('muda',2,'Nina','— Eu fiquei brava quando você levou minha borracha e devolveu só metade.\n— Ainda tá brava?\n— Um pouquinho. Mas dá pra ficar brava e guardar lugar.','Ensinar um sinal a Nina|sign|borracha=sim');
+G.laugh.options.push('“Nina, você também riu?”|duvida');
+n('duvida',3,'Nina','— Eu ri antes. Quando você disse que sua casa cabia numa linha.\n— Eu vi você com a mão na boca.\n— {defesa}\n\nEla baixa a mão.\n— Quer que eu saia daqui?','“Não. Só não toca agora.”|quiet|gesto=pausa','“Fica. Faz o nosso sinal.”|friend','“Ainda não sei. Vou falar com a professora.”|adult|gesto=duvida');
+for(const id of ['outside','near'])ligar(id,'yard','depois');
+n('depois',3,'Depois do sinal','A professora recolhe o giz. O menino espera que o último colega saia.\n\n— Professora, a senhora vai contar amanhã?\n— Contar o quê?\n— Que eu não consegui.','“Não fala meu nome na frente deles.”|limiteProf|prof=reserva','“A senhora ouviu desde o começo?”|demora|prof=demora','“Eu posso voltar e ler só pra senhora?”|voltarProf|prof=voltar','Ir embora sem conversar mais|saida');
+n('limiteProf',3,'Professora','— Amanhã vou conversar com a turma sobre as imitações. Não vou pedir que você levante nem que conte o que sentiu.\n— Nem pra dar exemplo?\n— Nem pra dar exemplo.\n\nEla tira a folha dele da pilha que iria para o mural e a devolve.','Guardar a folha|saida');
+n('demora',3,'Professora','— A primeira vez eu ouvi. Achei que ia parar.\n— Eu também achei.\n\nEla larga o apagador.\n— Eu devia ter interrompido logo. Desculpa por ter deixado você lá esperando.','“Eu fiquei olhando pra senhora.”|olhando','Guardar o papel sem responder|saida');
+n('olhando',3,'Professora','— Eu sei. Vi você olhando.\n— Então por que não veio?\n\nEla puxa o ar, começa uma frase e para.\n— Não tenho uma resposta boa pra te dar. Amanhã vou estar na roda desde o começo.','Sair da sala|saida');
+n('voltarProf',3,'Professora','— Pode. Eu chego antes do sinal.\n— E se eu chegar e não quiser mais?\n— Você me ajuda a abrir as janelas. São quatro, e a última emperra.','“A última eu sei abrir.”|saida');
+n('saida',3,'No portão','Nina ainda está lá. A alça da bolsa enrolada no pulso.\n\n— {portao}\n\nO menino chuta uma pedrinha.\n— Você esperou esse tempo todo pra me dizer isso?\n— Não. Eu queria saber se amanhã eu guardo a cadeira.','“Guarda. Mesmo se eu não ler.”|yard|cadeira=guarda','“Amanhã eu escolho onde sentar.”|yard|cadeira=escolho','“Vamos andar um pouco sem conversar?”|caminho|cadeira=andar');
+n('caminho',3,'Na estrada','Nina concorda. Durante um pedaço do caminho só se ouve a areia entrando nas sandálias.\n\nNa bifurcação ela levanta a mão. Ele levanta a dele. Nenhum dos dois precisa explicar o gesto.','Chegar em casa|yard');
+ligar('read','fact','quem');
+n('quem',4,'Junto ao espelho','No vidro, por um instante, o menino vê um homem com a mesma folha na mão.\n\n— O senhor é professor?\n— Pode me chamar de Doutor Poesia.\n— Então o senhor sabe consertar um verso?','“Onde é que eu errei?”|erro','“Se veio dizer que era brincadeira, pode ir.”|brincadeira','Esconder a folha atrás das costas|costas');
+n('erro',4,'Doutor Poesia','— Você quer que eu procure um erro no verso?\n— Quero.\n— Por quê?\n— Porque aí eu apago, escrevo certo e amanhã eles não riem.\n\nO homem olha para a borracha pequena na mão do menino.','“O senhor sabe uma palavra que ninguém vai rir?”|garantia');
+n('garantia',4,'Doutor Poesia','— Não sei.\n— Que doutor de poesia é o senhor, então?\n— Um que já trocou muita palavra boa por causa de gente que nem ficou até o fim da leitura.\n\n— E pararam de rir?\n— Alguns. Eu é que parei de escrever por um tempo.','“Qual palavra o senhor tirou?”|tirou','“Quero entender o que aconteceu hoje.”|fact');
+n('tirou',4,'Doutor Poesia','— “Minha”.\n\nO menino vira a folha depressa.\n— {minha}\n— Pois é. Foi uma trabalheira pra pôr de volta.','Olhar a primeira palavra|fact|ecoMinha=sim');
+n('brincadeira',4,'Doutor Poesia','— Posso ir. Antes, me diz uma coisa. Você quer que eu vá mesmo ou quer que eu não diga isso?','“Quero que o senhor vá.”|vai','“Quero que escute até o fim.”|escuta');
+n('vai',4,'O quintal','— Tá bem.\n\nO reflexo do homem some. O menino vira o espelho para a parede e senta no chão. Durante um tempo, fica ali, só com o caderno.','Escrever ou ficar em silêncio|write|espaco=sim');
+n('escuta',4,'O menino','— Quando imitaram minha voz, eu ainda tava com a boca aberta. E fiquei com a boca aberta um tempão. Aí fechei. E sabe o que foi pior?\n\nO homem espera.','“Eu ainda queria ler.”|queria','“Eu fiquei com raiva da minha voz.”|raiva');
+n('queria',4,'Doutor Poesia','— Ainda quer?\n— Quero. Mas não quero que me peçam.\n— Tá.\n\nO menino espera pelo pedido. Ele não vem.','Ler uma palavra por vontade própria|uma|desejo=ler','Guardar essa vontade para depois|write|desejo=tempo');
+n('uma',4,'O menino','— Minha.\n\nO homem continua quieto.\n— Pode falar agora.\n— Eu ouvi.\n— Só isso?\n— Quer que eu repita?\n\nO menino concorda. Pela primeira vez naquela tarde, alguém repete a palavra do jeito que ele pediu.','Fechar o caderno por um instante|write');
+n('raiva',4,'Doutor Poesia','— O que a sua voz fez?\n— Saiu fininha.\n— E antes disso?\n— {voz}\n\nEle encosta dois dedos no pescoço.\n— Engraçado. Era a mesma voz.','“Ainda tô com raiva.”|ainda|desejo=raiva','“Me ajuda a lembrar a sala?”|fact');
+n('ainda',4,'Doutor Poesia','— Quer que eu fique aqui enquanto você tá com raiva?\n— Pode. Mas sem fazer poema com isso.\n— Combinado.\n\nO homem fecha o próprio caderno.','Escolher se quer escrever no seu|write');
+n('costas',4,'O menino','— Não vou mostrar.\n— Então eu fico deste lado do vidro.\n— O senhor consegue ler pelo reflexo.\n\nO homem vira de costas.\n— E agora?','“Agora dá pra conversar.”|escuta','“Agora eu queria ficar sozinho.”|vai');
+G.fact.line='— De onde veio a risada?\n— Lá do fundo.\n— E essa frase, “ninguém quer me ouvir”, veio de onde?';
+G.fact.options=['“Eu ouvi a imitação. Essa outra frase eu pensei.”|heard','“Mas eu tenho certeza de que ninguém quer.”|guess','“Não quero voltar à sala.”|leave'];
+G.guess.options=['“E se a Nina disser que não gostou?”|naogostou','“Hoje eu não vou perguntar.”|write'];
+n('naogostou',4,'Doutor Poesia','— E você, gostou da panela dela?\n— Do assobio eu gostei. O começo ficou meio comprido.\n— Você quer que ela pare de escrever?\n— Não! Eu quero saber se o feijão queimou.\n\nO menino ri pelo nariz.','“Amanhã vou perguntar.”|write|feijao=sim');
+G.write.line='Se quiser, deixe uma frase na margem do caderno. Ela reaparece no sarau. Também dá para dizer algo só para si ou deixar a margem em branco.';
+G.decision.line='— Quando a luz acender, o que você quer que eu faça?';
+G.keep.line='Lia abre espaço. A menina com o caderno pergunta baixinho.\n\n— Posso ler uma coisa minha pra você?\n— Pode. Se você parar no meio, eu espero.';
+G.duo.line='Ele ensina a batida a Lia. Na primeira vez ela erra. Os dois recomeçam.\n\nTac, tac, taaaac.\n\n— É essa. Guarda pra mim?';
+G.memory.line='{gesto}\n\n{professora}\n\nLia aponta para o papel.\n— E aí, ainda quer que eu risque o título?';
+G.memory.options=['“Quero. Essa parte eu mesmo conto.”|titulo|titulo=risco','“Mudei de ideia. Pode dizer Minha casa.”|titulo|titulo=dizer','“Antes, eu queria perguntar uma coisa.”|perguntaLia'];
+n('perguntaLia',5,'O poeta e Lia','— Se eu travar, o que você vai fazer?\n— Ia te ajudar a terminar.\n— É o que todo mundo faz.\n— E você quer outra coisa?','“Espera. Mesmo se demorar.”|esperarLia|sinal=espera','“Se eu fechar a mão, corta o microfone.”|cortar|sinal=mao');
+n('esperarLia',5,'Lia','— Quanto tempo?\n— Se eu soubesse, tinha trazido um relógio em vez desse papel.\n\nEla ri.\n— Tá. Você me dá um sinal quando quiser.','Combinar a entrada|banco');
+n('cortar',5,'Lia','— Assim?\n\nEla fecha a mão. Ele confirma.\n\n— E pra ligar outra vez?\n— Assim.\n\nEle abre a mão devagar. O papel acompanha o gesto.','Combinar a entrada|banco');
+n('titulo',5,'Lia','{titulo}\n\n{objeto}','Olhar a cadeira da primeira fila|banco');
+n('banco',5,'O poeta','{cadeira}\n\n{ultima}','Responder a Lia|decision');
+for(const id of ['solo','duo','keep'])ligar(id,'end','instante');
+n('instante',5,'Um instante antes','{escolha}\n\n{sinal}','Continuar como combinei|end','“Lia, espera. Quero fazer de outro jeito.”|troca');
+n('troca',5,'Lia','— Ainda dá tempo? — ele pergunta.\n— Dá. Eu também já mudei a ordem desse sarau umas cinco vezes.\n\nEla segura o microfone pelo cabo e espera.','Escolher novamente|decision');
+G.solo.options=['Respirar antes da primeira palavra|instante|fim=solo'];
+G.duo.options=['Marcar o compasso|instante|fim=duo'];
+G.keep.options=['Sentar ao lado da menina|instante|fim=ouvir'];
+G.end.line='{onde}\n\n{verso}\n{final}\n\n{eco}';
+G.end.options=['Escutar a menina|menina'];
+n('menina',5,'A menina da primeira fila','{menina}\n\n— Quando o senhor era pequeno, quem foi que escutou primeiro?','“Uma menina que guardava lugar.”|ninaFim','“Acho que fui eu, antes de sair de casa.”|euFim','“Posso te responder quando você terminar o seu?”|poemaDela');
+n('ninaFim',5,'O poeta','— E ela gostou?\n— {ninaFim}\n— E o senhor guardou lugar pra ela também?\n\nEle olha para a cadeira ao lado.','Escutar o corredor|door');
+n('euFim',5,'O poeta','— Eu lia tão baixinho que tinha de chegar pertinho de mim pra ouvir.\n\nA menina aproxima o caderno do rosto.\n— Assim?\n— Mais ou menos. Eu também batia o pé.','Escutar o corredor|door');
+n('poemaDela',5,'A menina','— O meu só tem o começo.\n— Eu gosto de começo.\n\nEla alisa a página com a palma.\n— “Quando a porta da sala se fecha…”\n\nAlguma coisa bate do outro lado da parede.','Ouvir de onde vem a batida|door');
+
+G.show.options=['Ouvir a resposta de Nina|critica'];
+G.hide.options=['“E se eu esquecer?”|pacto'];
+G.read.options=['Ver quem chegou ao espelho|quem'];
+G.depois.options[3]='Ir até o portão|saida';
+G.near.options=['Ficar depois do sinal|depois'];
+G.outside.options=['Voltar à sala depois do sinal|depois'];
+G.teacher.options[2]='Pular o constrangimento e ir ao quintal|yard';
+G.roda.line=G.roda.line.replace('Na roda, Nina começa.', 'Na escola, a professora escreve “Sons de casa” no quadro. Nina é a primeira da roda.');
+G.home.line=G.home.line.replace('Na mesa,','De manhã, na mesa da cozinha,');
+G.start.line='No sarau, falta um poeta subir ao palco. Você. A mão está no bolso. Dentro dele, uma folha dobrada quatro vezes.';
+const caminhos={
+ guardar:['Dobrar a folha','Ele dobra a página. Uma pontinha rasga. Nina apanha o pedaço e devolve.','O polegar procura a dobra. Ele confere se a folha continua inteira, mesmo sabendo de cor cada palavra.','Ele decide guardar o verso. Nina põe a mão embaixo dela para não deixar a ponta rasgar.','Ele desdobra a página com as duas mãos. A vontade de guardá-la continua ali. Ele pode decidir daqui a pouco.'],
+ limite:['Pedir que parem','— Para de me imitar. Eu ainda nem terminei.\nA folha treme entre as duas mãos.','Antes de dizer o primeiro verso, ele ensaia uma resposta para o caso de alguém interromper.','— Eu ainda tô lendo. Espera eu acabar.\nA voz falha em “acabar”. A professora se aproxima.\n— Eu ouvi o que você pediu. Deixa que eu cuido da turma.','Ele testa o microfone.\n— Lia, se alguém me interromper, você cuida da sala? Eu queria cuidar do poema.'],
+ ritmo:['Pedir a batida de Nina','Nina bate duas curtas e uma longa. O menino pede que ela continue.','O dedo dele bate na perna. Tac, tac… Na terceira batida, ele procura alguém na primeira fila.','— Nina, de novo. Mais devagar.\n— Assim?\n— Mais um pouquinho. Aí. Agora eu consigo achar a linha.','A risada ainda incomoda. Ele pede a Lia que marque o compasso no tampo da mesa e dá a entrada com um aceno.'],
+ pausa:['Fazer o sinal de silêncio','Ele fecha a mão. Nina interrompe a batida e fica a seu lado.','Ele fecha a mão em volta do microfone. Está procurando um jeito de pedir um instante.','Ele fecha a mão. Nina para na mesma hora.\n— Fica aqui, só não bate agora.\n— Tá. Eu sei esperar.','Ele mostra a palma fechada a Lia.\n— Se eu fizer assim, me dá um instante. Quando abrir, liga de novo.'],
+ duvida:['Perguntar a Nina se ela riu','— Nina, você também riu?\nEla explica o gesto. Ele ainda precisa de um momento.','Ele tenta adivinhar, pelo rosto de cada pessoa, quem estava rindo.','— Você tava rindo de mim?\n— Eu tava tentando te perguntar uma coisa com a mão. Acho que não deu certo.\n— Da próxima vez, pergunta baixinho.','Ele se vira para Lia.\n— Você ouviu de onde veio a risada?\n— Ouvi. Do lado da porta. Daqui eu não vi por quê.'],
+ prof:['A professora intervém logo','', '', 'A professora põe o giz na mesa assim que ouve a imitação.\n— Parem. Ele tem direito de ler sem ser imitado.\n\nO menino ainda está com a boca aberta. Não teve de levantar a voz para que ela viesse.', 'Ao ouvir a risada, ele olha para quem organiza a sala. Lembra do giz pousando na mesa.\n— Lia, você pode ficar por perto?\n— Já estou aqui.'],
+ nina:['Nina divide a tarefa','','','Antes que ele precise explicar qualquer coisa, Nina mostra o próprio caderno.\n— Quer que eu segure a folha ou prefere segurar?\n— Segura só essa ponta. Tá ventando.\n\nA professora interrompe a imitação. Nina não tenta terminar o verso.','Ele estende a folha para Lia.\n— Segura só essa ponta?\n— Tá ventando?\n— Não. É que, com uma mão livre, eu consigo marcar o tempo.']
+};
+const menino=['guardar','limite','ritmo','pausa','duvida'];
+const rotas=Object.keys(caminhos);
+const finais={voz:['Ler uma palavra','— Minha.\n\nEle espera a palavra chegar à última fileira. O resto do verso continua no papel. Ele aproxima o microfone outra vez.','A primeira palavra foi minha.\nA segunda eu escolho quando vem.'],junto:['Dividir a leitura','— Lia, lê até “casa”. Depois eu entro.\n— Minha casa…\n\nEle entra um pouco antes. Os dois dizem “casa” juntos e dão risada.','Por um instante nossa casa\ncoube em duas vozes.'],ouvir:['Escutar outra pessoa hoje','— Hoje eu vou sentar.\n\nNa primeira fila, a menina abre o caderno.\n— Posso começar do meio?\n— Pode. Se quiser, a gente descobre o começo depois.','Guardei meu verso no bolso\ne emprestei meu ouvido.']};
+const original=f=>menino.includes(f.gesto)?f.gesto:'guardar';
+const alternativa=f=>rotas.includes(f.teste)?f.teste:'prof';
+const ehEco=id=>id.startsWith('eco_');
+const opcoes=ids=>ids.map(k=>caminhos[k][0]+'|eco_segunda|teste='+k);
+G.start.options.unshift('Experimentar agora · E se…?|eco_aviso|modo=curto');
+G.door.options.push('Seguir para O Despertar|next');
+G.door.options.unshift('E se aquela cena fosse diferente?|eco_convite|modo=livro');
+n('eco_aviso',3,'E se…?','Você vai acompanhar duas versões da mesma história. Na primeira, faça uma escolha pelo menino. Na segunda, mude uma coisa e observe o que acontece.\n\nHá uma imitação constrangedora na escola. Você pode sair a qualquer momento.','Abrir o caderno|eco_escola','Abrir a história completa|start');
+n('eco_escola',3,'O menino e Nina · Na roda','— Se eu esquecer, bate duas curtinhas e uma comprida, lembra?\n— Lembro. E se você fechar a mão, eu paro.\n\nEle começa.\n— Minha casa…\n\nAlguém no fundo imita sua voz. Vem uma risada. Ele perde a linha.',...menino.map(k=>caminhos[k][0]+'|eco_primeira|gesto='+k));
+n('eco_primeira',3,'O menino · Na escola','{passado}\n\nA professora interrompe a imitação. Mais tarde, a página volta para o bolso.','Anos depois, nos bastidores|eco_futuro');
+n('eco_futuro',5,'O poeta · Antes do sarau','Uma cadeira raspa o chão. Alguém ri perto da porta. Por um instante, o homem com o microfone na mão se vê outra vez na escola.\n\n{hoje}\n\n— Você ainda tá aqui? — Lia pergunta.\n— Tô. É que eu fui longe agora.','Abrir a folha dobrada|eco_convite');
+n('eco_convite',4,'O menino e o Doutor Poesia','Na margem da folha, o homem vê o menino conversando com o Doutor Poesia.\n\n— Se eu tivesse feito diferente, eu ainda ia ficar com medo quando crescesse?\n— Eu não sei. O que você queria que tivesse sido diferente?\n— Eu queria ter chegado na última palavra.','“E se eu tivesse feito outra coisa?”|eco_menino','“Por que só eu tenho que mudar?”|eco_adulto','“Prefiro ficar aqui, no presente.”|eco_agora');
+n('eco_menino',4,'Doutor Poesia','— Posso apagar esse pedaço? — pergunta o menino.\n— Espera. Se apagar, como a gente vai saber o que mudou?\n\nEle desenha uma linha no meio da folha.\n— Desse lado fica a história que você viveu. O outro lado é pra experimentar.\n\n{passado}',...opcoes(menino),'Imaginar outra resposta dos adultos ou de Nina|eco_adulto');
+n('eco_adulto',4,'Doutor Poesia','— Você tem razão. Quem devia cuidar da turma?\n— A professora. Eu tava ocupado tentando ler.\n— E se ela tivesse chegado logo na primeira risada?\n— Eu ia querer saber se ela tinha ouvido o meu verso também.','A professora interrompe mais cedo|eco_segunda|teste=prof','Nina oferece ajuda antes do pedido|eco_segunda|teste=nina','Experimentar outro gesto do menino|eco_menino');
+n('eco_segunda',3,'A mesma roda · Outra possibilidade','A cadeira volta ao lugar. O giz retorna à mão da professora. A imitação começa.\n\n{outro}\n\n{cuidado}','Ouvir o que o menino tem a dizer|eco_reacao');
+n('eco_reacao',3,'O menino e o Doutor Poesia','{conversa}\n\n— O senhor acha que agora eu vou conseguir ler tudo?\n— Quem decide até onde vai a leitura?','“Eu quero tentar só o começo.”|eco_tentativa|infancia=inicio','“Quero terminar amanhã.”|eco_tentativa|infancia=amanha');
+n('eco_tentativa',3,'O menino','{ensaio}\n\nNina devolve o lápis.\n— E o fim?\n— O fim fica comigo.','Voltar ao mesmo sarau|eco_amanha');
+n('eco_amanha',5,'O mesmo som · Anos depois','A mesma cadeira raspa o chão. A mesma risada vem da porta.\n\n{depois}\n\n{rastro}','Colocar as duas histórias lado a lado|eco_duas');
+n('eco_duas',5,'As duas páginas','— Então foi assim que aconteceu?\n— Essa segunda página a gente acabou de inventar junto.\n— Ainda bem que o senhor não apagou a primeira. Foi nela que eu escrevi a minha casa.','Levar uma escolha para o presente|eco_agora','Experimentar uma terceira possibilidade|eco_convite','Perguntar de quem era a culpa|eco_culpa');
+n('eco_culpa',4,'O menino e o Doutor Poesia','— Se tinha outro jeito de fazer, a culpa foi minha?\n— De terem imitado você? Não. Você podia ler baixinho, alto, errar a palavra ou pedir pra parar. Quem imitou você fez uma escolha. Cuidar daquela sala era responsabilidade dos adultos.\n\n— Então eu posso deixar o menino da primeira página em paz?\n— Pode. Quer dizer alguma coisa pra ele?','“Eu sentava do seu lado.”|eco_lado|recado=lado','“Eu queria ouvir o fim.”|eco_lado|recado=fim','Seguir em silêncio|eco_agora');
+n('eco_lado',4,'O menino','{recado}\n\nO Doutor Poesia fecha a caneta. O menino puxa o caderno para perto.','Voltar para Lia|eco_agora');
+n('eco_agora',5,'O poeta e Lia · De volta ao presente','A mão do poeta ainda está na dobra da folha. Lia espera.\n\n— O menino que eu fui precisava que alguém ficasse.\n— Quer que eu fique?\n— Quero. Só deixa eu escolher como começar.',...Object.entries(finais).map(([k,v])=>v[0]+'|eco_final|agora='+k));
+n('eco_final',5,'Na margem de hoje','{presente}\n\n{poemaNovo}\n\nNo canto do papel, a letra de menino continua lá.','Abrir a história completa|start','Mudar só a escolha de hoje|eco_agora','Reabrir as duas possibilidades|eco_convite','Seguir para a porta do corredor|door');
+function ecoTexto(s,f){
+ const a=caminhos[original(f)],b=caminhos[alternativa(f)],z=finais[f.agora]||finais.voz;
+ const v={passado:a[1],hoje:a[2],outro:b[3],depois:b[4],
+ cuidado:f.teste==='prof'?'— E a senhora ouviu o que eu li?\n— Ouvi “minha casa”. Fiquei querendo saber o que vinha depois.':f.teste==='nina'?'O vento passa. Ele deixa a ponta da folha na mão dela mais um pouco.':f.teste==='limite'?'Ela se volta para a turma. Ele solta o ar.':'A professora interrompe a imitação e pergunta se ele quer continuar.',
+ conversa:f.teste==='prof'?'— Ela ouviu as duas palavras, Doutor. Eu achei que ninguém tinha ouvido nada.':f.teste==='nina'?'— Nina segurou a folha. Achei que ela ia querer ler por mim.':'— Minha barriga ainda tá apertada, Doutor.\n— Mesmo assim, eu ouvi o seu pedido.',
+ ensaio:f.infancia==='inicio'?'— Minha casa…\n\nDessa vez é ele quem escolhe o ponto de parar.':'— Professora, a senhora chega cedo amanhã?\n— Chego. Quer me ajudar a abrir as janelas primeiro?\n— A última emperra. Eu sei abrir.',
+ rastro:f.infancia==='inicio'?'Ele lembra que uma leitura pode começar com duas palavras.':'Perto do palco há uma janela emperrada. Ele levanta o canto antes de empurrar. O barulho da rua entra.',
+ recado:f.recado==='lado'?'— Então chega pra cá. Só cuidado que essa cadeira tem uma perna curta.':'— Vou te contar o fim bem baixinho. É pra você ouvir, não é pra turma inteira.',
+ presente:z[1],poemaNovo:z[2]};
+ return s.replace(/\{(\w+)\}/g,(_,k)=>v[k]||'')
+}
+
+const direto = '__ENTRADA__' === 'curto';
+const chaveInicial=()=>direto?{id:'eco_aviso',flags:{modo:'curto'}}:{id:'start',flags:{}};
+const key='padh.folha.e-se.v4.'+(direto?'curto':'livro');
+let data=chaveInicial(),hist=[],note='',saved=true;
+try{let r=JSON.parse(localStorage.getItem(key)||'null');if(r&&Object.hasOwn(G,r.id)&&r.flags&&typeof r.flags==='object'&&(!direto||ehEco(r.id)))data=r}catch{saved=false}
+function resolve(s,f=data.flags){let coal=f.marca==='carvao',wind=f.imagem==='vento';
+let words={
+defesa:f.ajuda==='apito'?'Eu ia assobiar. Achei que você queria que eu fizesse igual na minha vez.':'Eu ia perguntar se era hora da nossa batida. Aí achei melhor esperar, como você esperou por mim.',
+olhar:f.assobio?'É o sinal combinado na janela.':'Ela tenta assobiar. De novo, nada.',
+resposta:f.assobio?'Pensei que você ia me ajudar.':'Quase pedi socorro.',
+comentario:wind?'É a camisa azul do varal? Parece até que tem alguém lá dentro.':'Agora deu vontade de tomar café na sua casa.',
+semminha:wind?'A casa me dá tchau com a manga de uma camisa.':'A casa acorda antes de mim, na colher batendo na xícara.',
+sugestao:f.nina==='leu'?'Eu digo o resto. Decorei.':'Você me conta o fim e eu sopro.',
+portao:f.borracha?'Trouxe a outra metade da borracha. Tava na minha bolsa.':f.ajuda==='apito'?'Na volta, vê se me ensina aquele assobio fino.':'Quase te chamei de volta pra roda. Mas achei melhor esperar.',
+minha:f.palavra?'A Nina quis tirar essa também!':'É a primeira do meu verso!',
+voz:f.ajuda==='apito'?'Eu combinei com Nina que a gente ia se ajudar.':'Eu ensinei a batida pra Nina.',
+professora:({reserva:'Ainda se lembra da folha saindo da pilha do mural. Alguém tinha perguntado antes de expor o verso.',demora:'Durante anos, ensaiou uma resposta para a professora. Naquele minuto, já não precisava encontrá-la.',voltar:'A última janela da escola ainda aparece na lembrança. Pra abrir, tinha que levantar um canto antes de empurrar.'})[f.prof]||'Ele acompanha com o dedo o caminho da primeira letra.',
+titulo:f.titulo==='dizer'?'— Minha casa. Assim, sem falar mais nada?\n— Assim mesmo.':'— Então o título fica riscado. Quer ver de novo?\n— Dessa vez eu confio.',
+objeto:f.bastidor==='caneta'?'Lia mostra a caneta. Ainda emprestada. Os dois riem.':f.bastidor==='lista'?'Ela devolve a lista dobrada, como ele pediu.':'Lia põe o copo de água ao alcance da mão dele.',
+cadeira:({guarda:'Uma cadeira espera por ele, como a que pediu a Nina no portão.',escolho:'Há três lugares vazios. Ele lembra do dia em que quis escolher sozinho onde sentar.',andar:'Dois passos até a cortina. Por um instante ele ouve a areia nas sandálias, andando ao lado de Nina.'})[f.cadeira]||'A menina da primeira fila ajeita o caderno no colo.',
+ultima:f.ecoMinha?'Ele passa o dedo pela palavra “minha”. Continua ali.':f.desejo==='raiva'?'Dessa vez vai deixar a raiva fora do poema, como pediu no quintal.':f.desejo==='tempo'?'Hoje ele pode escolher se chegou a hora.':f.desejo==='ler'?'A primeira palavra já chegou a sair uma vez, diante do espelho.':f.espaco?'Ele vira o papel para si. Ainda pode guardá-lo.':f.feijao?'A dúvida mais antiga da manhã volta inteira. Será que o feijão queimou?':'Ele sente outra vez a batida na ponta do pé.',
+escolha:({solo:'O microfone chega à lateral do palco.',duo:'Lia pousa as mãos na madeira. Falta a primeira batida.',ouvir:'O caderno da menina está aberto no colo. Ela espera.'})[f.fim],
+sinal:f.sinal==='mao'?'Lia abre e fecha a mão, só para confirmar que lembra.':f.sinal==='espera'?'Lia vê o silêncio chegar. Faz exatamente o que combinaram. Espera.':'Lia olha para ele, aguardando a confirmação.',
+onde:f.fim==='ouvir'?'O verso fica do lado de dentro da folha. Ele o lê só para si.':'O poeta lê. A voz sai um pouco mais fina do que ele esperava.',
+menina:f.fim==='ouvir'?'— Antes de eu ler, posso fazer uma pergunta?':'— Gostei da parte da casa. Eu também escrevo sobre a minha.',
+ninaFim:f.nina==='leu'?'Gostou. A gente até discutiu por causa da primeira palavra.':'Ela conhecia a batida antes de conhecer o verso.',
+verso:wind?'Minha casa me dá tchau com a manga de uma camisa.':'Minha casa acorda antes de mim, na colher batendo na xícara.',nina:f.nina==='leu'?'Nina aponta para a palavra que leu em segredo. Não diz a palavra.':'Nina conhece só a batida. Ela espera que a palavra venha dele.',pista:coal?'Uma lua de carvão no polegar. O papel deixa uma sombra preta na palma.':'A ponta do lápis marcou o papel. Há pequenos sulcos debaixo do dedo.',dica:coal?'— A mão pode borrar o carvão. Por onde você seguraria a folha?':'— Vira a página de lado. Onde será que a luz faz sombra?',luz:coal?'O carvão continua escondido na dobra. Uma beirada está limpa.':'A luz de lado desenha cada sulco. A palavra aparece inteira.',borda:coal?'O carvão ficou protegido por dentro. Lá está a palavra, inteira.':'A dobra se abre. As letras quase sumiram. Pelo relevo, o dedo ainda reconhece o caminho.',lembranca:f.apoio==='perto'?'“A cadeira da professora chegando perto.”':f.apoio==='tempo'?'“A professora dizendo que ia ficar onde eu pudesse ver.”':'“A Nina ensaiando comigo.”',lia:f.lia==='fica'?'Lia está ao lado dele. Ele encosta no braço dela, como combinaram.':f.lia==='frente'?'Lia reservou a cadeira. Ele acena. Ela volta até a cortina.':'Lia aparece na cortina, com a lista do sarau na mão.',gesto:({duvida:'Ele ainda não sabe o que Nina pensou. Lembra que pôde perguntar.',ritmo:'Ele bate duas curtas e uma longa no batente. A mão lembra o que Nina fez.',pausa:'Ele fecha a mão. Lembra que Nina entendeu o pedido sem uma palavra.',limite:'Naquele dia, a voz tremeu e mesmo assim conseguiu pedir que parassem.',guardar:'Do caderno cai a pontinha de papel que Nina devolveu. Ainda encaixa.'})[f.gesto]||'Ele reconhece a própria letra de menino na dobra da página.',final:({solo:'A minha voz coube inteira\nno canto que eu escolhi.',duo:'Duas mãos emprestaram chão\npara o meu verso atravessar.',ouvir:'Hoje abri lugar no banco\npara outro verso se sentar.'})[f.fim],eco:wind?'No fundo da sala, a manga de uma camisa se levanta. Alguém acena.':'Perto da saída, uma colher toca a borda de uma xícara. Ele sorri.'};return s.replace(/\{(\w+)\}/g,(_,k)=>words[k]||'')}
+function paginas(f){
+ const box=$('duas');box.replaceChildren();
+ document.querySelector('main').classList.toggle('duplo',data.id==='eco_duas');
+ if(data.id!=='eco_duas')return;
+ for(let [titulo,ontem,hoje] of [['Primeira história','passado','hoje'],['História imaginada','outro','depois']]){
+ const col=document.createElement('div');
+ for(let [label,name] of [[titulo+' · Escola',ontem],['No sarau',hoje]]){
+ let b=document.createElement('b');b.textContent=label;col.append(b,document.createTextNode(ecoTexto('{'+name+'}',f)))}
+ if(ontem==='outro'){
+const b=document.createElement('b');b.textContent='O que ele escolheu';col.append(b,document.createTextNode(f.infancia==='inicio'?'Ler só as primeiras palavras.':'Deixar a leitura para amanhã.'))}
+box.append(col)}
+}
+function go(x){let [label,id,set]=x.split('|');if(id==='eco_aviso'&&!direto){send({open:'curto'});return}
+if(id==='start'&&direto){send({open:'livro'});return}
+if(id==='next'){send({open:'despertar'});return}
+if(data.id==='write')note=label.startsWith('Dobrar')?$('note').value.trim():'';
+hist.push(data);if(hist.length>120)hist.shift();let flags={...data.flags};
+if(id==='start'){flags={};note='';hist=[]}
+if(id==='eco_aviso'){flags={};hist=[];}
+if(id==='eco_convite'){for(let k of ['teste','agora','infancia','recado'])delete flags[k]}
+if(id==='door'&&ehEco(data.id)){for(let k of ['teste','agora','infancia','recado','modo'])delete flags[k]}
+if(id==='yard'&&!['saida','caminho'].includes(data.id)){flags.skip=true;delete flags.gesto;delete flags.prof;delete flags.apoio;}if(['fact','quem'].includes(id)&&flags.skip)id='write';if(set){let [k,v]=set.split('=');flags[k]=v}data={id,flags};draw()}
+const first=['start','home','roda','seat','yard','return'];
+// Only editorial lines and labels enter the game bridge. Never include the margin note.
+let current;
+function send(message){if(parent!==window)parent.postMessage({channel:'padh-folha-v1',...message},window.origin)}
+function sync(){if(current)send({...current,paused:document.body.classList.contains('rest')})}
+window.addEventListener('message',event=>{
+ if(event.source===parent&&event.origin===window.origin&&event.data==='padh-folha-sync')sync()
+});
+function draw(){document.body.classList.remove('rest');let {id}=data,{c,who,line,options}=G[id];if(id==='read'&&data.flags.skip){line='{verso}\n\nO menino alisa a folha sobre o joelho.';options=['Abrir o caderno|write'];}const e=ehEco(id);$('heading').textContent=e?'E se…?':'A Cicatriz Invisível';
+if(id==='door'&&(!data.flags.gesto||data.flags.skip))options=options.slice(1);
+if(id==='eco_final'&&direto)options=[...options,'Recomeçar com outro gesto|eco_aviso|modo=curto'];
+if(id==='eco_menino')options=options.filter(x=>!x.endsWith('teste='+original(data.flags)));
+if(id==='eco_final'&&data.flags.modo==='livro')line+='\n\nA primeira versão do sarau continua guardada.';
+if(id==='eco_final')options=options.filter(x=>data.flags.modo==='livro'?!x.endsWith('|start'):!x.endsWith('|door'));
+if(id==='eco_convite'&&data.flags.modo==='livro')line=ecoTexto('{passado}\n\n',data.flags)+line;
+paginas(data.flags);
+try{localStorage.setItem(key,JSON.stringify(data))}catch{saved=false}
+$('stop').textContent='Pausar';$('counter').textContent='Cena 0'+(c+1)+' / 06 · '+titles[c];$('scene').textContent=who;$('caption').textContent=id==='start'?'Ficção inspirada em vivências de Evaldo Santana · Inclui constrangimento escolar.':'';
+const saida=e?ecoTexto(line,data.flags):resolve(line);
+$('text').textContent=saida;
+const paginasLidas=id==='eco_duas'?ecoTexto('Primeira história. {passado} {hoje} Outra possibilidade. {outro} {depois}',data.flags):'';
+current={id,title:who,text:[who,saida,paginasLidas,options.map(x=>x.split('|')[0]).join('. ')].filter(Boolean).join('\n')};
+sync();$('steps').innerHTML=titles.map((_,i)=>i<=c?'<i class="on"></i>':'<i></i>').join('');
+if(e){
+ const ix=['eco_aviso','eco_escola','eco_primeira','eco_futuro'].includes(id)?0:['eco_convite','eco_menino','eco_adulto','eco_segunda','eco_reacao','eco_tentativa','eco_amanha'].includes(id)?1:['eco_duas','eco_culpa','eco_lado'].includes(id)?2:3;
+ $('counter').textContent='E se…? · '+['Primeira história','Outra possibilidade','As duas páginas','Minha escolha'][ix];
+ $('steps').innerHTML=[0,1,2,3].map(i=>i<=ix?'<i class="on"></i>':'<i></i>').join('');
+ $('caption').textContent=ix===1&&id!=='eco_convite'?'Cena imaginada · Uma possibilidade entre muitas.':'';
+}
+$('obj').innerHTML=id==='eco_segunda'?'<g id="rewind"><g class="chair">'+art[2]+'</g><path class="page" d="M362 112l52-9 14 54-55 9Z" fill="#fae5b5"/><path class="chalk" d="M445 96l20-21" stroke="#fff2cf" stroke-width="8"/></g>':art[c];$('obj').style.transform=id==='close'?'scale(1.65)':id==='wide'?'scale(.72)':'scale(1)';$('sun').style.transform='translateY('+[55,30,-25,10,55,25][c]+'px)';document.body.style.setProperty('--sky',['#2b224b','#aa6670','#496480','#4a375f','#78416a','#30244c'][c]);
+$('verse').textContent=note&&['return','end'].includes(id)?'Na margem\n“'+note+'”':'';$('actions').replaceChildren();
+if(id==='write'){let t=document.createElement('textarea');t.id='note';t.value=note;t.placeholder='Só nesta página, sem envio. Até 140 caracteres.';t.maxLength=140;t.setAttribute('aria-label','Frase opcional');$('actions').append(t)}
+options.forEach(x=>{let b=document.createElement('button');b.textContent=x.split('|')[0];if(x.includes('|eco_aviso')||x.includes('|eco_convite|modo=livro'))b.className='novo';b.onclick=()=>go(x);$('actions').append(b)});
+$('pocket').textContent=!saved?'Nesta sessão':id==='door'?'Fim do prólogo':c===0?'Folha dobrada':data.flags.imagem==='vento'?'Verso do vento':data.flags.imagem==='cafe'?'Verso do café':'Caderno';
+$('back').disabled=!hist.length;$('quiet').textContent=c===5?'Recomeçar':'Pular cena';$('skip').hidden=c>=4||e;
+if(e){$('pocket').textContent=id==='eco_final'?'Minha escolha':'E se…?';$('quiet').textContent=data.flags.modo==='livro'?'Voltar à porta':'Menu'}$('scene').focus({preventScroll:true});window.scrollTo(0,0)}
+function reset(){if(!confirm('Apagar este percurso e recomeçar?'))return;hist=[];note='';data=chaveInicial();draw()}
+$('stop').onclick=()=>{document.body.classList.toggle('rest');sync();$('stop').textContent=document.body.classList.contains('rest')?'Voltar':'Pausar'};$('resume').onclick=draw;$('skip').onclick=()=>go('Pular|yard');$('reset').onclick=reset;$('back').onclick=()=>{if(hist.length){data=hist.pop();draw()}};
+$('quiet').onclick=()=>{if(ehEco(data.id)){if(direto)send({open:'menu'});else go('Sair|door');return}let c=G[data.id].c;if(c===5)reset();else go('Pular|'+first[c+1])};
+draw();
+</script></html>

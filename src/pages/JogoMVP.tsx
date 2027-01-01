@@ -52,12 +52,15 @@ export default function JogoMVP() {
       <style>{`@keyframes flutuar{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}@keyframes entrar{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}@keyframes pulsar{0%,100%{box-shadow:0 0 0 0 #f3c67400}50%{box-shadow:0 0 26px 6px #f3c67488}}`}</style>
       {!comecou ? (
         <div className="flex min-h-full flex-col pb-24 items-center justify-center px-6 text-center" style={{ animation: "entrar .7s ease both" }}>
-          <img src="/despertar/doutor-poesia.png" alt="Doutor Poesia" className="max-h-[42svh] rounded-[2rem] object-contain" style={{ animation: "flutuar 4.5s ease-in-out infinite" }} />
+          <img src="/despertar/doutor-poesia.png" alt="Doutor Poesia" className="max-h-[36svh] rounded-[2rem] object-contain" style={{ animation: "flutuar 4.5s ease-in-out infinite" }} />
           <p className="mt-6 text-xs uppercase tracking-[0.35em] text-amber-300">PADH Games</p>
           <h1 className="mt-2 font-serif text-4xl leading-tight">A Batalha Invisível</h1>
           <p className="mt-3 max-w-sm text-base text-[#e8e0f5]">O Medo fechou a passagem. O que você vai dizer a ele?</p>
           <button onClick={comecar} className="mt-8 min-h-[64px] w-full max-w-sm rounded-full bg-[#c9a35d] text-xl font-bold text-[#170d28]" style={{ animation: "pulsar 2s ease-in-out infinite" }}>▶ Toque para começar</button>
-          <a href="/padh-games" className="mt-3 py-3 text-amber-200 underline">Explorar jornadas</a>
+          <div className="mt-3 flex flex-wrap items-center justify-center gap-x-6 text-amber-200">
+            <a className="py-3 font-semibold underline" href="/padh-games/e-se">E se…?</a>
+            <a className="py-3 underline" href="/padh-games">Explorar jornadas</a>
+          </div>
         </div>
       ) : cena < CENAS.length ? (
         <div key={cena} className="flex min-h-full flex-col px-6 pb-[max(6rem,env(safe-area-inset-bottom))] pt-[max(1.5rem,env(safe-area-inset-top))]" style={{ animation: "entrar .6s ease both" }}>
@@ -76,7 +79,10 @@ export default function JogoMVP() {
           <p className="text-xs uppercase tracking-[0.35em] text-amber-300">Seu poema</p>
           <div className="mt-6 space-y-3 font-serif text-2xl italic leading-snug">{poema.map(v => <p key={v}>{v}</p>)}</div>
           <button onClick={() => { setCena(0); setEscolhas([]); setComecou(false); }} className="mt-10 min-h-[60px] w-full max-w-sm rounded-full bg-[#c9a35d] text-lg font-bold text-[#170d28]">Jogar de novo</button>
-          <a href="/padh-games" className="mt-4 text-amber-200 underline">Explorar jornadas</a>
+          <div className="mt-3 flex flex-wrap items-center justify-center gap-x-6 text-amber-200">
+            <a className="py-3 font-semibold underline" href="/padh-games/e-se">E se…?</a>
+            <a className="py-3 underline" href="/padh-games">Explorar jornadas</a>
+          </div>
         </div>
       )}
     </main>

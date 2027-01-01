@@ -12,6 +12,7 @@ import ProtectedRoute from "./components/auth/ProtectedRoute";
 import { ProfileProvider } from "./providers/ProfileProvider";
 import GamesHome from "./pages/GamesHome";
 
+const ESe = lazy(() => import("./pages/ESe"));
 const CicatrizInvisivel = lazy(() => import("./pages/CicatrizInvisivel"));
 const Despertar = lazy(() => import("./pages/Despertar"));
 const AutoimagemFase = lazy(() => import("./pages/AutoimagemFase"));
@@ -32,6 +33,7 @@ function GameRoutes() {
     <Routes>
       <Route path="/" element={<JogoMVP />} />
       <Route path="/jogo" element={<JogoMVP />} />
+      <Route path="/padh-games/e-se" element={<ESe />} />
       <Route path="/padh-games" element={<GamesHome />} />
       <Route path="/padh-games/cicatriz-invisivel" element={<CicatrizInvisivel />} />
       <Route path="/padh-games/batalha-invisivel" element={<Despertar />} />

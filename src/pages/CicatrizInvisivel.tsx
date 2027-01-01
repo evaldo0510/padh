@@ -162,7 +162,7 @@ export default function CicatrizInvisivel() {
       <div ref={mountRef} className="absolute inset-0" />
       <div className="pointer-events-none absolute inset-x-0 top-0 flex items-center justify-between px-5 pt-[max(1rem,env(safe-area-inset-top))] text-xs uppercase tracking-[0.25em] text-amber-200">
         <Link to="/padh-games" className="pointer-events-auto rounded-full bg-black/45 px-3 py-2">Sair</Link>
-        <span>A Cicatriz Invisível</span><span>Prólogo</span>
+        <span>A Cicatriz Invisível</span><Link className="pointer-events-auto rounded-full bg-black/50 px-3 py-3" to="/padh-games/e-se">E se…?</Link>
       </div>
       <div onTouchStart={joy} onTouchMove={joy} onTouchEnd={() => { joyRef.current = { x: 0, y: 0 }; }}
         className="absolute bottom-56 left-4 flex h-28 w-28 items-center justify-center rounded-full border border-white/40 bg-white/10 text-[10px] uppercase tracking-widest backdrop-blur sm:hidden">mover</div>
@@ -192,7 +192,7 @@ export default function CicatrizInvisivel() {
             </div></>}
           {cena === "fim" && <><h1 className="mt-2 font-serif text-3xl leading-tight">A estrada estava escondida. Agora você a vê.</h1>
             <p className="mt-3 text-base text-[#e8e0f5]">Você atravessou o prólogo. O próximo episódio é O Despertar.</p>
-            <Link to="/padh-games/batalha-invisivel" className="mt-5 flex min-h-[58px] w-full items-center justify-center rounded-full bg-[#c9a35d] text-lg font-bold text-[#170d28]">▶ Jogar O Despertar</Link></>}
+            <Link to="/padh-games/batalha-invisivel" className="mt-5 flex min-h-[58px] w-full items-center justify-center rounded-full bg-[#c9a35d] text-lg font-bold text-[#170d28]">▶ Jogar O Despertar</Link><Link className="block py-3 text-center text-amber-200 underline" to="/padh-games/e-se?historia=completa">Conhecer a história do menino</Link></>}
           <div className="mt-4"><GameJarvisControls context={{ game: "batalha-interior", route: "/padh-games/cicatriz-invisivel", roomId: "hall", roomTitle: "A Cicatriz Invisível", stage: cena, stageTitle: "Prólogo", text: texto }} /></div>
         </div>
       </div>
