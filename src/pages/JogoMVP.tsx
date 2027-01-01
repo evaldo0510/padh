@@ -94,10 +94,10 @@ export default function JogoMVP() {
   </div>;
   return (
     <main className="fixed inset-0 overflow-y-auto bg-[#170d28] text-[#f2e8d5]">
-      <style>{`@keyframes flutuar{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}@keyframes entrar{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}@keyframes pulsar{0%,100%{box-shadow:0 0 0 0 #f3c67400}50%{box-shadow:0 0 26px 6px #f3c67488}}`}</style>
+      <style>{`@keyframes flutuar{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}@keyframes entrar{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}@keyframes pulsar{0%,100%{box-shadow:0 0 0 0 #f3c67400}50%{box-shadow:0 0 26px 6px #f3c67488}}@keyframes respirar{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}@keyframes tremer{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}@keyframes brilhar{0%,100%{filter:brightness(1)}50%{filter:brightness(1.25) drop-shadow(0 0 24px #f3c674aa)}}`}</style>
       {!comecou ? (
         <div className="flex min-h-full flex-col pb-24 items-center justify-center px-6 text-center" style={{ animation: "entrar .7s ease both" }}>
-          <img src="/despertar/doutor-poesia.png" alt="Doutor Poesia" className="max-h-[36svh] rounded-[2rem] object-contain" style={{ animation: "flutuar 4.5s ease-in-out infinite" }} />
+          <img src="/despertar/doutor-poesia.png" alt="Doutor Poesia" className="max-h-[36svh] rounded-[2rem] object-contain" style={{ animation: "flutuar 4.5s ease-in-out infinite, respirar 3.5s ease-in-out infinite" }} />
           <p className="mt-6 text-xs uppercase tracking-[0.35em] text-amber-300">PADH Games</p>
           <h1 className="mt-2 font-serif text-4xl leading-tight">A Batalha Invisível</h1>
           <p className="mt-3 max-w-sm text-base text-[#e8e0f5]">O Medo fechou a passagem. O que você vai dizer a ele?</p>
@@ -110,7 +110,7 @@ export default function JogoMVP() {
       ) : cena < CENAS.length ? (
         <div key={cena} className="flex min-h-full flex-col px-6 pb-[max(6rem,env(safe-area-inset-bottom))] pt-[max(1.5rem,env(safe-area-inset-top))]" style={{ animation: "entrar .6s ease both" }}>
           <div className="flex gap-1">{CENAS.map((_, i) => <span key={i} className={`h-1.5 flex-1 rounded-full ${i <= cena ? "bg-amber-300" : "bg-white/20"}`} />)}</div>
-          <img src={atual.img} alt={atual.quem} className="mx-auto mt-6 max-h-[38svh] rounded-[2rem] object-contain" style={{ animation: "flutuar 4.5s ease-in-out infinite" }} />
+          <img src={atual.img} alt={atual.quem} className="mx-auto mt-6 max-h-[38svh] rounded-[2rem] object-contain" style={{ animation: (atual.quem==="Ansiedade"||atual.quem==="Medo"?"tremer .5s ease-in-out infinite, ":"flutuar 4.5s ease-in-out infinite, ")+"respirar 3.5s ease-in-out infinite"+(atual.quem==="Esperança"||atual.quem==="Coragem"?", brilhar 2.5s ease-in-out infinite":"") }} />
           <p className="mt-6 text-xs uppercase tracking-[0.35em] text-amber-300">{atual.quem}{estado==="playing" ? " · falando…" : ""}</p>
           <h1 className="mt-2 font-serif text-2xl italic leading-snug">“{atual.fala}”</h1>
           {leitor(atual.fala)}
