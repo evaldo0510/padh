@@ -145,7 +145,7 @@ function PrisaoRoom({userId}:{userId:string|null}){
   return <main className="pi-game">
     <div className="pi-container">
       <nav className="pi-top" aria-label="Navegação da sala">
-        <Link className="pi-back" to="/padh-games">← Laboratório Cerebral</Link>
+        <Link className="pi-back" to="/padh-games">← PADH Games</Link>
         <div className="pi-tools">
           <button type="button" className="pi-small" aria-pressed={reducedMotion} onClick={()=>setReducedMotion(v=>!v)}>{reducedMotion?"Movimento reduzido":"Reduzir movimento"}</button>
           <button type="button" className="pi-small" onClick={pause} aria-pressed={paused}>{paused?"Retomar":"Pausar"}</button>
@@ -197,7 +197,7 @@ function PrisaoRoom({userId}:{userId:string|null}){
           <div className="pi-message"><p className="pi-eyebrow">Doutor Poesia</p><h2>O caminho começa pela observação.</h2>
           <p>As câmaras representam situações simbólicas. Você pode explorá-las em qualquer ordem, refazer atividades ou sair quando desejar.</p></div>
           {progress.completed.length===7&&<div className="pi-all-done"><h3>✦ As sete câmaras foram exploradas</h3><p>Você concluiu as experiências e reuniu sete chaves simbólicas de aprendizagem. As descobertas podem servir como convite à prática cotidiana.</p>
-            <Link to="/padh-games" className={classButton}>Retornar ao Mapa Cerebral</Link></div>}
+            <Link to="/padh-games" className={classButton}>Voltar ao menu do jogo</Link></div>}
         </>}
         {current&&phase!=="explore"&&<>
           <div className="pi-panel-head"><div><p className="pi-eyebrow">{STEPS[phase]} · {current.title}</p>
