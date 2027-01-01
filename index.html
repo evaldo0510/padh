@@ -34,7 +34,18 @@
 
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><div style="background:#140f20;color:#fff0cf;display:grid;min-height:100dvh;place-items:center;text-align:center;padding:20px">
+      <div><img src="/cenas/livro.webp" alt="" style="margin:auto;width:min(46vw,245px);border-radius:20px">
+        <p style="font:28px Georgia;margin:18px">A Batalha Invisível</p>
+        <p id="boot" role="status">Abrindo a história…</p>
+        <a style="display:inline-block;margin:18px;padding:14px 18px;border-radius:26px;color:#23112a;background:#ffda92" href="/caderno.html">Jogar na versão leve</a>
+      </div></div></div>
+    <script>
+      setTimeout(function(){
+        var boot=document.getElementById('boot');
+        if(boot)boot.textContent='Se o jogo demorar, abra a versão leve com leitura pelo aparelho.';
+      },7000);
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
