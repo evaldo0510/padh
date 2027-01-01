@@ -66,6 +66,10 @@ export default function GamesHome(){
         <span>{s.name} {s.accent}</span>
       </button>)}
     </nav>
+    <div className="flex flex-wrap justify-center gap-x-6 px-4 text-sm text-amber-200">
+      <Link to="/padh-games/e-se">E se…? · Reviver a cena</Link>
+      <Link to="/padh-games/e-se?historia=completa">A história do menino</Link>
+    </div>
     <footer>
       <Link to={saved ? "/padh-games/cicatriz-invisivel" : "/padh-games/batalha-invisivel"}>{saved ? "Rever prólogo" : "Pular para O Despertar"}</Link>
       <Link to="/padh-games/batalha-interior">Batalha Interior</Link>

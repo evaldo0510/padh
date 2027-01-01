@@ -30,3 +30,28 @@ for(const path of ['/jornada','/fundamentacao','/livro-curso','/formacao']){
     await expect(page.getByRole('button',{name:/Toque para começar/})).toBeVisible();
   });
 }
+
+test('E se mantém os dois percursos e a comparação após recarregar', async ({page})=>{
+  await page.goto('/');
+  await page.getByRole('link',{name:'E se…?',exact:true}).click();
+  await expect(page).toHaveURL(/\/padh-games\/e-se$/);
+  const historia=page.frameLocator('iframe[title="A Cicatriz Invisível — E se?"]');
+  for(const name of [/Abrir o caderno/,/Dobrar a folha/,/Anos depois/,/Abrir a folha/,/Por que só/,/professora interrompe/,/Ouvir o que o menino/,/terminar amanhã/,/Voltar ao mesmo/,/lado a lado/]){
+    await historia.getByRole('button',{name}).click();
+  }
+  await page.reload();
+  await expect(historia.getByText('As duas páginas',{exact:true})).toBeVisible();
+  await expect(historia.locator('#duas > div')).toHaveCount(2);
+  await expect(historia.locator('#duas')).toContainText('Nina apanha o pedaço');
+  await expect(historia.locator('#duas')).toContainText('A professora põe o giz');
+  await historia.getByRole('button',{name:'Pausar'}).click();
+  await expect(page.getByRole('button',{name:'Ouvir',exact:true})).toBeDisabled();
+  await historia.getByRole('button',{name:'Retomar'}).click();
+  await expect(page.getByRole('button',{name:'Ouvir',exact:true})).toBeEnabled();
+  await historia.getByRole('button',{name:/Levar uma escolha/}).click();
+  await historia.getByRole('button',{name:/Dividir a leitura/}).click();
+  await historia.getByRole('button',{name:/Abrir a história/}).click();
+  await expect(historia.getByText('Bastidores · Hoje',{exact:true})).toBeVisible();
+  await page.goto('/padh-games/e-se');
+  await expect(historia.getByText('Na margem de hoje',{exact:true})).toBeVisible();
+});
