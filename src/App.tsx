@@ -26,6 +26,7 @@ const Privacidade = lazy(() => import("./pages/Privacidade"));
 const AdminJarvis = lazy(() => import("./pages/AdminJarvis"));
 
 const JogoMVP = lazy(() => import("./pages/JogoMVP"));
+const PilulasCartas = lazy(() => import("./pages/PilulasCartas"));
 const queryClient = new QueryClient();
 
 function GameRoutes() {
@@ -33,6 +34,7 @@ function GameRoutes() {
     <Routes>
       <Route path="/" element={<JogoMVP />} />
       <Route path="/jogo" element={<JogoMVP />} />
+      <Route path="/padh-games/pilulas" element={<PilulasCartas />} />
       <Route path="/padh-games/e-se" element={<ESe />} />
       <Route path="/padh-games" element={<GamesHome />} />
       <Route path="/padh-games/cicatriz-invisivel" element={<CicatrizInvisivel />} />
