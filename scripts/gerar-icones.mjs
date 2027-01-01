@@ -58,3 +58,13 @@ for (const sub of ["textures", "covers"]) {
     }
   }
 }
+// Falas fixas gravadas do jogo: mesmo mecanismo .b64.
+import { existsSync as _ex } from "node:fs";
+if (_ex("assets/audio")) {
+  mkdirSync("public/audio", { recursive: true });
+  for (const arquivo of readdirSync("assets/audio")) {
+    if (!arquivo.endsWith(".b64")) continue;
+    const nome = arquivo.replace(/\.b64$/, "");
+    writeFileSync(`public/audio/${nome}`, Buffer.from(readFileSync(`assets/audio/${arquivo}`, "utf8").trim(), "base64"));
+  }
+}
