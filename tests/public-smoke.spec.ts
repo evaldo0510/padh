@@ -15,11 +15,12 @@ test('a abertura e o episódio funcionam sem login ou voz', async ({page}) => {
   await expect(page.getByRole('heading',{ name:'A Batalha Invisível' })).toBeVisible();
   await page.getByRole('button',{name:/Toque para começar/}).click();
   await expect(page.getByRole('button',{name:/Estou pronto/})).toBeVisible();
-  for(let i=0;i<7;i++) await page.locator('main button').filter({hasText:'→'}).first().click();
+  await expect(page.getByRole('button',{name:'Ouvir pelo aparelho',exact:true})).toHaveCount(0);
+  for(let i=0;i<8;i++) await page.locator('main button').filter({hasText:'→'}).first().click();
   await expect(page.getByText('Seu poema',{exact:true})).toBeVisible();
   await page.getByRole('link',{name:'Explorar jornadas'}).click();
   await expect(page).toHaveURL(/\/padh-games$/);
-  await page.getByRole('button',{name:'Prisão Interior'}).click();
+  await page.getByRole('checkbox',{name:'Prisão Interior'}).or(page.getByRole('button',{name:'Prisão Interior'})).click();
   await expect(page.getByRole('link',{name:'Entrar nas câmaras'})).toHaveAttribute('href','/padh-games/prisao-interior');
 });
 
@@ -57,7 +58,7 @@ test('E se mantém os dois percursos e a comparação após recarregar', async (
 });
 
 
-test('o caderno exibe arte e permite trocar a voz quando o Jarvis falha', async ({page})=>{
+test('o caderno mantém arte e legendas sem voz robótica quando o Jarvis falha', async ({page})=>{
   await page.route('**/functions/v1/jarvis-chat',route=>route.fulfill({status:502,json:{error:'tts_error'}}));
   await page.addInitScript(()=>{
     Object.defineProperty(window,'speechSynthesis',{configurable:true,value:{
@@ -73,9 +74,23 @@ test('o caderno exibe arte e permite trocar a voz quando o Jarvis falha', async 
   await expect(story.locator('#art')).toHaveAttribute('src','/cenas/escola.webp');
   await expect.poll(()=>story.locator('#art').evaluate(img=>(img as HTMLImageElement).naturalWidth)).toBeGreaterThan(500);
   await page.getByRole('button',{name:'Ouvir',exact:true}).click();
-  await expect(page.getByText(/A voz do Jarvis está indisponível/)).toBeVisible();
-  await page.getByRole('button',{name:'Ouvir pelo aparelho',exact:true}).click();
-  await expect(page.locator('body')).toHaveAttribute('data-last-voice','pt-BR');
-  await page.reload();
-  await expect(page.getByLabel('Voz de leitura')).toHaveValue('local');
+  await expect(page.getByText(/A voz natural do Jarvis está temporariamente indisponível/)).toBeVisible();
+  await expect(page.getByRole('button',{name:'Tentar voz do Jarvis novamente'})).toBeVisible();
+  await expect(page.getByRole('button',{name:'Ouvir pelo aparelho',exact:true})).toHaveCount(0);
+  await expect(page.getByLabel('Voz de leitura')).toHaveCount(0);
+  await expect(page.locator('body')).not.toHaveAttribute('data-last-voice','pt-BR');
+});
+
+
+test('O Despertar preserva a narração Jarvis e permite continuar sem áudio', async ({page})=>{
+  await page.route('**/functions/v1/jarvis-chat',route=>route.fulfill({status:502,json:{error:'tts_error'}}));
+  await page.goto('/padh-games/batalha-invisivel');
+  const story=page.frameLocator('iframe[title="A Batalha Invisível — O despertar"]');
+  await expect(story.getByRole('heading',{name:'A voz na serra'})).toBeVisible();
+  await page.getByRole('button',{name:'Ouvir esta etapa',exact:true}).click();
+  await expect(page.getByText(/A voz natural do Jarvis está temporariamente indisponível/)).toBeVisible();
+  await expect(page.getByRole('button',{name:'Ouvir pelo aparelho',exact:true})).toHaveCount(0);
+  await page.getByRole('button',{name:'Fechar o Doutor Poesia'}).click();
+  await story.getByRole('button',{name:/Procurar marcas no chão/}).click();
+  await expect(story.getByRole('heading',{name:'Luz rente ao chão'})).toBeVisible();
 });

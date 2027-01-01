@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { vozJarvis, lerAparelho, pararLeitor, prefereAparelho, escolherVoz, semVoz } from "../components/jarvis/vozCena";
+import { vozJarvis, avisoVozJarvis } from "../components/jarvis/vozCena";
 
 // MVP único da Batalha Invisível: abertura com voz no primeiro toque,
 // um episódio completo, escolhas grandes e poema no fim.
@@ -18,7 +18,6 @@ export default function JogoMVP() {
   const [comecou, setComecou] = useState(false);
   const [cena, setCena] = useState(0);
   const [escolhas, setEscolhas] = useState<string[]>([]);
-  const [voz,setVoz]=useState(prefereAparelho);
   const [estado,setEstado]=useState<'idle'|'loading'|'playing'|'retry'|'error'>('idle');
   const [aviso,setAviso]=useState('');
   const audioRef=useRef<HTMLAudioElement|null>(null);
@@ -28,7 +27,6 @@ export default function JogoMVP() {
     const a=audioRef.current;
     if(a){a.onended=a.onerror=null;a.pause();a.removeAttribute('src')}
     audioRef.current=null;
-    pararLeitor();
   }
   useEffect(()=>{
     const pause=()=>{if(document.hidden){interromper();setEstado('idle')}};
@@ -43,17 +41,9 @@ export default function JogoMVP() {
       else {setAviso('Falha ao tocar o áudio. Toque de novo.');setEstado('error')}
     });
   }
-  async function falar(texto:string, aparelho=prefereAparelho()){
-    interromper();setAviso('');setVoz(aparelho);
+  async function falar(texto:string){
+    interromper();setAviso('');
     const ctrl=new AbortController();abort.current=ctrl;
-    if(aparelho){
-      setEstado('playing');
-      lerAparelho(texto,ok=>{
-        if(ctrl.signal.aborted)return;
-        setEstado(ok?'idle':'error');if(!ok)setAviso(semVoz);
-      });
-      return;
-    }
     setEstado('loading');
     try{
       const src=await vozJarvis(texto,ctrl.signal,true);
@@ -63,7 +53,7 @@ export default function JogoMVP() {
       a.onerror=()=>{setAviso('Não foi possível tocar o áudio. Toque de novo.');setEstado('error')};
       reproduzir(a);
     }catch{
-      if(!ctrl.signal.aborted){setEstado('error');setAviso('Preparando a voz do Doutor… toque de novo.')}
+      if(!ctrl.signal.aborted){setEstado('error');setAviso(avisoVozJarvis)}
     }
   }
   const comecar = () => { setComecou(true); falar(CENAS[0].fala); };
@@ -88,12 +78,11 @@ export default function JogoMVP() {
         else void falar(texto);
       }}>{estado==='playing'||estado==='loading'?'Parar':estado==='retry'?'Tocar áudio':'Ouvir com Jarvis'}</button>
     </div>
-    <button type="button" data-padh-som="" className="min-h-11 text-sm text-amber-100 underline" onClick={()=>{interromper();setEstado("idle")}}>Testar som</button>
     <div role="status" className="mt-1 text-sm text-amber-100">{estado==='loading'?'Preparando a voz…':estado==='retry'?'Toque para liberar o áudio.':aviso}</div>
   </div>;
   return (
     <main className="fixed inset-0 overflow-y-auto bg-[#170d28] text-[#f2e8d5]">
-      <style>{`@keyframes flutuar{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}@keyframes entrar{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}@keyframes pulsar{0%,100%{box-shadow:0 0 0 0 #f3c67400}50%{box-shadow:0 0 26px 6px #f3c67488}}@keyframes respirar{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}@keyframes tremer{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}@keyframes brilhar{0%,100%{filter:brightness(1)}50%{filter:brightness(1.25) drop-shadow(0 0 24px #f3c674aa)}}`}</style>
+      <style>{`@keyframes flutuar{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}@keyframes entrar{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}@keyframes pulsar{0%,100%{box-shadow:0 0 0 0 #f3c67400}50%{box-shadow:0 0 26px 6px #f3c67488}}@keyframes respirar{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}@keyframes tremer{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}@keyframes brilhar{0%,100%{filter:brightness(1)}50%{filter:brightness(1.25) drop-shadow(0 0 24px #f3c674aa)}}@media (prefers-reduced-motion: reduce){main *, main *::before, main *::after{animation:none!important;transition:none!important}}`}</style>
       {!comecou ? (
         <div className="flex min-h-full flex-col pb-24 items-center justify-center px-6 text-center" style={{ animation: "entrar .7s ease both" }}>
           <img src="/despertar/doutor-poesia.png" alt="Doutor Poesia" className="max-h-[36svh] rounded-[2rem] object-contain" style={{ animation: "flutuar 4.5s ease-in-out infinite, respirar 3.5s ease-in-out infinite" }} />

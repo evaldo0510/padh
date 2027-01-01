@@ -1,4 +1,4 @@
-import { vozJarvis, lerAparelho, pararLeitor, prefereAparelho, escolherVoz, semVoz } from "./vozCena";
+import { vozJarvis, avisoVozJarvis } from "./vozCena";
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { Mic, Send, Volume2, X, Square, Play } from "lucide-react";
@@ -46,7 +46,6 @@ const JarvisFloatingButton: React.FC = () => {
   const [draft,setDraft] = useState("");
   const [status,setStatus] = useState<VoiceStatus>("idle");
   const [live,setLive] = useState(false);
-  const [local,setLocal]=useState(prefereAparelho);
   const alvoVoz=useRef('');
   const [retry,setRetry] = useState(false);
   const messagesRef = useRef<Msg[]>([]);
@@ -75,7 +74,7 @@ const JarvisFloatingButton: React.FC = () => {
     try { if(r.abort) r.abort(); else r.stop(); } catch { /* already stopped */ }
   };
   const cancel = () => {
-    ++token.current;pararLeitor();alvoVoz.current="";
+    ++token.current;alvoVoz.current="";
     abortRef.current?.abort(); abortRef.current=null;
     stopMic();
     const a=audioRef.current; audioRef.current=null;
@@ -91,19 +90,6 @@ const JarvisFloatingButton: React.FC = () => {
   async function speak(text:string,id:number,roteiro=false):Promise<boolean> {
     if(!valid(id))return false;
     alvoVoz.current=text;
-    const dispositivo=prefereAparelho();
-    setLocal(dispositivo);
-    if(dispositivo){
-      update('speaking');
-      const ok=await new Promise<boolean>(resolve=>{
-        resolvePlayback.current=()=>resolve(false);
-        lerAparelho(text,resolve);
-      });
-      if(!valid(id))return false;
-      resolvePlayback.current=null;
-      if(!ok){fail(semVoz);return false}
-      update('idle');return true;
-    }
     for(const part of chunks(text)) {
       if(!valid(id)) return false;
       update("thinking");
@@ -113,7 +99,7 @@ const JarvisFloatingButton: React.FC = () => {
         src=await vozJarvis(part,controller.signal,roteiro);
         if(!valid(id))return false;
       } catch {
-        if(valid(id)) fail("A voz do Jarvis está indisponível agora. Toque em “Ouvir pelo aparelho” para continuar.");
+        if(valid(id)) fail(avisoVozJarvis);
         return false;
       }
       const audio=new Audio(src); audioRef.current=audio;
@@ -261,13 +247,10 @@ const JarvisFloatingButton: React.FC = () => {
       </div>
       {!ctx&&<div className="flex flex-wrap gap-2 border-t border-primary/15 px-3 pt-3">{["Quero viver o PADH","Quero estudar a formação","Quero ver a ciência","Tenho uma dúvida"].map(label=><button key={label} type="button" disabled={status==="thinking"} onClick={()=>void send(label)} className="rounded-full border border-amber-400/50 px-3 py-1.5 text-xs">{label}</button>)}</div>}
       <div className="flex flex-wrap items-center gap-2 border-t border-primary/15 px-3 pt-2">
-        {!blocked&&(ctx||alvoVoz.current)&&<button type="button" className="min-h-11 rounded-full bg-amber-200 px-3 py-2 text-sm font-semibold text-purple-950" onClick={()=>{
-          const texto=alvoVoz.current||ctx?.text;
-          if(!texto)return;
-          const novo=!local;
-          cancel();escolherVoz(novo);setLocal(novo);
-          void speak(texto,token.current);
-        }}>{local?'Ouvir com Jarvis':'Ouvir pelo aparelho'}</button>}
+        {!blocked&&status==="error"&&alvoVoz.current&&<button type="button" className="min-h-11 rounded-full bg-amber-200 px-3 py-2 text-sm font-semibold text-purple-950" onClick={()=>{
+          const texto=alvoVoz.current;
+          cancel();void speak(texto,token.current);
+        }}>Tentar voz do Jarvis novamente</button>}
         {retry&&<button type="button" className="flex items-center gap-1 rounded border p-2 text-xs" onClick={()=>retryRef.current?.()}><Play size={16}/> Reproduzir voz</button>}
         {(status!=="idle"||live)&&<button type="button" className="flex items-center gap-1 rounded border p-2 text-xs" onClick={cancel}><Square size={14}/> Parar voz e microfone</button>}
         {live&&<small>Conversa ao vivo ativa</small>}
