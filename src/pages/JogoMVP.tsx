@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import GameJarvisControls from "../components/jarvis/GameJarvisControls";
 import { vozJarvis, lerAparelho, pararLeitor, prefereAparelho, escolherVoz, semVoz } from "../components/jarvis/vozCena";
 
 // MVP único da Batalha Invisível: abertura com voz no primeiro toque,
@@ -113,6 +114,7 @@ export default function JogoMVP() {
           <p className="mt-6 text-xs uppercase tracking-[0.35em] text-amber-300">{atual.quem}{estado==="playing" ? " · falando…" : ""}</p>
           <h1 className="mt-2 font-serif text-2xl italic leading-snug">“{atual.fala}”</h1>
           {leitor(atual.fala)}
+          <GameJarvisControls context={{game:"batalha-interior",route:"/jogo",roomId:"hall",roomTitle:"A Batalha Invisível",stage:"explore",stageTitle:atual.quem,text:"A Batalha Invisível. "+atual.quem+": "+atual.fala}} />
           <a href="/padh-games" className="my-2 py-2 text-amber-200 underline">Sair para o menu</a>
           <div className="mt-auto flex flex-col gap-3">
             {atual.escolhas.map(e => <button key={e} onClick={() => escolher(e)} className="min-h-[60px] w-full rounded-2xl border border-amber-200/50 bg-black/50 px-5 text-left text-lg active:scale-[0.98]">{e} →</button>)}
