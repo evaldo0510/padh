@@ -25,16 +25,14 @@ function chunks(text: string): string[] {
   return result;
 }
 const routes: Array<[RegExp,string,string]> = [
-  [/laborat[oó]rio|mapa cerebral|padh games/,"/padh-games","o Laboratório Cerebral"],
-  [/batalha invisivel|o despertar/,"/padh-games/batalha-invisivel","O despertar"],
+  [/laborat[oó]rio|mapa cerebral/,"/padh-games/laboratorio","o Laboratório Cerebral"],
+  [/despertar/,"/padh-games/batalha-invisivel","O Despertar"],
+  [/batalha invis[ií]vel|cicatriz|pr[oó]logo/,"/padh-games/cicatriz-invisivel","A Cicatriz Invisível"],
   [/batalha interior/,"/padh-games/batalha-interior","a Batalha Interior"],
-  [/livro[- ]curso|livro do padh/,"/livro-curso","o Livro-Curso"],
-  [/jornada/,"/jornada","a Jornada"], [/ferramenta/,"/ferramentas","as Ferramentas"],
-  [/biblioteca/,"/biblioteca-exercicios","a Biblioteca de Exercícios"],
-  [/forma[cç][aã]o|curso/,"/formacao","a Formação"], [/ci[eê]ncia/,"/ciencia-da-poesia","a Ciência da Poesia"],
-  [/diagn[oó]stico/,"/diagnosticos","os Diagnósticos"], [/pris[aã]o interior/,"/prisao-interior","o Prisão Interior"],
-  [/planos|pre[cç]o/,"/planos","os Planos"], [/explorar|v[ií]deo/,"/explorar","o Explorar"],
-  [/in[ií]cio|home|p[aá]gina principal/,"/","o Início"], [/painel|dashboard|minha [aá]rea/,"/dashboard","seu painel"],
+  [/autoimagem/,"/padh-games/prisao-autoimagem","Autoimagem"],
+  [/pris[aã]o interior/,"/padh-games/prisao-interior","a Prisão Interior"],
+  [/travessia/,"/padh-games/travessia","A Travessia"],
+  [/in[ií]cio|home|menu|padh games/,"/","o menu do jogo"],
 ];
 
 const JarvisFloatingButton: React.FC = () => {
@@ -257,7 +255,7 @@ const JarvisFloatingButton: React.FC = () => {
       </form>
       <p className="px-3 pb-3 text-xs text-muted-foreground">Compartilhe apenas o que desejar enviar ao assistente. Experiência educativa, sem diagnóstico ou promessa de cura.</p>
     </div>}
-    {!ctx&&<button type="button" aria-label={open?"Fechar o Doutor Poesia":"Abrir o Doutor Poesia e conversar"} aria-expanded={open} onClick={()=>open?close():talk()} className={`fixed ${location.pathname==="/padh-games/travessia"?"top-20":"bottom-28"} right-4 z-[90] flex items-center gap-2 rounded-full border border-amber-400/50 bg-[#170D2B]/95 py-2.5 pl-3 pr-4 text-amber-300 shadow-2xl backdrop-blur transition hover:scale-105`} ><img src="/imagens/doutor-poesia-personagem.webp" alt="" className="h-9 w-9 rounded-full object-cover object-top ring-2 ring-amber-400/70"/><span className="text-sm font-bold tracking-wide">Doutor Poesia</span></button>}
+    {!ctx&&<button type="button" aria-label={open?"Fechar o Doutor Poesia":"Abrir o Doutor Poesia e conversar"} aria-expanded={open} onClick={()=>open?close():talk()} className={`fixed ${["/","/padh-games"].includes(location.pathname)?"bottom-2":location.pathname==="/padh-games/travessia"?"top-20":"bottom-28"} right-4 z-[90] flex items-center gap-2 rounded-full border border-amber-400/50 bg-[#170D2B]/95 py-2.5 pl-3 pr-4 text-amber-300 shadow-2xl backdrop-blur transition hover:scale-105`} ><img src="/imagens/doutor-poesia-personagem.webp" alt="" className="h-9 w-9 rounded-full object-cover object-top ring-2 ring-amber-400/70"/><span className="text-sm font-bold tracking-wide">Doutor Poesia</span></button>}
   </>;
 };
 export default JarvisFloatingButton;

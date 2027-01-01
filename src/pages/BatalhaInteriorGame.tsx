@@ -113,7 +113,7 @@ function BatalhaRoom({userId}:{userId:string|null}){
   return <main className="bi-game">
     <div className="bi-container">
       <nav className="bi-top" aria-label="Navegação da sala">
-        <Link className="bi-back" to="/padh-games">← Laboratório Cerebral</Link>
+        <Link className="bi-back" to="/padh-games">← PADH Games</Link>
         <div className="bi-tools"><button type="button" className="bi-small" aria-pressed={reducedMotion} onClick={()=>setReducedMotion(v=>!v)}>{reducedMotion?"Movimento reduzido":"Reduzir movimento"}</button>
           <button type="button" className="bi-small" aria-pressed={paused} onClick={togglePause}>{paused?"Retomar":"Pausar"}</button></div>
       </nav>
@@ -150,7 +150,7 @@ function BatalhaRoom({userId}:{userId:string|null}){
       <GameJarvisControls paused={paused} context={{game:"batalha-interior",route:"/padh-games/batalha-interior",roomId:current?.id??"hall",roomTitle:current?.title??"Salão das perspectivas",stage:phase,stageTitle:PHASE[phase],text:jarvisText}}/>
       <section className="bi-experience" ref={panel} aria-label="Experiência" style={{"--bi-accent":current?.color??"#f0cf78"} as CSSProperties}>
         {phase==="explore"&&<><div className="bi-message"><p className="bi-eyebrow">Doutor Poesia</p><h2>Duas vozes não precisam ser inimigas.</h2><p>Em cada encontro, conheça um dilema fictício. Você pode ouvir, organizar informações e experimentar escolhas em seu próprio ritmo. Não há pontuação emocional nem vencedores.</p></div>
-          {progress.completed.length===5&&<div className="bi-all-done"><h3>✦ As cinco pontes foram exploradas</h3><p>Você concluiu os encontros de aprendizagem: clareza, cuidado, perspectiva, possibilidade e autonomia. Pode refazer qualquer atividade.</p><Link to="/padh-games" className="bi-button">Retornar ao Mapa Cerebral</Link></div>}</>}
+          {progress.completed.length===5&&<div className="bi-all-done"><h3>✦ As cinco pontes foram exploradas</h3><p>Você concluiu os encontros de aprendizagem: clareza, cuidado, perspectiva, possibilidade e autonomia. Pode refazer qualquer atividade.</p><Link to="/padh-games" className="bi-button">Voltar ao menu do jogo</Link></div>}</>}
         {current&&phase!=="explore"&&<>
           <div className="bi-panel-head"><div><p className="bi-eyebrow">{PHASE[phase]} · {current.dimension}</p><h2 tabIndex={-1} ref={title}>{phase==="intro"?current.title:phase==="listen"?"Ouvir os dois lados":phase==="sort"?"Organizar as informações":phase==="choose"?"Escolher uma resposta possível":phase==="cross"?"A ponte da escolha":phase==="reflect"?"Uma pausa para perceber":phase==="practice"?"Da experiência à prática":"✦ "+current.token}</h2></div><button className="bi-small" type="button" disabled={paused} onClick={hall}>Voltar ao salão</button></div>
           <fieldset className="bi-fieldset" disabled={paused}>

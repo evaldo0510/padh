@@ -19,6 +19,12 @@ export default function CicatrizInvisivel() {
   const cenaRef = useRef(cena); cenaRef.current = cena;
 
   useEffect(() => {
+    if (cena === "fim") {
+      try { localStorage.setItem("padh.cicatriz.concluida", "1"); } catch { /* modo privado */ }
+    }
+  }, [cena]);
+
+  useEffect(() => {
     const mount = mountRef.current; if (!mount) return;
     const renderer = new THREE.WebGLRenderer({ antialias: true });
     renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
@@ -155,7 +161,7 @@ export default function CicatrizInvisivel() {
     <main className="fixed inset-0 overflow-hidden bg-[#2b1a33] text-[#f2e8d5]">
       <div ref={mountRef} className="absolute inset-0" />
       <div className="pointer-events-none absolute inset-x-0 top-0 flex items-center justify-between px-5 pt-[max(1rem,env(safe-area-inset-top))] text-xs uppercase tracking-[0.25em] text-amber-200">
-        <Link to="/padh-games/batalha-invisivel" className="pointer-events-auto rounded-full bg-black/45 px-3 py-2">Sair</Link>
+        <Link to="/padh-games" className="pointer-events-auto rounded-full bg-black/45 px-3 py-2">Sair</Link>
         <span>A Cicatriz Invisível</span><span>Prólogo</span>
       </div>
       <div onTouchStart={joy} onTouchMove={joy} onTouchEnd={() => { joyRef.current = { x: 0, y: 0 }; }}

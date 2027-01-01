@@ -28,15 +28,14 @@ export default defineConfig(() => ({
         // Não pré-baixar o site inteiro no iPhone (travava a abertura):
         // só o essencial; o resto entra sob demanda e fica em cache.
         maximumFileSizeToCacheInBytes: 300000,
-        globIgnores: ['**/jspdf*.js', '**/LineChart*.js', '**/phaser*.js', '**/three*.js', '**/PadhGames*.js', '**/PrisaoInteriorGame*.js', '**/BatalhaInteriorGame*.js', '**/GameJarvisControls*.js', '**/worldArt*.js', '**/AutoimagemFase*.js', '**/doutorRig*.js', '**/CicatrizInvisivel*.js', '**/html2canvas*.js', '**/LivroCurso*.js', '**/supabase*.js'],
-        maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
+        globIgnores: ['**/despertar/*.png', '**/jspdf*.js', '**/LineChart*.js', '**/phaser*.js', '**/three*.js', '**/PadhGames*.js', '**/PrisaoInteriorGame*.js', '**/BatalhaInteriorGame*.js', '**/GameJarvisControls*.js', '**/worldArt*.js', '**/AutoimagemFase*.js', '**/doutorRig*.js', '**/CicatrizInvisivel*.js', '**/html2canvas*.js', '**/LivroCurso*.js', '**/supabase*.js'],
       },
       includeAssets: ['favicon.png', 'robots.txt', 'apple-touch-icon.png', 'logo-pwa.svg', 'pwa-192x192.png', 'pwa-512x512.png', 'maskable-icon-512x512.png', 'og-image.png', 'og-image.svg', 'pch-logo-180.png', 'pch-logo-192.png', 'pch-logo-32.png', 'pch-logo-48.png', 'pch-logo-512.png', 'pch-logo-96.png', 'pch-logo.svg', 'placeholder.svg'],
       manifest: {
         id: '/',
-        name: 'PADH — Poesia Aplicada ao Desenvolvimento Humano',
-        short_name: 'PADH',
-        description: 'A palavra como instrumento de consciência, expressão e transformação.',
+        name: 'PADH Games',
+        short_name: 'PADH Games',
+        description: 'Jogue A Batalha Invisível, Prisão Interior e A Travessia com o Doutor Poesia.',
         lang: 'pt-BR',
         theme_color: '#170D2B',
         background_color: '#170D2B',
