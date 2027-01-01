@@ -1,3 +1,4 @@
+import { escolherVoz, prefereAparelho } from "../components/jarvis/vozCena";
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import GameJarvisControls from '../components/jarvis/GameJarvisControls';
@@ -41,10 +42,17 @@ function Historia({livro}:{livro:boolean}){
     frame.current?.contentWindow?.postMessage('padh-folha-sync',window.location.origin);
     return ()=>window.removeEventListener('message',receive);
   },[navigate]);
+  const [device,setDevice]=useState(prefereAparelho);
+  useEffect(()=>{setDevice(prefereAparelho())},[status]);
   const tocando=['speaking','thinking','listening'].includes(status);
   return <main className="fixed inset-0 flex flex-col bg-[#130f20] text-[#fff1d8]">
     <nav className="flex shrink-0 flex-wrap items-center justify-between gap-x-2 border-b border-amber-200/20 px-3 text-sm" aria-label="Jornada">
       <Link className="py-3" to="/padh-games">← Jornadas</Link>
+      <select aria-label="Voz de leitura" className="min-h-11 max-w-[30vw] bg-[#130f20] text-amber-100" value={device?'local':'jarvis'} onChange={e=>{
+        invokeGameAction("stop");
+        const local=e.currentTarget.value==='local';
+        escolherVoz(local);setDevice(local);
+      }}><option value="jarvis">Jarvis</option><option value="local">Aparelho</option></select>
       <button type="button" className="min-h-11 text-amber-200" disabled={!cena||cena.paused}
         onClick={()=>invokeGameAction(tocando?'stop':'read')}>{tocando?'Parar':'Ouvir'}</button>
       <button type="button" aria-expanded={painel} aria-controls="voz-folha" className="min-h-11" onClick={()=>abrir(!painel)}>
@@ -54,10 +62,11 @@ function Historia({livro}:{livro:boolean}){
     <div id="voz-folha" hidden={!painel} className="max-h-[45dvh] shrink-0 overflow-auto px-3">
       {cena && <GameJarvisControls paused={cena.paused} context={{
         game:'batalha-interior',route:pathname,roomId:'hall',roomTitle:'A Cicatriz Invisível · E se…?',
-        stage:'explore',stageTitle:cena.title,text:'A Cicatriz Invisível. '+cena.text
+        stage:'explore',stageTitle:cena.title,text:cena.text
       }}/>}
     </div>
     <iframe ref={frame} className="min-h-0 w-full flex-1 border-0" title="A Cicatriz Invisível — E se?"
       srcDoc={roteiro.replace('__ENTRADA__',livro?'livro':'curto')}/>
   </main>;
 }
+
