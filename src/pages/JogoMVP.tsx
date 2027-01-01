@@ -57,7 +57,7 @@ export default function JogoMVP() {
     }
     setEstado('loading');
     try{
-      const idx=CENAS.findIndex(c=>c.fala===texto);const src=idx>=0&&idx!==5?`/audio/cena-${idx+1}.wav`:await vozJarvis(texto,ctrl.signal,true);
+      const idx=CENAS.findIndex(c=>c.fala===texto);const src=idx>=0?`/audio/cena-${idx+1}.wav`:await vozJarvis(texto,ctrl.signal,true);
       if(ctrl.signal.aborted)return;
       const a=new Audio(src);audioRef.current=a;
       a.onended=()=>setEstado('idle');
