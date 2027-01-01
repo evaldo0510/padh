@@ -40,11 +40,15 @@ export function temLeitor(){
 
 // Explicit user choice. Prefer a local Brazilian voice; keep the selected voice audible on iOS.
 let active: SpeechSynthesisUtterance | undefined;
+let interrupted: (()=>void) | undefined;
 export function pararLeitor(){
   if(!active) return;
   active.onend=active.onerror=null;
   active=undefined;
+  const release=interrupted;
+  interrupted=undefined;
   window.speechSynthesis.cancel();
+  release?.();
 }
 export function lerAparelho(text:string,done:(ok:boolean)=>void){
   pararLeitor();
@@ -56,16 +60,17 @@ export function lerAparelho(text:string,done:(ok:boolean)=>void){
   const voices=synth.getVoices();
   const voice=voices.filter(v=>/^pt([-_]|$)/i.test(v.lang)).sort((a,b)=>score(b)-score(a))[0];
   if(voices.length&&!voice){done(false);return}
+  interrupted=()=>done(true);
   function next(){
     const part=parts.shift();
-    if(!part){active=undefined;done(true);return}
+    if(!part){active=undefined;interrupted=undefined;done(true);return}
     const u=new SpeechSynthesisUtterance(part.trim());
     active=u;u.lang=voice?.lang||'pt-BR';u.rate=0.96;
     if(voice)u.voice=voice;
     u.onend=()=>{if(active===u)next()};
-    u.onerror=()=>{if(active===u){active=undefined;done(false)}};
+    u.onerror=()=>{if(active===u){active=undefined;interrupted=undefined;done(false)}};
     try {if(synth.paused)synth.resume();synth.speak(u)}
-    catch {active=undefined;done(false)}
+    catch {active=undefined;interrupted=undefined;done(false)}
   }
   next();
 }
