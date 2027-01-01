@@ -1,8 +1,5 @@
 import React from "react";
-import Header from "./Header";
-import Footer from "./Footer";
-import MobileNav from "./MobileNav";
-import PageHeader from "./PageHeader";
+import { Link } from "react-router-dom";
 import { usePageLoading } from "@/hooks/usePageLoading";
 import { PageSkeleton } from "@/components/ui/page-skeleton";
 import SEOHead from "@/components/seo/SEOHead";
@@ -28,14 +25,7 @@ interface PageLayoutProps {
 const PageLayout: React.FC<PageLayoutProps> = ({
   children,
   seo,
-  currentPage,
-  showBackButton = true,
   loadingDelay = 150,
-  hideHeader = false,
-  hideFooter = false,
-  hideMobileNav = false,
-  parentPage,
-  moduleName,
 }) => {
   const isLoading = usePageLoading(loadingDelay);
 
@@ -49,22 +39,8 @@ const PageLayout: React.FC<PageLayoutProps> = ({
         path={seo.path}
         jsonLd={seo.jsonLd}
       />
-      {!hideHeader && <Header />}
-      {currentPage && (
-        <PageHeader 
-          currentPage={currentPage} 
-          showBackButton={showBackButton} 
-          parentPage={parentPage}
-          moduleName={moduleName}
-        />
-      )}
-      <main 
-        className={`flex-1 ${!hideMobileNav ? "pb-24 lg:pb-0" : ""} ${currentPage ? "pt-28 md:pt-0" : ""} transition-all duration-500`}
-      >
-        {children}
-      </main>
-      {!hideFooter && <div className="hidden lg:block"><Footer /></div>}
-      {!hideMobileNav && <MobileNav />}
+      <nav className="px-6 py-4"><Link className="font-semibold" to="/">← PADH Games</Link></nav>
+      <main className="flex-1 pb-24">{children}</main>
     </div>
   );
 };

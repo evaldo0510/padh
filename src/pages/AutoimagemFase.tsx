@@ -32,7 +32,7 @@ export default function AutoimagemFase() {
     mount.appendChild(renderer.domElement);
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0x170d28);
-    scene.fog = new THREE.Fog(0x170d28, 12, 55);
+    const fog = scene.fog = new THREE.Fog(0x170d28, 12, 55);
     const camera = new THREE.PerspectiveCamera(58, mount.clientWidth / mount.clientHeight, 0.1, 120);
 
     const ambiente = new THREE.AmbientLight(0x8f7cc9, 0.55); scene.add(ambiente);
@@ -118,7 +118,7 @@ export default function AutoimagemFase() {
         const m = e.material as THREE.MeshStandardMaterial;
         m.emissive.setHSL(0.72 - progresso * 0.6, 0.55, 0.08 + progresso * 0.22 + Math.sin(t + i) * 0.015);
       });
-      scene.fog!.near = 12 + progresso * 14;
+      fog.near = 12 + progresso * 14;
       renderer.render(scene, camera);
     };
     animar();

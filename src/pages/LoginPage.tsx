@@ -51,7 +51,7 @@ const LoginPage = () => {
   const [confirmationEmail, setConfirmationEmail] = useState('');
   const requestedNext = getSafeReturnPath(searchParams.get('next'));
   const stateFrom = (location.state as { from?: unknown } | null)?.from;
-  const from = requestedNext ?? getSafeReturnPath(stateFrom) ?? '/dashboard';
+  const from = requestedNext ?? getSafeReturnPath(stateFrom) ?? '/';
 
   useEffect(() => {
     const requestedMode = new URLSearchParams(location.search).get('mode');
@@ -84,7 +84,7 @@ const LoginPage = () => {
         if (error) throw error;
 
         if (data.session) {
-          toast.success('Conta criada!', { description: 'Seu estudo vai continuar de onde pediu.' });
+          toast.success('Conta criada!', { description: 'Você já pode voltar ao jogo.' });
           navigate(from, { replace: true });
         } else {
           setConfirmationEmail(email);
@@ -175,7 +175,7 @@ const LoginPage = () => {
 
   return (
     <PageLayout
-      seo={{ title: 'Acesso — P.A.D.H.', description: 'Crie sua conta ou entre para acessar os estudos PCH.', path: '/login' }}
+      seo={{ title: 'Acesso — PADH Games', description: 'Crie sua conta ou entre para acessar o PADH Games.', path: '/login' }}
       currentPage="Acesso"
       hideMobileNav
     >
@@ -185,8 +185,8 @@ const LoginPage = () => {
             <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-primary/10">
               <Logo size="lg" />
             </div>
-            <h1 className="text-3xl font-heading font-bold">Acesse os estudos PCH</h1>
-            <p className="mt-2 text-muted-foreground">Crie uma conta ou entre para continuar na página de estudo escolhida.</p>
+            <h1 className="text-3xl font-heading font-bold">Acesse o PADH Games</h1>
+            <p className="mt-2 text-muted-foreground">Crie uma conta ou entre para continuar no jogo.</p>
           </div>
 
           <Card className="border-primary/10 shadow-xl">
@@ -198,7 +198,7 @@ const LoginPage = () => {
               <CardDescription>
                 {mode === 'signup'
                   ? 'A conta PADH é gratuita. Depois do cadastro, você seguirá para o conteúdo solicitado.'
-                  : 'Acesse com seu e-mail ou Google para continuar seus estudos.'}
+                  : 'Acesse com seu e-mail ou Google para continuar sua jornada.'}
               </CardDescription>
             </CardHeader>
             <CardContent>
@@ -320,7 +320,7 @@ const LoginPage = () => {
 
           <div className="mt-8 flex justify-center">
             <p className="flex items-center gap-2 text-[10px] text-muted-foreground">
-              <BookOpenCheck className="h-3 w-3" aria-hidden="true" /> Sua trilha de estudos continua após o acesso.
+              <BookOpenCheck className="h-3 w-3" aria-hidden="true" /> Você pode jogar também sem entrar.
             </p>
           </div>
         </div>
