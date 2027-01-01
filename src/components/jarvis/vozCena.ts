@@ -1,9 +1,27 @@
 import { supabase } from "@/integrations/supabase/client";
+import roteiroMVP from "../../content/jogo-mvp-cenas.json";
+import manifesto from "../../content/jarvis-narracoes.json";
+
+type Clipe = { texto: string; arquivo: string };
+const clipesGravados = manifesto.clips as Record<string, Clipe>;
+
+// Only explicitly authored fixed lines may use shared recorded files.
+export function audioGravadoJarvis(texto: string): string | undefined {
+  const cena = roteiroMVP.find(c => c.fala === texto);
+  if (!cena || manifesto.voice !== "Charon" || manifesto.model !== "gemini-2.5-flash-preview-tts") return;
+  const clipe = clipesGravados[cena.id];
+  if (!clipe || clipe.texto !== texto || !/^\/[a-z-]+\/[a-z0-9-]+\.wav$/.test(clipe.arquivo) || !clipe.arquivo.startsWith("/narracao-jarvis/")) return;
+  return clipe.arquivo;
+}
+
 
 // Cache bounded to public, prewritten scenes. Never store chat replies or personal notes.
 const clips = new Map<string,string>();
 let proximaTentativa = 0;
 export async function vozJarvis(text: string, signal: AbortSignal, roteiro=false) {
+  if (signal.aborted) throw new Error("cancelado");
+  const gravado = roteiro ? audioGravadoJarvis(text) : undefined;
+  if (gravado) return gravado;
   const cached = roteiro ? clips.get(text) : undefined;
   if (cached) return cached;
   if (Date.now() < proximaTentativa) throw new Error('indisponível');

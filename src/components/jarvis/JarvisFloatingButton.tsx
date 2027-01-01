@@ -233,7 +233,7 @@ const JarvisFloatingButton: React.FC = () => {
   },[]);
   useEffect(()=>{tail.current?.scrollIntoView({block:"nearest"});},[messages,open]);
   const blocked=Boolean(ctx&&bridge.paused);
-  if(location.pathname==='/'||location.pathname.startsWith('/jogo')||location.pathname.startsWith('/padh-games')) return null; // Doutor Poesia faz parte do jogo, sem ícone separado
+  const gameRoute=location.pathname==='/'||location.pathname==='/jogo'||location.pathname.startsWith('/padh-games'); // sem ícone separado, mas mantém o painel ativado pelos controles do próprio jogo
   return <>
     {open&&<div data-jarvis-panel className="fixed bottom-40 right-4 z-[90] flex max-h-[70vh] w-[min(92vw,380px)] flex-col overflow-hidden rounded-2xl border border-primary/25 bg-background/95 text-foreground shadow-2xl backdrop-blur" role="dialog" aria-label="Conversa com o Doutor Poesia" onKeyDown={e=>{if(e.key==="Escape"){e.preventDefault();close();}e.stopPropagation();}}>
       <div className="flex items-center justify-between border-b border-primary/15 bg-primary/5 px-4 py-3">
@@ -263,7 +263,7 @@ const JarvisFloatingButton: React.FC = () => {
       </form>
       <p className="px-3 pb-3 text-xs text-muted-foreground">Compartilhe apenas o que desejar enviar ao assistente. Experiência educativa, sem diagnóstico ou promessa de cura.</p>
     </div>}
-    {!ctx&&<button type="button" aria-label={open?"Fechar o Doutor Poesia":"Abrir o Doutor Poesia e conversar"} aria-expanded={open} onClick={()=>open?close():talk()} className={`fixed ${["/","/padh-games"].includes(location.pathname)?"bottom-2":location.pathname==="/padh-games/travessia"?"top-20":"bottom-28"} right-4 z-[90] flex items-center gap-2 rounded-full border border-amber-400/50 bg-[#170D2B]/95 py-2.5 pl-3 pr-4 text-amber-300 shadow-2xl backdrop-blur transition hover:scale-105`} ><img src="/imagens/doutor-poesia-personagem.webp" alt="" className="h-9 w-9 rounded-full object-cover object-top ring-2 ring-amber-400/70"/><span className="text-sm font-bold tracking-wide">Doutor Poesia</span></button>}
+    {!gameRoute&&!ctx&&<button type="button" aria-label={open?"Fechar o Doutor Poesia":"Abrir o Doutor Poesia e conversar"} aria-expanded={open} onClick={()=>open?close():talk()} className={`fixed ${["/","/padh-games"].includes(location.pathname)?"bottom-2":location.pathname==="/padh-games/travessia"?"top-20":"bottom-28"} right-4 z-[90] flex items-center gap-2 rounded-full border border-amber-400/50 bg-[#170D2B]/95 py-2.5 pl-3 pr-4 text-amber-300 shadow-2xl backdrop-blur transition hover:scale-105`} ><img src="/imagens/doutor-poesia-personagem.webp" alt="" className="h-9 w-9 rounded-full object-cover object-top ring-2 ring-amber-400/70"/><span className="text-sm font-bold tracking-wide">Doutor Poesia</span></button>}
   </>;
 };
 export default JarvisFloatingButton;

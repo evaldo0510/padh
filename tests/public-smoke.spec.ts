@@ -94,3 +94,20 @@ test('O Despertar preserva a narração Jarvis e permite continuar sem áudio', 
   await story.getByRole('button',{name:/Procurar marcas no chão/}).click();
   await expect(story.getByRole('heading',{name:'Luz rente ao chão'})).toBeVisible();
 });
+
+
+test('MVP não cobra narração automática sem gravação e conserva Jarvis sob demanda', async ({page})=>{
+  let calls=0;
+  await page.route('**/functions/v1/jarvis-chat',route=>{calls++;return route.fulfill({status:502,json:{error:'tts_error'}})});
+  await page.goto('/');
+  await page.getByRole('button',{name:/Toque para começar/}).click();
+  await expect(page.getByText(/A narração gravada desta cena ainda está sendo preparada/)).toBeVisible();
+  expect(calls).toBe(0);
+  await page.getByRole('button',{name:'Ouvir com Jarvis',exact:true}).click();
+  await expect(page.getByText(/A voz natural do Jarvis está temporariamente indisponível/)).toBeVisible();
+  expect(calls).toBe(1);
+  await expect(page.getByRole('button',{name:'Explicar',exact:true})).toBeVisible();
+  await page.getByRole('button',{name:/Estou pronto/}).click();
+  await expect(page.getByText('Medo',{exact:true}).first()).toBeVisible();
+  expect(calls).toBe(1);
+});
