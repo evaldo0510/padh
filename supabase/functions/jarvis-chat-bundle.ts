@@ -1044,7 +1044,7 @@ Deno.serve(async (req) => {
           { role: "user", content: `[comando: ${command}]\n${message}` },
         ],
         temperature: 0.4,
-        max_tokens: gameContext ? 350 : 700,
+        max_tokens: gameContext ? 900 : 700,
         reasoning_effort: "low",
       }),
     });
