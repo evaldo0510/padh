@@ -1,9 +1,27 @@
 import { supabase } from "@/integrations/supabase/client";
+import roteiroMVP from "../../content/jogo-mvp-cenas.json";
+import manifesto from "../../content/jarvis-narracoes.json";
+
+type Clipe = { texto: string; arquivo: string };
+const clipesGravados = manifesto.clips as Record<string, Clipe>;
+
+// Only explicitly authored fixed lines may use shared recorded files.
+export function audioGravadoJarvis(texto: string): string | undefined {
+  const cena = roteiroMVP.find(c => c.fala === texto);
+  if (!cena || manifesto.voice !== "Charon" || manifesto.model !== "gemini-2.5-flash-preview-tts") return;
+  const clipe = clipesGravados[cena.id];
+  if (!clipe || clipe.texto !== texto || !/^\/[a-z-]+\/[a-z0-9-]+\.wav$/.test(clipe.arquivo) || !clipe.arquivo.startsWith("/narracao-jarvis/")) return;
+  return clipe.arquivo;
+}
+
 
 // Cache bounded to public, prewritten scenes. Never store chat replies or personal notes.
 const clips = new Map<string,string>();
 let proximaTentativa = 0;
 export async function vozJarvis(text: string, signal: AbortSignal, roteiro=false) {
+  if (signal.aborted) throw new Error("cancelado");
+  const gravado = roteiro ? audioGravadoJarvis(text) : undefined;
+  if (gravado) return gravado;
   const cached = roteiro ? clips.get(text) : undefined;
   if (cached) return cached;
   if (Date.now() < proximaTentativa) throw new Error('indisponível');
@@ -35,56 +53,5 @@ export async function vozJarvis(text: string, signal: AbortSignal, roteiro=false
   }
 }
 
-export function temLeitor(){
-  return typeof window!=='undefined' && !!window.speechSynthesis && !!window.SpeechSynthesisUtterance;
-}
-
-// Explicit user choice. Prefer a local Brazilian voice; keep the selected voice audible on iOS.
-let active: SpeechSynthesisUtterance | undefined;
-let interrupted: (()=>void) | undefined;
-export function pararLeitor(){
-  if(!active) return;
-  active.onend=active.onerror=null;
-  active=undefined;
-  const release=interrupted;
-  interrupted=undefined;
-  window.speechSynthesis.cancel();
-  release?.();
-}
-export function lerAparelho(text:string,done:(ok:boolean)=>void){
-  pararLeitor();
-  if(!temLeitor()) {done(false);return}
-  const synth=window.speechSynthesis;
-  const parts=text.match(/[^.!?。\n]+[.!?…]*|[^\s]+/gu)?.flatMap(s=>s.match(/.{1,145}(?:\s|$)|\S+/gu)||[]).filter(s=>s.trim())||[];
-  const score=(v:SpeechSynthesisVoice)=>Number(/^pt[-_]BR/i.test(v.lang))*10+
-    Number(v.localService)*2+Number(/premium|enhanced|natural|aprimorada|neural/i.test(v.name))*4;
-  const voices=synth.getVoices();
-  let selected='';
-  try {selected=localStorage.getItem('padh.voz.pt.v1')||''}catch { /* Automatic voice */ }
-  const voice=voices.find(v=>/^pt([-_]|$)/i.test(v.lang)&&v.voiceURI===selected)||voices.filter(v=>/^pt([-_]|$)/i.test(v.lang)).sort((a,b)=>score(b)-score(a))[0];
-
-  interrupted=()=>done(true);
-  function next(){
-    const part=parts.shift();
-    if(!part){active=undefined;interrupted=undefined;done(true);return}
-    const u=new SpeechSynthesisUtterance(part.trim());
-    active=u;u.lang=voice?.lang||'pt-BR';u.rate=0.96;
-    if(voice)u.voice=voice;
-    u.onend=()=>{if(active===u)next()};
-    u.onerror=()=>{if(active===u){active=undefined;interrupted=undefined;done(false)}};
-    try {if(synth.paused)synth.resume();synth.speak(u)}
-    catch {active=undefined;interrupted=undefined;done(false)}
-  }
-  next();
-}
-
-const pref='padh.narrador.v1';
-let local=false;
-export function prefereAparelho(){
-  return false; // Doutor Poesia sempre com a voz do Jarvis, igual ao site. Nunca a voz robótica do aparelho.
-}
-export function escolherVoz(useDevice:boolean){
-  local=useDevice;
-  try {localStorage.setItem(pref,useDevice?'local':'jarvis')} catch { /* Only this tab. */ }
-}
-export const semVoz='Não foi possível ler em português. Confira o volume e a voz em português nas configurações de fala do aparelho.';
+// The game deliberately has no system-speech fallback. Preserve captions and offer retry.
+export const avisoVozJarvis = "A voz natural do Jarvis está temporariamente indisponível. Continue lendo ou tente novamente em instantes.";

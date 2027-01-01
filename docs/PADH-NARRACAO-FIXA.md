@@ -1,0 +1,7 @@
+# Narracao fixa do MVP PADH (Jarvis)
+- A conversa do Doutor Poesia continua no Jarvis existente, com base PADH e contexto do jogo. Não há conexão Gemini Live em tempo real. Não há leitor robótico.
+- As oito falas públicas em `src/content/jogo-mvp-cenas.json` são a fonte única. O manifesto `src/content/jarvis-narracoes.json` só permite reutilizar arquivos correspondentes ao texto exato, gravados pelo Jarvis Charon existente.
+- Ao entrar numa cena, o jogo toca o áudio gravado quando disponível. Sem gravação, mostra legenda e oferece ouvir com Jarvis sob demanda; não dispara uma requisição automática para cada cena. Poemas dinâmicos e conversa não são gravados no manifesto.
+- Executar `node scripts/gravar-narracao-jarvis.mjs` para ver o que falta, sem rede. Quando o TTS voltar, usar o ambiente autorizado e executar `node scripts/gravar-narracao-jarvis.mjs --generate --limit=1` para verificar a primeira fala; depois repetir para restantes. O script aceita apenas a URL do projeto PADH e chave pública via variável de ambiente, para o endpoint Jarvis existente, para no primeiro erro e não repete gravações válidas.
+- Validar ouvindo cada gravação natural antes de publicar. Nunca guardar áudio ou texto pessoal no manifesto. Arquivos WAV e manifesto são versionados juntos.
+- Estado inicial: 0/8 gravações. O provedor TTS retornou 429 no teste real; não usar outra voz ou alegar que já foram gravadas.

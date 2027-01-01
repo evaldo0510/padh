@@ -1,0 +1,81 @@
+[
+  {
+    "id": "boas-vindas",
+    "quem": "Doutor Poesia",
+    "img": "/despertar/doutor-poesia.png",
+    "fala": "Olá, eu sou o Doutor Poesia. Bem-vindo à Batalha Invisível. Aqui, seus pensamentos e sentimentos ganham voz — e eu caminho com você.",
+    "escolhas": [
+      "Estou pronto",
+      "Estou com medo, mas vou"
+    ]
+  },
+  {
+    "id": "medo",
+    "quem": "Medo",
+    "img": "/despertar/medo.png",
+    "fala": "Eu só quero te proteger. Se você não tentar, ninguém ri de você.",
+    "escolhas": [
+      "Ouvir o Medo",
+      "Dar um passo mesmo assim"
+    ]
+  },
+  {
+    "id": "esperanca",
+    "quem": "Esperança",
+    "img": "/despertar/esperanca.png",
+    "fala": "A luz só alcança um passo. Quando você der esse, eu chego mais perto.",
+    "escolhas": [
+      "Dar o primeiro passo",
+      "Pedir ajuda ao Doutor"
+    ]
+  },
+  {
+    "id": "critico",
+    "quem": "Crítico Interior",
+    "img": "/despertar/critico-interior.png",
+    "fala": "Você sempre desiste no meio. Para que começar de novo?",
+    "escolhas": [
+      "Responder com calma",
+      "Deixar ele falar e seguir"
+    ]
+  },
+  {
+    "id": "coragem",
+    "quem": "Coragem",
+    "img": "/despertar/coragem.png",
+    "fala": "Coragem não é não sentir medo. É caminhar com ele ao lado.",
+    "escolhas": [
+      "Caminhar com o Medo ao lado",
+      "Segurar a mão da Esperança"
+    ]
+  },
+  {
+    "id": "ansiedade",
+    "quem": "Ansiedade",
+    "img": "/despertar/ansiedade.png",
+    "fala": "E se der tudo errado amanhã? E depois? E depois?",
+    "escolhas": [
+      "Voltar para o agora",
+      "Respirar e olhar a pedra de hoje"
+    ]
+  },
+  {
+    "id": "cicatriz",
+    "quem": "Doutor Poesia",
+    "img": "/despertar/doutor-poesia.png",
+    "fala": "Às vezes carregamos uma cicatriz e nem percebemos — a da falta de perdão, a do medo, a da ansiedade. Mas quando você entende o processo dela, ela não é mais ferida: vira remédio para outra pessoa.",
+    "escolhas": [
+      "Minha cicatriz pode virar remédio",
+      "Quero sair dessa prisão"
+    ]
+  },
+  {
+    "id": "poema",
+    "quem": "Doutor Poesia",
+    "img": "/despertar/doutor-poesia.png",
+    "fala": "Você atravessou a névoa um passo de cada vez. Agora, o poema é seu.",
+    "escolhas": [
+      "Revelar meu poema"
+    ]
+  }
+]
